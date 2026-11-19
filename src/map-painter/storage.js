@@ -1,6 +1,6 @@
 export function openPaintDatabase(project = 'default') {
   return new Promise((resolve, reject) => {
-    const names = { legacy: 'celestian-map-painter-legacy-v1', countries: 'celestian-map-painter-countries-v1' }
+    const names = { legacy: 'celestian-map-painter-legacy-v1', countries: 'celestian-map-painter-countries-v1', mapplus: 'celestian-map-painter-mapplus-v1' }
     const request = indexedDB.open(names[project] || (project.startsWith('current-') ? `celestian-map-painter-${project}` : 'celestian-map-painter-v1'), 1)
     request.onupgradeneeded = () => {
       request.result.createObjectStore('meta')
@@ -32,3 +32,4 @@ export function writePaint(db, meta, chunks) {
     tx.onabort = tx.onerror = () => reject(tx.error || new Error('本机保存失败'))
   })
 }
+export const MAPPLUS_PAINT_CHANGED = 'celestian-mapplus-paint-changed'

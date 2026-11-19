@@ -8,10 +8,10 @@ import ASSETS_BASE from '../constants.js'
 
 function FunctionsPage() {
   const navigate = useNavigate()
-  const [activePage, setActivePage] = useState('overview')
+  const [activePage, setActivePage] = useState(() => new URLSearchParams(window.location.search).get('tab') || 'overview')
   const [particles, setParticles] = useState([])
   const [dailyUsageCount, setDailyUsageCount] = useState(0)
-  const [hasStartedChat, setHasStartedChat] = useState(false)
+  const [hasStartedChat, setHasStartedChat] = useState(() => new URLSearchParams(window.location.search).get('uplink') === '1')
   const [isAiLoading, setIsAiLoading] = useState(false)
   const [aiQuery, setAiQuery] = useState('')
   const [logs, setLogs] = useState([])

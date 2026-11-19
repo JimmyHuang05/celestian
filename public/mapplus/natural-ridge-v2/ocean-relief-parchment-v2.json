@@ -1,0 +1,22 @@
+{
+  "sources": [
+    "style-geo.webp",
+    "style-elevation.webp",
+    "style-temperature.webp"
+  ],
+  "size": [
+    4096,
+    2048
+  ],
+  "bytes": 577732,
+  "geographicDepthWeight": 0.78,
+  "elevationDepthWeight": 0.22,
+  "temperatureRole": "broad ink hue only; not depth",
+  "alphaPercentiles": [
+    0.028,
+    0.1648,
+    0.2278
+  ],
+  "landPixelsWithInk": 0,
+  "icePixelsWithInk": 0
+}

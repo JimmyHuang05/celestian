@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>埃斯特拉 · 区域矢量测绘 | CELESTIAN STUDIO</title>
+  
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Google Fonts: Cinzel & Noto Serif SC & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #1e293b;
+      background: #f8f9fa;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+    }
+    .font-serif-sc { font-family: 'Noto Serif SC', serif; }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    main {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    aside {
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+      padding: 18px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.02);
+      z-index: 10;
+    }
+
+    .studio-card {
+      background: #fafaf9;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4b58e 0%, #c2a27b 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(212, 181, 142, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #dfc39e 0%, #b8966d 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(212, 181, 142, 0.45);
+    }
+
+    .input-field, select.input-field {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      width: 100%;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input-field:focus, select.input-field:focus {
+      outline: none;
+      border-color: #d4b58e;
+      box-shadow: 0 0 0 3px rgba(212, 181, 142, 0.25);
+    }
+
+    #map {
+      height: 100%;
+      background: #e2ded5;
+    }
+
+    .state-label {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e293b;
+      white-space: nowrap;
+      text-shadow: 0 0 4px #ffffff, 0 0 8px #ffffff, 0 1px 2px #ffffff;
+      pointer-events: none;
+    }
+
+    .map-caption {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 11.5px;
+      color: #475569;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    /* Custom Leaflet Controls */
+    .leaflet-bar {
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 10px !important;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+    }
+    .leaflet-bar a {
+      background-color: #ffffff !important;
+      color: #334155 !important;
+      border-bottom: 1px solid #f1f5f9 !important;
+      transition: background-color 0.15s;
+    }
+    .leaflet-bar a:hover {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <main>
+    <aside>
+      <!-- Brand & Header -->
+      <div class="border-b border-gray-100 pb-3">
+        <div class="flex items-center gap-2 mb-1.5">
+          <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#d4b58e]/15 text-[#845e2c] border border-[#d4b58e]/30 font-mono font-bold tracking-wide">
+            ESTRA / SVG VECTOR STUDIO
+          </span>
+        </div>
+        <h1 class="font-serif-sc font-bold text-lg text-gray-900 flex items-center gap-2">
+          <i data-lucide="vector" class="w-4 h-4 text-[#9a7442]"></i> 区域矢量测绘中枢
+        </h1>
+        <p class="text-[11px] text-gray-500 font-serif-sc leading-relaxed mt-1">
+          直接放点与连线，系统自动识别闭合拓扑区域并编号；支持 29 国政区拖拽分配与 SVG 导出。
+        </p>
+      </div>
+
+      <!-- Card 1: Basemap & Layer Toggles -->
+      <div class="studio-card space-y-2.5">
+        <div>
+          <label for="base" class="block text-xs font-serif-sc font-bold text-gray-700 mb-1 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-[#9a7442]"></i> 对照底图
+          </label>
+          <select id="base" class="input-field cursor-pointer">
+            <option value="style-blank.webp">白色地理图 (标准对照)</option>
+            <option value="placement-geo.webp">地形与水系 (山川脉络)</option>
+            <option value="placement-climate.webp">气候区分布 (柯本分类)</option>
+            <option value="style-temperature.webp">气温等温线</option>
+            <option value="style-precipitation.webp">降水分布图</option>
+            <option value="terrain-parchment.webp">羊皮纸复古地形图</option>
+          </select>
+        </div>
+
+        <div class="pt-2 border-t border-gray-200/80 space-y-1.5">
+          <div class="text-[11px] font-serif-sc font-bold text-gray-500 mb-1">图层叠加控制</div>
+          <label class="flex items-center gap-2 text-xs font-serif-sc text-gray-700 cursor-pointer hover:text-gray-900">
+            <input id="fill" type="checkbox" checked class="w-3.5 h-3.5 rounded text-[#d4b58e] accent-[#d4b58e] focus:ring-[#d4b58e]">
+            <span>区域着色 (政区多边形面填充)</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs font-serif-sc text-gray-700 cursor-pointer hover:text-gray-900">
+            <input id="cities" type="checkbox" checked class="w-3.5 h-3.5 rounded text-[#d4b58e] accent-[#d4b58e] focus:ring-[#d4b58e]">
+            <span>城市与据点 (地理锚点)</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs font-serif-sc text-gray-700 cursor-pointer hover:text-gray-900">
+            <input id="markup" type="checkbox" class="w-3.5 h-3.5 rounded text-[#d4b58e] accent-[#d4b58e] focus:ring-[#d4b58e]">
+            <span>对照红线与蓝框 (旧版界线草案)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Card 2: Viewport Focus Bookmarks -->
+      <div class="studio-card">
+        <div class="text-xs font-serif-sc font-bold text-gray-700 mb-2 flex items-center gap-1.5">
+          <i data-lucide="crosshair" class="w-3.5 h-3.5 text-[#9a7442]"></i> 视口快速定位
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="heartlands" class="px-2.5 py-1.5 rounded-lg text-xs font-serif-sc font-medium bg-white hover:bg-[#d4b58e]/10 text-gray-700 hover:text-[#9a7442] border border-gray-200 hover:border-[#d4b58e]/40 transition-all shadow-xs flex items-center justify-center gap-1">
+            <i data-lucide="map" class="w-3 h-3 text-[#9a7442]"></i> 主要大陆
+          </button>
+          <button id="world" class="px-2.5 py-1.5 rounded-lg text-xs font-serif-sc font-medium bg-white hover:bg-[#d4b58e]/10 text-gray-700 hover:text-[#9a7442] border border-gray-200 hover:border-[#d4b58e]/40 transition-all shadow-xs flex items-center justify-center gap-1">
+            <i data-lucide="globe" class="w-3 h-3 text-[#9a7442]"></i> 全世界
+          </button>
+          <button id="highlands" class="px-2.5 py-1.5 rounded-lg text-xs font-serif-sc font-medium bg-white hover:bg-[#d4b58e]/10 text-gray-700 hover:text-[#9a7442] border border-gray-200 hover:border-[#d4b58e]/40 transition-all shadow-xs flex items-center justify-center gap-1">
+            <i data-lucide="mountain" class="w-3 h-3 text-sky-600"></i> 蓝框小邦群
+          </button>
+          <button id="peninsula" class="px-2.5 py-1.5 rounded-lg text-xs font-serif-sc font-medium bg-white hover:bg-[#d4b58e]/10 text-gray-700 hover:text-[#9a7442] border border-gray-200 hover:border-[#d4b58e]/40 transition-all shadow-xs flex items-center justify-center gap-1">
+            <i data-lucide="compass" class="w-3 h-3 text-emerald-600"></i> 希斯伯尼亚
+          </button>
+        </div>
+        <button id="clear" hidden></button>
+      </div>
+
+      <!-- Hidden containers used by political-study-viewer.js when vector editor is active -->
+      <div id="countries" class="hidden"></div>
+      <section id="detail" class="hidden"></section>
+      <p id="pending" hidden></p>
+      <p id="error" role="alert" class="text-xs text-red-600 font-mono"></p>
+
+      <!-- Bottom Return Links -->
+      <div class="mt-auto pt-2 border-t border-gray-100 flex items-center justify-between text-xs font-serif-sc text-gray-500">
+        <a class="flex items-center gap-1 hover:text-[#9a7442] transition-colors" href="/studio/map.html">
+          <i data-lucide="arrow-left" class="w-3 h-3"></i> 返回海陆工坊
+        </a>
+        <a class="hover:text-gray-800 transition-colors" href="/mapplus/" target="_blank">
+          正式地图 ↗
+        </a>
+      </div>
+    </aside>
+
+    <!-- Map Canvas Container -->
+    <div id="map" aria-label="可缩放的国家政区对照地图"></div>
+  </main>
+
+  <script type="module" src="/src/political-study-viewer.js"></script>
+  <script>
+    // Initialize Lucide icons on load
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

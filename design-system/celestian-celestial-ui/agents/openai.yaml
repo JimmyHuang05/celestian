@@ -1,0 +1,4 @@
+interface:
+  display_name: "纸上星仪 · Celestian"
+  short_description: "复用纸纹、群青、哑金与星仪构成的页面美术体系，含原始参考图和组件规范"
+  default_prompt: "使用 $celestian-celestial-ui 为这个页面设计纸上星仪风格，延续参考图的构成关系和现有内容层级。"

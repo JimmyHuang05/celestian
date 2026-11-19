@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600" fill="none">
+<defs>
+<linearGradient id="quiet"><stop stop-color="#8493a8" stop-opacity=".32"/><stop offset=".6" stop-color="#8493a8" stop-opacity=".24"/><stop offset=".76" stop-color="#8493a8" stop-opacity=".1"/><stop offset="1" stop-color="#8493a8" stop-opacity=".16"/></linearGradient>
+<g id="w"><path d="M0 44V13L7 0l7 13v31Z" fill="#f1eee5"/><path d="M7 4v40" stroke="#b1b8be" stroke-width=".7"/></g>
+<g id="bay"><path d="M0 100V32L25 5l25 27v68Z" fill="#b4bec7"/><path d="M-3 34 25 3l28 31" stroke="#f1eee5" stroke-width="3"/><use href="#w" x="18" y="39"/></g>
+</defs>
+<!-- Flat elevations; one continuous judicial quarter, with quiet space for the archive. -->
+<g fill="#b5bdc5" opacity=".19">
+<path d="M0 600V322h37v-23h10v23h25v-36l24-28 24 28v36h49v-54h12v54h43v-30l27-32 27 32v30h47v278ZM362 600V303h44v-66h12v66h53v-45l29-33 29 33v45h65v297ZM1030 600V340h52v-29l32-34 32 34v29h71v-87h12v87h59v-42l31-36 31 36v42h76v260ZM1430 600V355h68v-65h10v65h57v-31l25-29 25 29v31h65v-44h12v44h85v-70h10v70h133v245Z"/>
+</g>
+<g fill="url(#quiet)">
+<path d="M0 600V398l43-44h235l42 44v202ZM325 600V406h55V299l33-59 33 59v107h151v194ZM912 600V411h52V309l28-65 28 65v102h45v-64l67-65 67 65v64h60v189ZM1266 600V453h654v147Z"/>
+</g>
+<g opacity=".3"><use href="#bay" x="33" y="340"/><use href="#bay" x="99" y="340"/><use href="#bay" x="165" y="340"/><use href="#bay" x="231" y="340"/></g>
+<g opacity=".65">
+<use href="#w" x="20" y="437"/><use href="#w" x="48" y="437"/><use href="#w" x="76" y="437"/><use href="#w" x="104" y="437"/><use href="#w" x="132" y="437"/><use href="#w" x="160" y="437"/><use href="#w" x="188" y="437"/><use href="#w" x="216" y="437"/><use href="#w" x="244" y="437"/><use href="#w" x="272" y="437"/><use href="#w" x="344" y="437"/><use href="#w" x="372" y="437"/><use href="#w" x="456" y="437"/><use href="#w" x="484" y="437"/><use href="#w" x="512" y="437"/><use href="#w" x="540" y="437"/><use href="#w" x="568" y="437"/><use href="#w" x="932" y="437"/><use href="#w" x="1040" y="437"/><use href="#w" x="1080" y="437"/><use href="#w" x="1110" y="437"/><use href="#w" x="1140" y="437"/><use href="#w" x="1170" y="437"/><use href="#w" x="1220" y="437"/><use href="#w" x="1294" y="469"/><use href="#w" x="1330" y="469"/><use href="#w" x="1366" y="469"/><use href="#w" x="1402" y="469"/><use href="#w" x="1438" y="469"/><use href="#w" x="1474" y="469"/><use href="#w" x="1510" y="469"/><use href="#w" x="1546" y="469"/><use href="#w" x="1582" y="469"/><use href="#w" x="1618" y="469"/><use href="#w" x="1654" y="469"/><use href="#w" x="1690" y="469"/><use href="#w" x="1726" y="469"/><use href="#w" x="1762" y="469"/><use href="#w" x="1798" y="469"/><use href="#w" x="1834" y="469"/><use href="#w" x="1870" y="469"/>
+</g>
+<g stroke="#a6afbc" stroke-width="1" opacity=".35">
+<path d="M380 406V299l33-59 33 59v107M390 406V307h46M413 240v-30M964 411V309l28-65 28 65v102M992 244v-31M1065 411v-64l67-65 67 65v64M0 427h320M325 426h272M912 431h347M1266 465h654"/>
+</g>
+<g fill="#f1eee5"><path d="M399 388v-63l14-21 14 21v63Z"/><path d="M983 397v-66l9-17 9 17v66Z"/><path d="M1108 506v-96q0-28 24-43q24 15 24 43v96Z"/></g>
+<circle cx="1132" cy="338" r="12" stroke="#b5a37b" opacity=".4"/><path d="M1132 327v11l6 4" stroke="#b5a37b" opacity=".4"/>
+<!-- Broad, flat paper planes; no model lighting or wavy platform. -->
+<path d="M0 550 325 503 824 558 1300 522 1920 548V600H0Z" fill="#c4c9ca" opacity=".22"/>
+<path d="M0 579 500 548 904 580 1432 555 1920 576V600H0Z" fill="#e3e0d6" opacity=".65"/>
+<path d="m0 560 325-47 499 55 476-36 620 26" stroke="#af996f" stroke-width=".8" opacity=".3"/>
+</svg>

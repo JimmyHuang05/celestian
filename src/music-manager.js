@@ -73,6 +73,7 @@ export function getMusicManager() {
       const duration = Number.isFinite(audio?.duration) ? audio.duration : 0
       return {
         pageId, trackId: controller.target, title: musicLibrary[controller.target]?.title || '暂无音乐',
+        titleEn: musicLibrary[controller.target]?.titleEn || '',
         subtitle: musicLibrary[controller.target]?.subtitle || '',
         cover: musicLibrary[controller.target]?.cover || '',
         enabled: controller.enabled, pending: controller.pending, blocked: controller.blocked,

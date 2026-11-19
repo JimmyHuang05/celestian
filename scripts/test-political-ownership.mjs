@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict'
+import { paintOwnership, ownershipGeometry } from '../src/political-ownership.js'
+const width=128,height=64,countries=[{region_id:'a'},{region_id:'b'}],ids=new Map([['a',1],['b',2]])
+const base=new Uint8Array(width*height)
+for(let y=5;y<55;y++)for(let x=5;x<80;x++)base[y*width+x]=x<50?1:2
+for(let y=29;y<34;y++)for(let x=29;x<34;x++)base[y*width+x]=0
+const peninsula=new Uint8Array(base.length).fill(1)
+const original=ownershipGeometry(base,width,height,countries,peninsula)
+const stroke={country:'b',size:32,points:[[25*16,25*16]]},edited=base.slice()
+paintOwnership(edited,width,height,stroke,ids)
+const changed=ownershipGeometry(edited,width,height,countries,peninsula)
+assert(changed.stats.b.area>original.stats.b.area)
+assert(changed.stats.a.area<original.stats.a.area)
+assert(Math.abs(changed.stats.a.area+changed.stats.b.area-original.stats.a.area-original.stats.b.area)<1e-6)
+assert.notEqual(changed.paths.a,original.paths.a);assert.notEqual(changed.paths.b,original.paths.b)
+paintOwnership(edited,width,height,stroke,ids)
+assert.equal(ownershipGeometry(edited,width,height,countries,peninsula).paths.b,changed.paths.b,'Repeated paint must not accumulate color or ownership')
+paintOwnership(edited,width,height,{country:'b',size:40,points:[[31*16,31*16]]},ids)
+assert.equal(edited[31*width+31],2,'Lake pixel must be paintable')
+assert(ownershipGeometry(edited,width,height,countries,peninsula).stats.b.area>changed.stats.b.area)
+paintOwnership(edited,width,height,{...stroke,country:null},ids)
+assert.equal(edited[25*width+25],0,'Erase cancels ownership')
+const restored=base.slice()
+assert.deepEqual(ownershipGeometry(restored,width,height,countries,peninsula),original,'Undo/reload reconstruction must restore geometry and area')
+console.log('Passed: ownership transfer, shared area conservation, contour updates, idempotence, lakes, erase and reconstruction')

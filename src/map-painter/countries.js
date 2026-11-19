@@ -1,4 +1,4 @@
-function colorAt(index) {
+export function colorAt(index) {
   const hue = (index * 137.508 + 28) % 360 / 360, saturation = .48, lightness = .61
   const a = saturation * Math.min(lightness, 1 - lightness)
   const channel = n => {

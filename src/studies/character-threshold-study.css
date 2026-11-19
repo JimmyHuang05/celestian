@@ -1,0 +1,199 @@
+:root{color-scheme:light;--threshold-paper:#f1eee5;--threshold-blue:#233c91;--threshold-ink:#263a65;--threshold-gold:#ad8b51}
+*{box-sizing:border-box}
+body{margin:0;background:var(--threshold-paper);color:var(--threshold-ink);font-family:var(--font-body,serif)}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:wait}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1px solid var(--threshold-blue);outline-offset:6px}
+.threshold{position:relative;width:100%;height:100vh;height:100dvh;min-height:540px;overflow:hidden;isolation:isolate}
+.threshold-paper{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:.2;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23888888' filter='url(%23n)' d='M0 0h220v220H0z' opacity='.65'/%3E%3C/svg%3E")}
+.threshold-brand{position:absolute;left:12%;top:4.5%;z-index:10;display:flex;flex-direction:column;gap:8px;font:12px var(--font-display,serif);letter-spacing:4px}
+.threshold-brand span{font:9px var(--font-body,serif);letter-spacing:4px;opacity:.6}
+.threshold-section{position:absolute;left:19.5%;top:4.5%;z-index:10;display:flex;flex-direction:column;gap:7px;pointer-events:none;transition:opacity .3s}
+.threshold-section>span:first-child{font:8px var(--font-mono,monospace);letter-spacing:3px;color:#8b93a5}
+.threshold-section>span:last-child{font:23px var(--font-decorative,var(--font-body));letter-spacing:5px}
+/* Shared page-actions.css owns size, viewport anchoring and control layering. */
+.threshold-page .page-action{color:#233c91;border-color:#ad8b5166;background:#f1eee5}
+.threshold-page .page-action:hover{background:#233c91;color:#f1eee5}
+.threshold-page .page-action:focus-visible{outline-color:#233c91}
+.threshold-court-background{position:absolute;left:0;bottom:0;width:100%;height:40%;object-fit:cover;object-position:center bottom;pointer-events:none;z-index:0;filter:saturate(.5);opacity:.32;mask-image:linear-gradient(90deg,#000 0%,#000 56%,#0007 73%,#0009 100%)}
+.threshold-court-background[hidden]{display:none}
+.threshold-world{position:absolute;inset:0;z-index:1;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-origin:45% 52%}
+.threshold-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.threshold-shadow{position:absolute;left:28%;top:4%;width:22%;height:84%;overflow:hidden;pointer-events:none;mask-image:linear-gradient(transparent 5%,#000 22%,#000 76%,transparent 98%)}
+.threshold-shadow img{position:absolute;top:16%;left:41%;height:115%;max-width:none;transform:translateX(-50%);filter:grayscale(1) brightness(0) invert(1);opacity:.14;transition:opacity .65s}
+.threshold-identity{position:absolute;left:30%;top:4.5%;margin-top:12px;width:19%;z-index:8;color:#f1eee5;pointer-events:none}
+.threshold-overline{font:8px var(--font-mono,monospace);letter-spacing:2px;line-height:1.7}
+.threshold-identity .threshold-overline{color:#e4cf9e}.threshold-overline i{font-style:normal;margin:0 5px;opacity:.5}.threshold-overline b{font-weight:400}
+.threshold-identity h1{font:400 clamp(34px,3.1vw,56px)/1.4 var(--font-body,serif);letter-spacing:.03em;margin:12px 0 14px;white-space:nowrap}
+.threshold-identity>p{font-size:13px;letter-spacing:2px;margin:0;line-height:1.8;color:#d8c9a6}
+.threshold-identity>p:before{content:"";display:inline-block;width:17px;height:1px;background:#d8c9a6;vertical-align:middle;margin-right:12px}
+.threshold-vertical{position:absolute;left:-28px;top:180px;writing-mode:vertical-rl;font:7px var(--font-mono,monospace);letter-spacing:4px;color:#e9dcc0;opacity:.6}
+.threshold-figure{position:absolute;left:25%;bottom:4%;width:42%;height:min(88%,58vw);z-index:7;pointer-events:none;isolation:isolate}
+.threshold-figure>.portrait{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(3px 9px 4px #172a5612)}
+.threshold-figure .portrait-status{color:#b19560;font-size:11px;top:36%}
+.threshold-figure .portrait-retry{background:#f1eee5;color:#233c91}
+.threshold-portal-number{position:absolute;left:50.7%;top:86%;font:12px var(--font-classic,serif);letter-spacing:3px;opacity:.5}
+.threshold-doors{position:absolute;inset:0;z-index:5;pointer-events:none}
+.threshold-door{position:absolute;left:0;top:0;width:0;height:auto;aspect-ratio:7/12;container-type:inline-size;display:block;padding:0;border:0;background:none;transform:translate(-50%,-50%);transform-origin:center;pointer-events:auto;visibility:hidden}
+.threshold-door[aria-current=true]{pointer-events:none}
+.threshold-door-frame{position:absolute;inset:0;display:block;background:linear-gradient(145deg,#f9f5e9,#e8e4d8 75%);box-shadow:3px 4px 0 #233c9114,0 4px 12px #28355410;overflow:hidden;transition:box-shadow .25s}
+.threshold-door-frame:before{content:"";position:absolute;inset:2%;border:1px solid #233c911c;pointer-events:none;z-index:3}
+.threshold-door-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 52%,#f1eee550 66%,#f1eee5d9 80%,#233c91 83%,#233c91 100%);pointer-events:none;z-index:1}
+.threshold-door-sky{position:absolute;inset:0;color:#233c913d;pointer-events:none}
+.threshold-door-sky svg,.threshold-door-edging svg{display:block;width:100%;height:100%;stroke:currentColor;stroke-width:.65}
+.threshold-door-image{position:absolute;width:170%;height:100%;left:-35%;top:4%;object-fit:cover;object-position:50% 5%;filter:grayscale(.45) saturate(.7);mix-blend-mode:multiply;opacity:.85;transition:filter .3s,opacity .3s}
+.threshold-door-edging{position:absolute;inset:0;z-index:3;pointer-events:none}
+.threshold-door-edging .card-blue{stroke:#233c91;stroke-width:1.3}.threshold-door-edging .card-gold{stroke:#b39660;stroke-width:.8}.threshold-door-edging .card-gold-fill{stroke:none;fill:#b39660}
+.threshold-door-no{position:absolute;left:11%;bottom:5.7%;z-index:4;font:clamp(6px,6.5cqw,12px) var(--font-classic,serif);letter-spacing:1px;color:#eee1c3}
+.threshold-door-mark{position:absolute;left:31%;bottom:6.2%;font:clamp(3px,3cqw,5px) var(--font-mono,monospace);letter-spacing:.2em;color:#e8dbb5;z-index:4}
+.threshold-door-emblem{position:absolute;right:10%;bottom:4.2%;width:15%;height:11.25%;object-fit:contain;z-index:4;filter:brightness(0) saturate(100%) invert(86%) sepia(24%) saturate(395%) hue-rotate(350deg) brightness(96%) contrast(84%)}
+.threshold-door-caption{position:absolute;left:-12%;right:-12%;top:104%;font:clamp(8px,6.5cqw,14px) var(--font-body,serif);letter-spacing:1px;white-space:nowrap;opacity:.85}
+.threshold-door[data-distance="4"] .threshold-door-caption,.threshold-door[data-distance="5"] .threshold-door-caption{display:none}
+.threshold-door[data-distance="4"] .threshold-door-image{opacity:.65}.threshold-door[data-distance="5"] .threshold-door-image{opacity:.5}
+.threshold-door:hover .threshold-door-image,.threshold-door:focus-visible .threshold-door-image{filter:none;opacity:.95}
+.threshold-door:hover .threshold-door-frame,.threshold-door:focus-visible .threshold-door-frame{box-shadow:4px 5px 0 #233c9129,0 5px 15px #28355420}
+.threshold-door:hover .threshold-door-caption{color:#233c91;opacity:1}
+/* Finished illustration fills its 3:4 card without the portrait crop or wash. */
+.threshold-door.has-illustration .threshold-door-image{inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:none;mix-blend-mode:normal;opacity:1}
+.threshold-door.has-illustration .threshold-door-sky{display:none}
+.threshold-door.has-illustration .threshold-door-frame:after{background:linear-gradient(transparent 86%,#172e7040 93%,#172e7080)}
+.threshold-door.has-illustration .card-blue{stroke:#d9c69d}
+.threshold-door.has-illustration .card-gold-fill{display:none}
+.threshold-door.has-tarot .threshold-door-edging,.threshold-door.has-tarot .threshold-door-no,.threshold-door.has-tarot .threshold-door-mark,.threshold-door.has-tarot .threshold-door-emblem,.threshold-door.has-tarot .threshold-door-frame:after{display:none}
+/* Approved tarot placement: 7:12, artwork inset 4%, independent frame and numeral. */
+.threshold-door.has-layered-tarot .threshold-door-image{inset:4%;width:92%;height:92%;object-fit:cover}
+.has-layered-tarot .threshold-door-frame{border-radius:3%;background:transparent}
+.has-layered-tarot .threshold-door-frame:before{display:none}
+.threshold-tarot-overlay{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.threshold-tarot-numeral{position:absolute;left:44%;top:93.8%;width:12%;height:3.6%;display:grid;place-items:center;z-index:4;color:#695b43;font:5.2cqw Georgia,serif;letter-spacing:.06em}
+.threshold-dossier{position:absolute;left:68%;right:5%;top:max(10%,84px);bottom:7.5%;z-index:12;display:flex;flex-direction:column;min-height:0;background:transparent;transition:left .8s cubic-bezier(.2,.7,.2,1),top .8s,bottom .8s;}
+.threshold-dossier-heading{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-shrink:0;padding-bottom:22px;border-bottom:1px solid #ad8b514d}
+.threshold-dossier-heading:after{content:"";position:absolute;bottom:-1px;left:0;width:36px;height:2px;background:var(--threshold-blue)}
+.threshold-dossier-heading .threshold-overline{font-size:8px;letter-spacing:2px;color:#7d8290}
+.threshold-dossier h2{font-size:32px;letter-spacing:3px;font-weight:500;margin:9px 0 0;line-height:1.4;color:#233c77}
+.threshold-dossier-heading .threshold-seal>img{width:50px;height:50px;flex-shrink:0;opacity:.75;object-fit:contain;filter:brightness(0) saturate(100%) invert(56%) sepia(30%) saturate(612%) hue-rotate(1deg) brightness(94%) contrast(88%)}
+.threshold-role{font-size:12px;letter-spacing:1px;line-height:1.8;color:#747d8d;margin:9px 0 0}
+.threshold-role:empty{display:none}
+.threshold-facts{flex-shrink:0;border:0;margin:22px 0 0;padding:0 0 0 15px;border-left:2px solid #233c9133;font-size:14px;line-height:1.85}
+.threshold-facts>div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:16px;margin:0}
+.threshold-facts>div+div{margin-top:8px}
+.threshold-facts dt{font:11px/2.4 var(--font-ui,sans-serif);letter-spacing:2px;color:#7b818b}.threshold-facts dd{margin:0;overflow-wrap:anywhere;color:#606d82}
+.threshold-facts>div:first-child dd{font-size:16px;line-height:1.7;color:#263a65}
+.threshold-facts strong{font-weight:400}.threshold-facts .lore-emphasis{color:#8f7549}
+.threshold-story-heading{display:flex;align-items:center;gap:12px;flex-shrink:0;padding:28px 0 18px}
+.threshold-story-heading h3{font-size:14px;letter-spacing:1.5px;font-weight:500;margin:0;white-space:nowrap;color:#233c77}
+.threshold-story-heading>span{font:8px var(--font-mono,monospace);letter-spacing:1.5px;color:#8c929c}
+.threshold-story-heading:after{content:"";height:1px;flex:1;background:#233c911c;margin-left:6px}
+.threshold-story{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b99e6d60 transparent;padding:0 18px 16px 0;font-size:17px;line-height:1.95;color:#3d495d;mask-image:linear-gradient(#000 calc(100% - 12px),transparent)}
+.threshold-story p{margin:0 0 1em}.threshold-story>p:first-child{color:#263a65}
+.threshold-story .lore-emphasis{color:#9c7c43}.threshold-story strong{font-weight:500}
+.threshold-story blockquote{margin:20px 0;padding-left:16px;border-left:1px solid #ad8b5155;font-style:italic}
+.threshold-story cite{display:block;font-style:normal;font-size:11px}.threshold-story img{max-width:100%;height:auto}.threshold-story figure{margin:20px 0}
+.threshold-reading-footer{display:flex;justify-content:space-between;align-items:center;flex-shrink:0;border-top:1px solid #233c9125;padding-top:12px;gap:15px}
+.threshold-reading-footer>button{display:flex;align-items:center;gap:12px;border:0;background:none;padding:5px 0;font-size:12px;letter-spacing:1px;color:#233c77}
+.threshold-reading-footer>button:hover{color:#94713b}
+.threshold-reading-footer svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1}
+.threshold-reading-footer>span{font-size:11px;letter-spacing:1px;color:#8b8e95}
+.threshold-index{position:absolute;left:4%;bottom:6.5%;z-index:15;display:flex;align-items:center;gap:10px}
+.threshold-index-label{font-size:12px;letter-spacing:2px;margin-right:9px;opacity:.65}
+.threshold-index button{border:0;background:none;padding:8px 5px;min-width:28px;color:#233c91}
+.threshold-index>button>svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1}
+.threshold-index-items{display:flex;gap:6px}
+.threshold-index-items button{font:12px var(--font-mono,monospace);position:relative;opacity:.4;transition:opacity .25s}
+.threshold-index-items button[aria-current=true]{opacity:1}
+.threshold-index-items button[aria-current=true]:after{content:"";position:absolute;bottom:1px;left:50%;width:3px;height:3px;background:#ad8b51;transform:translateX(-50%) rotate(45deg)}
+.threshold-index-items button:hover{opacity:1}
+.threshold-colophon{position:absolute;left:68%;right:5%;bottom:2.7%;display:flex;flex-direction:column;gap:5px;pointer-events:none}
+.threshold-colophon i{font:italic 14px var(--font-classic,serif)}
+.threshold-colophon>span{font-size:9px;letter-spacing:1px;opacity:.55}
+.threshold-motion{position:absolute;left:4%;bottom:2.6%;z-index:15;font-size:9px;letter-spacing:2px;border:0;background:none;padding:0;color:#68738d}
+.threshold-motion>span{font-size:16px;color:#ad8b51;vertical-align:middle;margin-right:7px}
+.threshold-live{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.threshold[data-reading=true] .threshold-world{transform:translateX(-7%)}
+.threshold[data-reading=true] .threshold-section{opacity:0}
+.threshold[data-reading=true] .threshold-doors{opacity:.25;transition:opacity .7s}
+.threshold[data-reading=true] .threshold-dossier{left:59%;top:max(9%,84px);bottom:7.5%;background:transparent;padding-left:24px}
+.threshold[data-reading=true] .threshold-story{font-size:18px;line-height:2.1}
+.threshold[data-reading=true] .threshold-colophon{opacity:0}
+.threshold[data-reading=true] #threshold-read svg{transform:rotate(180deg)}
+.threshold.has-error .threshold-live{position:fixed;left:50%;top:45%;clip-path:none;width:auto;height:auto;transform:translate(-50%,-50%);padding:25px;background:#f1eee5;border:1px solid #ad8b51;z-index:100}
+@media(max-width:1150px) and (min-width:761px){
+ .threshold-dossier{left:68%;right:3%;top:max(10%,84px);bottom:8%}.threshold-colophon{left:68%;right:3%;font-size:12px}
+ .threshold-identity h1{font-size:33px}.threshold-identity>p{font-size:11px;letter-spacing:1px}
+ .threshold-dossier h2{font-size:28px}.threshold-role{font-size:11px}.threshold-facts{font-size:13px;margin-top:18px}.threshold-facts>div{gap:10px}.threshold-facts>div:first-child dd{font-size:15px}.threshold-story{font-size:15px}.threshold-story-heading{padding:22px 0 14px}
+ .threshold-index{gap:4px}.threshold-index-label{display:none}.threshold-index-items{gap:0}
+}
+@media(max-height:760px) and (min-width:761px){
+ .threshold-identity h1{font-size:36px;margin:8px 0}.threshold-overline{font-size:8px}.threshold-identity>p{font-size:11px}
+ .threshold-dossier{top:max(10%,84px);bottom:8%}.threshold-dossier h2{font-size:28px}.threshold-dossier-heading{padding-bottom:16px}.threshold-dossier-heading .threshold-seal>img{width:44px;height:44px}.threshold-role{margin:7px 0 0;font-size:11px}.threshold-facts{margin-top:16px;font-size:13px}.threshold-facts>div:first-child dd{font-size:15px}.threshold-story-heading{padding:20px 0 13px}.threshold-story{font-size:15px;line-height:1.95}.threshold-reading-footer{padding-top:8px}
+ .threshold-colophon{bottom:2.5%}.threshold-colophon>span{display:none}.threshold-colophon i{font-size:12px}.threshold-door-caption{font-size:12px}
+}
+@media(max-width:760px){
+ .threshold{height:auto;min-height:100dvh;overflow:hidden;padding-bottom:42px}
+ .threshold-brand{left:12%;top:26px;font-size:10px;letter-spacing:4px;gap:7px}.threshold-brand span{font-size:8px;letter-spacing:3px}
+ .threshold-section{left:5.5%;top:76px;gap:5px}.threshold-section>span:first-child{font-size:6px;letter-spacing:2px}.threshold-section>span:last-child{font-size:18px;letter-spacing:3px}
+ .threshold-world{position:relative;height:max(650px,91svh);transform:none!important}
+ .threshold-shadow{left:34%;top:13%;width:40%;height:68%}.threshold-shadow img{height:108%;top:19%}
+ .threshold-identity{left:38%;top:16%;width:35%}.threshold-overline{font-size:6px;letter-spacing:1px}.threshold-identity h1{font-size:29px;margin:10px 0;letter-spacing:0}.threshold-identity>p{font-size:8px;letter-spacing:1px;max-width:145px}.threshold-identity>p:before{width:9px;margin-right:5px}.threshold-vertical{left:-20px;top:135px;font-size:5px;letter-spacing:3px}
+ .threshold-figure{left:19%;top:31%;bottom:auto;width:82%;height:58%}.threshold-figure>.portrait{height:100%;left:50%}
+ .threshold-portal-number{left:78%;top:83%;font-size:8px}
+ .threshold-door-caption{font-size:8px;letter-spacing:0}.threshold-door[data-distance="3"] .threshold-door-caption{display:none}.threshold-door-no{letter-spacing:0}
+ .threshold-index{top:calc(max(650px,91svh) - 42px);bottom:auto;left:50%;transform:translateX(-50%);gap:7px;white-space:nowrap}.threshold-index-label{display:none}.threshold-index-items{gap:4px}.threshold-index button{min-width:28px;padding:8px 5px;font-size:10px}
+ .threshold-dossier,.threshold[data-reading=true] .threshold-dossier{position:relative;inset:auto;margin:26px 8% 0;padding:0;background:none;width:84%;height:auto;max-height:none}
+ .threshold-dossier h2{font-size:28px}.threshold-dossier-heading .threshold-overline{font-size:8px}.threshold-dossier-heading .threshold-seal>img{width:44px;height:44px}.threshold-role{font-size:12px}.threshold-facts{font-size:13px}.threshold-facts>div{gap:12px}.threshold-facts>div:first-child dd{font-size:15px}
+ .threshold-story{flex:none;max-height:390px;font-size:16px;padding-bottom:15px;line-height:1.95}
+ .threshold[data-reading=true] .threshold-story{max-height:none;overflow:visible;font-size:16px;mask-image:none}
+ .threshold[data-reading=true] .threshold-doors{opacity:1}.threshold[data-reading=true] .threshold-section{opacity:1}.threshold-story-heading{padding-top:24px}
+ .threshold-reading-footer{padding-top:18px;margin-top:4px}.threshold-colophon{position:relative;inset:auto;margin:42px 8% 0}.threshold[data-reading=true] .threshold-colophon{opacity:1}
+ .threshold-motion{bottom:18px;left:auto;right:8%;font-size:8px}.threshold-paper{position:absolute;inset:0}
+}
+.threshold-facts>div:first-child dd{font-size:inherit;line-height:inherit}
+.threshold-seal{position:relative;flex:0 0 100px;width:100px;height:100px;display:grid;place-items:center}
+.threshold-seal-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke-width:.65}
+.seal-diamond{stroke:#ad8b5166}.seal-inner{stroke:#233c912b}
+.seal-rules{stroke:#ad8b514d}.seal-points{fill:#ad8b5180;stroke:none}
+.threshold-seal>img{position:relative;z-index:1}
+.threshold-seal:has(img[hidden]){visibility:hidden}
+@media(max-height:760px) and (min-width:761px){.threshold-seal{flex-basis:86px;width:86px;height:86px}}
+@media(max-width:760px){.threshold-seal{flex-basis:82px;width:82px;height:82px}}
+/* The archive seal balances the title; the reading rule shares the index baseline. */
+.threshold-dossier-heading .threshold-seal>img{width:76px;height:76px;opacity:.9}
+@media(min-width:761px){
+ .threshold-dossier,.threshold[data-reading=true] .threshold-dossier{bottom:6.5%}
+ .threshold-reading-footer{height:34px;padding-top:0}
+}
+@media(max-height:760px) and (min-width:761px){.threshold-dossier-heading .threshold-seal>img{width:64px;height:64px}}
+@media(max-width:760px){.threshold-dossier-heading .threshold-seal>img{width:62px;height:62px}}
+@media(prefers-reduced-motion:reduce){.threshold *{animation:none!important;transition:none!important}}
+
+/* One proportional masthead: positions, tracking and type share one scale. */
+.threshold-masthead{position:absolute;left:12%;top:4.5%;z-index:10;display:flex;align-items:flex-start;gap:2.1em;font-size:.79365vw;white-space:nowrap}
+.threshold-masthead .threshold-brand,.threshold-masthead .threshold-section{position:static;flex:none;top:auto;left:auto}
+.threshold-masthead .threshold-brand{font-size:1em;letter-spacing:.333em;gap:.667em;line-height:1.4}
+.threshold-masthead .threshold-brand span{font-size:.75em;letter-spacing:.333em;line-height:1.5}
+.threshold-masthead .threshold-section{gap:.583em}
+.threshold-masthead .threshold-section>span:first-child{font-size:.667em;letter-spacing:.375em;line-height:1.4}
+.threshold-masthead .threshold-section>span:last-child{font-size:1.917em;letter-spacing:.217em;line-height:1.4}
+@media(max-width:760px){.threshold-masthead{top:26px;font-size:clamp(8px,2.3vw,12px)}}
+
+/* Shared ultramarine baseline echoes the homepage. */
+.threshold-page-colophon{position:absolute;left:0;right:0;bottom:0;z-index:25;background:#233c91}
+
+/* Flat architectural friezes repeat at their natural aspect ratio. */
+.threshold-court-background{background-size:cover;background-position:center bottom;background-repeat:no-repeat}
+.threshold-court-background[data-repeat="true"]{background-size:auto var(--frieze-scale,100%);background-repeat:repeat-x;background-position:left bottom}
+.threshold-paper{opacity:.34;mix-blend-mode:normal;background-size:100% 100%;background-repeat:no-repeat}
+.threshold-page-colophon{transition:background-color .4s ease}
+@media(prefers-reduced-motion:reduce){.threshold-page-colophon{transition:none}}
+
+/* Paper grain belongs behind the entire portrait stacking context. */
+.threshold-paper{z-index:1}
+.threshold-world{z-index:2}
+
+/* One Babel tower, with only the Shinar plain extended sideways. */
+.threshold-court-background[data-babel="true"]{background-size:100% auto;background-position:left bottom;background-repeat:no-repeat}
+
+/* Inset inscription; portrait remains above it while headings keep their own layer. */
+.threshold-world>.threshold-vertical{left:30%;top:calc(4.5% + 192px);z-index:6;pointer-events:none}
+@media(max-width:760px){.threshold-world>.threshold-vertical{left:38%;top:calc(16% + 147px)}}

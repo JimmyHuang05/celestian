@@ -1,21 +1,23 @@
 import { getSoundManager } from '../sound-manager.js'
 import { pageUrl } from '../page-registry.js'
-import { useState, useEffect, useRef, useCallback } from 'react'
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react'
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import supabaseClient from '../lib/supabaseClient'
-import StaticStarfield from '../components/encyclopedia/StaticStarfield.jsx'
-import GalaxyVeil from '../components/encyclopedia/GalaxyVeil.jsx'
-import { galaxyTextureMask } from '../components/encyclopedia/galaxyDensity.js'
-import DataNode from '../components/encyclopedia/DataNode.jsx'
+import StarAtlas from '../components/encyclopedia/StarAtlas.jsx'
+import CharacterNightfall from '../components/encyclopedia/CharacterNightfall.jsx'
+import AtlasMusicControl from '../components/AtlasMusicControl.jsx'
 import StandardDetail from '../components/encyclopedia/StandardDetail.jsx'
-import AeonDetail from '../components/encyclopedia/AeonDetail.jsx'
 import '../page-actions.css'
 import './encyclopedia.css'
 import VersionBadge from '../components/VersionBadge.jsx'
-import ASSETS_BASE from '../constants.js'
 import { openCharacterProfile } from '../profile-navigation.js'
 import useGalaxyArrival from '../components/encyclopedia/useGalaxyArrival.js'
 import { openMusicPage } from '../music-navigation.js'
+import { warmMapPlus } from '../mapplus-startup.js'
+
+const loadAeonPortal = () => import('../components/encyclopedia/AeonPortal.jsx')
+const AeonPortal = lazy(loadAeonPortal)
+const AtlasRingPortal = lazy(() => loadAeonPortal().then(module => ({ default: module.AtlasRingPortal })))
 
 const desktopNodes = [
   { id: 'aeons', layer: 0, title: '神', subtitle: '神祇', icon: '/images/icons/aeons.svg', current: 0, total: 14, alien: 'A E O N S', pos: { top: '55%', left: '50%' }, scale: 1.3 },
@@ -23,7 +25,7 @@ const desktopNodes = [
   { id: 'enemies', layer: 2, title: '敌对物种', subtitle: '敌对物种', icon: '/images/icons/enemies.svg', current: 0, total: 27, alien: 'B E A S T M U T A T I O N', pos: { top: '30%', left: '35%' }, scale: 0.9 },
   { id: 'relics', layer: 3, title: '圣物', subtitle: '圣物', icon: '/images/icons/relics.svg', current: 0, total: 12, alien: 'A R T I F A C T S', pos: { top: '76%', left: '72%' }, scale: 0.85 },
   { id: 'factions', layer: 4, title: '势力', subtitle: '势力', icon: '/images/icons/factions.svg', current: 0, total: 25, alien: 'F A C T I O N S', pos: { top: '65%', left: '30%' }, scale: 0.85 },
-  { id: 'gallery', layer: 5, title: '留影', subtitle: '视觉档案', destination: '/map/', icon: '/images/icons/titans.svg', current: 0, total: 11, alien: 'G A L L E R Y', pos: { top: '50%', left: '18%' }, scale: 0.75 },
+  { id: 'gallery', layer: 5, title: '留影', subtitle: '海陆图志', destination: '/mapplus/', icon: '/images/icons/titans.svg', current: 0, total: 11, alien: 'G A L L E R Y', pos: { top: '50%', left: '18%' }, scale: 0.75 },
   { id: 'terms', layer: 6, title: '专有名词', subtitle: '专有名词', icon: '/images/icons/terms.svg', current: 0, total: 129, alien: 'I N D E X T E R M S', pos: { top: '50%', left: '80%' }, scale: 0.75 },
 ]
 
@@ -33,25 +35,24 @@ const mobileNodes = [
   { id: 'enemies', layer: 2, title: '敌对物种', subtitle: '敌对物种', icon: '/images/icons/enemies.svg', current: 0, total: 27, alien: 'B E A S T M U T A T I O N', pos: { top: '70%', left: '28%' }, scale: 0.8 },
   { id: 'relics', layer: 3, title: '圣物', subtitle: '圣物', icon: '/images/icons/relics.svg', current: 0, total: 12, alien: 'A R T I F A C T S', pos: { top: '25%', left: '75%' }, scale: 0.75 },
   { id: 'factions', layer: 4, title: '势力', subtitle: '势力', icon: '/images/icons/factions.svg', current: 0, total: 25, alien: 'F A C T I O N S', pos: { top: '65%', left: '75%' }, scale: 0.75 },
-  { id: 'gallery', layer: 5, title: '留影', subtitle: '视觉档案', destination: '/map/', icon: '/images/icons/titans.svg', current: 0, total: 11, alien: 'G A L L E R Y', pos: { top: '85%', left: '60%' }, scale: 0.65 },
+  { id: 'gallery', layer: 5, title: '留影', subtitle: '海陆图志', destination: '/mapplus/', icon: '/images/icons/titans.svg', current: 0, total: 11, alien: 'G A L L E R Y', pos: { top: '85%', left: '60%' }, scale: 0.65 },
   { id: 'terms', layer: 6, title: '专有名词', subtitle: '专有名词', icon: '/images/icons/terms.svg', current: 0, total: 129, alien: 'I N D E X T E R M S', pos: { top: '15%', left: '50%' }, scale: 0.65 },
 ]
 
 const bgColors = {
-  aeons: '#070709',
   gallery: '#050505',
 }
 
-function EncyclopediaPage({ onArrivalReady }) {
+function EncyclopediaPage({ onArrivalReady, renderMap }) {
   const arrival = useGalaxyArrival(onArrivalReady)
   const navigate = useNavigate()
+  const { state: routeState } = useLocation()
   const { nodeId } = useParams()
   const [searchParams] = useSearchParams()
   const entryId = searchParams.get('id')
 
   const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
   const allNodes = isMobile ? mobileNodes : desktopNodes
-  const arrivalOrder = [...allNodes].sort((a, b) => a.scale - b.scale || a.layer - b.layer)
 
   const nodeFromUrl = nodeId ? allNodes.find(n => n.id === nodeId) || null : null
 
@@ -61,8 +62,30 @@ function EncyclopediaPage({ onArrivalReady }) {
   const [isClosing, setIsClosing] = useState(false)
 
   const [panelStyle, setPanelStyle] = useState(null)
+  const nightfall = useRef(null)
+  const atlas = useRef(null)
+  const restoreAtlasFocus = useRef(null)
+  const [characterPhase, setCharacterPhase] = useState('home')
 
   const hasEverHadEntryId = useRef(false)
+
+  useEffect(() => {
+    if (nodeId || renderMap || arrival.phase || characterPhase !== 'home') return
+    if (restoreAtlasFocus.current) {
+      atlas.current?.querySelector(`[data-node-id="${restoreAtlasFocus.current}"]`)?.focus({ preventScroll: true })
+      restoreAtlasFocus.current = null
+    }
+    const warmHomeLinks = () => {
+      warmMapPlus()
+      loadAeonPortal().catch(() => {})
+    }
+    if (!window.requestIdleCallback) {
+      const timer = setTimeout(warmHomeLinks, 1000)
+      return () => clearTimeout(timer)
+    }
+    const idle = window.requestIdleCallback(warmHomeLinks)
+    return () => window.cancelIdleCallback(idle)
+  }, [nodeId, renderMap, arrival.phase, characterPhase])
 
   useEffect(() => {
     if (entryId) {
@@ -115,9 +138,8 @@ function EncyclopediaPage({ onArrivalReady }) {
         return;
       }
       if (nodeFromUrl.id === 'characters') {
-        const target = `/character-profile.html${window.location.search}`
         navigate('/encyclopedia', { replace: true })
-        setTimeout(() => openCharacterProfile(target), 0)
+        setTimeout(() => nightfall.current?.enter(entryId || undefined), 0)
         return
       }
       setActiveNode(nodeFromUrl)
@@ -128,7 +150,8 @@ function EncyclopediaPage({ onArrivalReady }) {
 
   const openDetail = useCallback((node, event) => {
     if (node.destination) {
-      navigate(node.destination)
+      restoreAtlasFocus.current = node.id
+      navigate(node.destination, { state: { fromAtlasGallery: true } })
       return
     }
     if (node.id === 'factions') {
@@ -136,10 +159,16 @@ function EncyclopediaPage({ onArrivalReady }) {
       return;
     }
     if (node.id === 'characters') {
-      openCharacterProfile('/character-profile.html')
+      if (nightfall.current) nightfall.current.enter()
+      else openCharacterProfile('/character-profile.html')
       return
     }
     if (isTransitioning) return
+    if (node.id === 'aeons') {
+      restoreAtlasFocus.current = 'aeons'
+      navigate('/encyclopedia/aeons', { state: { fromAtlas: true } })
+      return
+    }
     setIsTransitioning(true)
 
     const bgColor = bgColors[node.id] || '#f9fafb'
@@ -222,57 +251,42 @@ function EncyclopediaPage({ onArrivalReady }) {
     }
   }, [nodeId, navigate])
 
-  const renderDetailComponent = () => {
-    if (!activeNode) return null
-    const compType = activeNode.id === 'aeons' ? 'AeonDetail' : 'StandardDetail'
-    const commonProps = { node: activeNode, isMobile, onClose: closeDetail, supabaseClient, entryId, onEntryChange }
-    if (compType === 'StandardDetail') return <StandardDetail {...commonProps} />
-    if (compType === 'AeonDetail') return <AeonDetail {...commonProps} />
-    return null
-  }
+  const closeAtlasPage = useCallback(() => navigate('/encyclopedia', { replace: true }), [navigate])
+  const covered = Boolean(nodeId || renderMap)
 
   return (
+    <CharacterNightfall ref={nightfall} onPhaseChange={setCharacterPhase}>
     <div id="encyclopedia-app" data-arrival={arrival.phase || undefined} tabIndex={-1} aria-busy={Boolean(arrival.phase)}>
-      <div inert={Boolean(nodeId)} aria-hidden={Boolean(nodeId)} className="encyclopedia-sky relative w-full h-screen overflow-hidden font-serif select-none bg-gray-900"
+      <div ref={atlas} inert={covered} aria-hidden={covered} className="encyclopedia-sky relative w-full h-screen overflow-hidden font-serif select-none bg-gray-900"
         onContextMenu={(e) => e.preventDefault()}
       >
-        <div className="encyclopedia-arrival-texture absolute inset-0 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]" style={{ maskImage: galaxyTextureMask, maskSize: '100% 100%', maskRepeat: 'no-repeat' }} aria-hidden="true" />
-        <div className="encyclopedia-arrival-stars absolute inset-0 pointer-events-none">
-          {activeNode?.id !== 'gallery' && <StaticStarfield />}
-        </div>
-        <div className="encyclopedia-arrival-stars absolute inset-0 pointer-events-none z-[1]">
-          {activeNode?.id !== 'gallery' && <GalaxyVeil />}
-        </div>
-
-
-
         <div inert={Boolean(arrival.phase)} className="encyclopedia-arrival-content absolute inset-0 z-10">
-          <div className="absolute inset-0" style={{ zIndex: 20 }}>
-            {nodes.map(node => (
-              <DataNode
-                key={node.id}
-                node={node}
-                arrivalOrder={arrivalOrder.findIndex(item => item.id === node.id)}
-                isMobile={isMobile}
-                onHoverNode={playHoverSfx}
-                onClickNode={openDetail}
-              />
-            ))}
-          </div>
-
-          <VersionBadge position="bottom-right" />
+          <StarAtlas nodes={nodes} onHoverNode={playHoverSfx} onClickNode={openDetail} active={!covered && !arrival.phase && characterPhase === 'home'} />
+          <AtlasMusicControl showPlayer={false} />
+          <button className="page-action page-action--close atlas-refresh-control" type="button" onClick={() => window.location.reload()} aria-label="刷新主页" title="刷新主页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M19.4 12a7.5 7.5 0 1 0-1.8 5.4M20 12l-2.7-4.3" /></svg></button>
+          <div className="star-atlas-version"><VersionBadge position="bottom-right" /></div>
         </div>
 
       </div>
 
       {panelStyle && <div style={panelStyle} />}
 
-      {nodeId && nodeFromUrl && (
+      {renderMap && <Suspense fallback={null}>
+        <AtlasRingPortal atlas={atlas} animateEntrance nodeId="gallery" onClose={closeAtlasPage}
+          renderPage={renderMap} waitForReady />
+      </Suspense>}
+      {nodeId === 'aeons' ? (
+        <Suspense fallback={null}>
+          <AeonPortal atlas={atlas} animateEntrance={routeState?.fromAtlas} initialId={entryId} onClose={closeAtlasPage} />
+        </Suspense>
+      ) : nodeId && activeNode?.id === nodeId && (
         <div className={`fixed inset-0 z-[201] transition-opacity duration-200 ${isClosing ? 'opacity-0' : 'opacity-100'}`} style={{ fontFamily: "var(--font-body)" }}>
-          {renderDetailComponent()}
+          <StandardDetail node={activeNode} isMobile={isMobile} onClose={closeDetail}
+            supabaseClient={supabaseClient} entryId={entryId} onEntryChange={onEntryChange} />
         </div>
       )}
     </div>
+    </CharacterNightfall>
   )
 }
 

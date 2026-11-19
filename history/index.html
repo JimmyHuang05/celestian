@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CELESTIAN · 岁月漫游镜 · 历史版本聚合台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+SC:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #080b12;
+      --bg-panel: rgba(13, 18, 28, 0.85);
+      --bg-sidebar: #0a0e18;
+      --border-gold: rgba(212, 181, 142, 0.25);
+      --border-light: rgba(255, 255, 255, 0.08);
+      --gold-primary: #d4b58e;
+      --gold-hover: #f3dfc1;
+      --text-main: #f1eee5;
+      --text-muted: #8e9bb0;
+      --sidebar-width: 320px;
+      --header-height: 52px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg-dark); color: var(--text-main);
+      font-family: "Noto Serif SC", "Cinzel", serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #app {
+      display: flex; width: 100vw; height: 100vh; overflow: hidden;
+    }
+
+    /* --- SIDEBAR --- */
+    aside.sidebar {
+      width: var(--sidebar-width); height: 100%; flex-shrink: 0;
+      background: var(--bg-sidebar); border-right: 1px solid var(--border-gold);
+      display: flex; flex-direction: column; z-index: 20;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    aside.sidebar.collapsed {
+      transform: translateX(calc(-1 * var(--sidebar-width)));
+      margin-right: calc(-1 * var(--sidebar-width));
+    }
+
+    .brand-area {
+      padding: 20px 20px 16px; border-bottom: 1px solid var(--border-light);
+      background: linear-gradient(180deg, rgba(212, 181, 142, 0.08) 0%, transparent 100%);
+    }
+    .brand-eyebrow {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      letter-spacing: 0.28em; color: var(--gold-primary); text-transform: uppercase;
+    }
+    .brand-title {
+      font-size: 20px; font-weight: 700; color: #fff; margin-top: 4px;
+      letter-spacing: 0.06em; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand-subtitle {
+      font-size: 11px; color: var(--text-muted); margin-top: 4px; line-height: 1.5;
+    }
+
+    .nav-scroll {
+      flex: 1; overflow-y: auto; padding: 16px 12px 32px;
+    }
+    .nav-scroll::-webkit-scrollbar { width: 4px; }
+    .nav-scroll::-webkit-scrollbar-thumb { background: rgba(212, 181, 142, 0.2); border-radius: 2px; }
+
+    .category-group {
+      margin-bottom: 24px;
+    }
+    .category-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 10px; font-size: 12px; font-weight: 600;
+      color: var(--gold-primary); letter-spacing: 0.08em;
+      border-bottom: 1px solid rgba(212, 181, 142, 0.15); margin-bottom: 8px;
+    }
+    .category-header .cat-icon { font-size: 14px; margin-right: 6px; }
+    .category-header .cat-count {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      color: var(--text-muted); font-weight: 400;
+    }
+
+    .version-item {
+      display: flex; flex-direction: column; padding: 10px 12px;
+      border-radius: 6px; margin-bottom: 6px; cursor: pointer;
+      border: 1px solid transparent; background: rgba(255, 255, 255, 0.02);
+      transition: all 0.2s ease; position: relative;
+    }
+    .version-item:hover {
+      background: rgba(255, 255, 255, 0.06); border-color: rgba(212, 181, 142, 0.3);
+      transform: translateX(2px);
+    }
+    .version-item.active {
+      background: linear-gradient(90deg, rgba(212, 181, 142, 0.16) 0%, rgba(212, 181, 142, 0.04) 100%);
+      border-color: var(--gold-primary);
+    }
+    .version-item.active::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; background: var(--gold-primary); border-radius: 3px 0 0 3px;
+    }
+
+    .item-top {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 3px;
+    }
+    .item-gen {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+      font-weight: 600; letter-spacing: 0.08em; padding: 1px 5px;
+      border-radius: 3px; text-transform: uppercase;
+    }
+    .gen-1 { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+    .gen-2 { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.3); }
+    .gen-3 { background: rgba(234, 179, 8, 0.15); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.3); }
+    .gen-special { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+
+    .item-date {
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #64748b;
+    }
+    .item-title {
+      font-size: 13.5px; font-weight: 600; color: #fff; margin-bottom: 3px;
+    }
+    .version-item.active .item-title { color: var(--gold-hover); }
+    .item-desc {
+      font-size: 11px; color: var(--text-muted); line-height: 1.4;
+    }
+
+    .sidebar-footer {
+      padding: 12px 16px; border-top: 1px solid var(--border-light);
+      background: rgba(0, 0, 0, 0.3); font-size: 11px; color: var(--text-muted);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .sidebar-footer a { color: var(--gold-primary); text-decoration: none; }
+    .sidebar-footer a:hover { text-decoration: underline; }
+
+    /* --- MAIN VIEWPORT AREA --- */
+    main.viewport-area {
+      flex: 1; height: 100%; display: flex; flex-direction: column;
+      position: relative; overflow: hidden; background: #000;
+    }
+
+    /* Top Control Bar */
+    header.viewport-header {
+      height: var(--header-height); flex-shrink: 0;
+      background: var(--bg-panel); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; z-index: 10; gap: 16px;
+    }
+    .header-left {
+      display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1;
+    }
+    .btn-toggle-sidebar {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-light);
+      color: var(--text-main); padding: 5px 9px; border-radius: 4px; flex-shrink: 0;
+      cursor: pointer; font-size: 12px; display: flex; align-items: center; gap: 6px;
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-toggle-sidebar:hover {
+      background: rgba(212, 181, 142, 0.15); border-color: var(--gold-primary); color: var(--gold-primary);
+    }
+    .active-info {
+      display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+    }
+    .active-meta {
+      display: flex; align-items: center; gap: 8px; font-size: 10.5px; white-space: nowrap;
+    }
+    .active-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      padding: 1px 4px; border-radius: 2px; line-height: 1.2;
+    }
+    .active-category {
+      color: var(--gold-primary); font-weight: 500; font-size: 11px;
+    }
+    .active-name {
+      font-size: 14px; font-weight: 700; color: #fff; letter-spacing: 0.04em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; margin-top: 1px;
+    }
+
+    .header-right {
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .btn-action {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-light);
+      color: var(--text-main); padding: 5px 10px; border-radius: 4px;
+      text-decoration: none; font-size: 12px; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
+    }
+    .btn-action:hover {
+      background: rgba(212, 181, 142, 0.15); border-color: var(--gold-primary); color: var(--gold-primary);
+    }
+    .btn-action.highlight {
+      background: rgba(212, 181, 142, 0.18); border-color: var(--gold-primary); color: var(--gold-primary);
+    }
+
+    /* Frame container */
+    .frame-wrapper {
+      flex: 1; width: 100%; height: calc(100% - var(--header-height));
+      position: relative; background: #080b12; overflow: hidden;
+    }
+    iframe#viewer-frame {
+      width: 100%; height: 100%; border: none; display: block;
+      transition: opacity 0.2s ease;
+    }
+    iframe#viewer-frame.loading {
+      opacity: 0.3;
+    }
+
+    .loading-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(8, 11, 18, 0.6); backdrop-filter: blur(4px);
+      z-index: 5; opacity: 0; transition: opacity 0.2s;
+    }
+    .loading-overlay.active { opacity: 1; pointer-events: auto; }
+    .spinner {
+      width: 32px; height: 32px; border: 2px solid rgba(212, 181, 142, 0.2);
+      border-top-color: var(--gold-primary); border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { font-size: 12px; color: var(--gold-primary); letter-spacing: 0.1em; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- 左侧代际目录导航栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-area">
+        <div class="brand-eyebrow">CELESTIAN · CHRONICLES</div>
+        <div class="brand-title">
+          <span>岁月漫游镜</span>
+          <span style="font-size: 12px; font-weight: normal; color: var(--gold-primary);">历史聚合台</span>
+        </div>
+        <div class="brand-subtitle">
+          全站五大体系、跨越三代演进的交互成果留存
+        </div>
+      </div>
+
+      <div class="nav-scroll" id="nav-container">
+        <!-- 动态注入分类和列表 -->
+      </div>
+
+      <div class="sidebar-footer">
+        <span>快捷键: ↑ / ↓ 快速穿梭</span>
+        <a href="/encyclopedia/" target="_blank">返回当前正式版 ↗</a>
+      </div>
+    </aside>
+
+    <!-- 右侧沉浸式浏览主屏 -->
+    <main class="viewport-area">
+      <header class="viewport-header">
+        <div class="header-left">
+          <button class="btn-toggle-sidebar" id="toggle-sidebar" title="收起/展开导航栏">
+            <span id="toggle-icon">◀</span> 目录
+          </button>
+          <div class="active-info">
+            <div class="active-meta">
+              <span class="active-tag gen-1" id="active-tag">GEN 1</span>
+              <span class="active-category" id="active-category">众生录 · 角色演进史</span>
+            </div>
+            <div class="active-name" id="active-name">原版通用 UI 百科资料卡</div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="btn-action" id="btn-reload" title="刷新页面">⟳ 刷新视图</button>
+          <button class="btn-action" id="btn-prev" title="上一个代际">‹ 上一代</button>
+          <button class="btn-action" id="btn-next" title="下一个代际">下一代 ›</button>
+          <a class="btn-action highlight" id="btn-external" href="#" target="_blank" title="在新标签页独立打开此版本">
+            独立全屏打开 ↗
+          </a>
+        </div>
+      </header>
+
+      <div class="frame-wrapper">
+        <div class="loading-overlay" id="loading">
+          <div class="spinner"></div>
+          <div class="loading-text" id="loading-title">正在载入历史图卷…</div>
+        </div>
+        <iframe id="viewer-frame" src="about:blank" title="历史版本视口"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // 历史版本完整数据库
+    const CHRONICLES_DATA = [
+      {
+        category: "众生录 · 角色演进史",
+        icon: "🌌",
+        items: [
+          {
+            id: "char-v1",
+            gen: "GEN 1 · 2024",
+            genClass: "gen-1",
+            title: "第一代 · 原版通用UI资料卡",
+            date: "2024 初代",
+            desc: "经典白底圆角浮层抽屉、天平阵营徽标、传统线框全身立绘与 PREV/NEXT 切换。",
+            url: "/old/encyclopedia/characters?id=2a9bf85c-f975-4054-9597-5f4f11414983"
+          },
+          {
+            id: "char-v2",
+            gen: "GEN 2 · 经典群星",
+            genClass: "gen-2",
+            title: "第二代 · 群星深空天球仪版",
+            date: "2025 占星纪",
+            desc: "幽邃宇宙星空背景、弧形天球仪星轨轮盘角色选择器、金蓝古典字体人物档案面板。",
+            url: "/history/characters/v2-starfield-classic.html"
+          },
+          {
+            id: "char-v3",
+            gen: "GEN 3 · 当前生产",
+            genClass: "gen-3",
+            title: "第三代 · 门廊塔罗呼吸动态版",
+            date: "现行版本",
+            desc: "手作棉纸羊皮底色、6 张重金属巴洛克门廊卡牌、Live 2D 骨骼呼吸与眼睑眨动动效。",
+            url: "/character-profile.html"
+          }
+        ]
+      },
+      {
+        category: "势力档案 · 演进史",
+        icon: "🏛️",
+        items: [
+          {
+            id: "fac-v1",
+            gen: "GEN 1 · 2024",
+            genClass: "gen-1",
+            title: "第一代 · 原版通用UI势力卡",
+            date: "2024 初代",
+            desc: "经典星图抽屉弹窗，完整收录旧版 25 个世界观势力的属性卡与图文设定。",
+            url: "/old/encyclopedia/factions"
+          },
+          {
+            id: "fac-v2-astrology",
+            gen: "GEN 2 · 占星会",
+            genClass: "gen-2",
+            title: "第二代 · 全屏沉浸式 · 永恒不灭的占星会",
+            date: "2025 探索期",
+            desc: "全屏暗色调沉浸式大殿展厅、四幕寓言画卷天幕与天球仪徽记，搭载底部三合一交互式势力切换目录。",
+            url: "/factions/eternal-astrology/"
+          },
+          {
+            id: "fac-v2-affairs",
+            gen: "GEN 2 · 事务署",
+            genClass: "gen-2",
+            title: "第二代 · 全屏沉浸式 · 非常规事务署",
+            date: "2025 探索期",
+            desc: "白云流动的长阶宫殿天顶、双鸦守护红蓝鸢尾盾徽与界限铭文，沉浸式展现奥兰尼亚的隐秘守夜中枢。",
+            url: "/factions/unconventional-affairs/"
+          },
+          {
+            id: "fac-v2-knights",
+            gen: "GEN 2 · 骑士团",
+            genClass: "gen-2",
+            title: "第二代 · 全屏沉浸式 · 帝国骑士团授旗厅",
+            date: "2025 探索期",
+            desc: "大理石拱门石柱授旗大厅、晨曦丁达尔光线、列阵肃立的重装披风侍卫与五面战旗横向阅览台。",
+            url: "/factions/imperial-knights/"
+          },
+          {
+            id: "fac-v3",
+            gen: "GEN 3 · 当前生产",
+            genClass: "gen-3",
+            title: "第三代 · 通用规范势力档案模板",
+            date: "现行版本",
+            desc: "规范化势力档案系统，以及《五军同盟》、《非常规事务署》专属特色专题展台。",
+            url: "/faction-profile.html"
+          }
+        ]
+      },
+      {
+        category: "海陆图志 · 地图演进史",
+        icon: "🗺️",
+        items: [
+          {
+            id: "map-v1",
+            gen: "GEN 1 · 经典复古",
+            genClass: "gen-1",
+            title: "第一代 · 原版 Leaflet 深海羊皮纸地图",
+            date: "2024 初代",
+            desc: "深海蓝底与羊皮纸大陆、风帆战船插绘、大洋航运虚线箭头、物种图腾柱与 67 个点位标。",
+            url: "/old/map/"
+          },
+          {
+            id: "map-v2",
+            gen: "GEN 2 · 当前生产",
+            genClass: "gen-3",
+            title: "第二代 · MapPlus 矢量高精地图",
+            date: "现行版本",
+            desc: "高精度瓦片金字塔、行政区划矢量、手作棉纸底纹、23 艘海面船只 WebP 贴图与万国国旗。",
+            url: "/mapplus/"
+          }
+        ]
+      },
+      {
+        category: "巴别塔工业中枢 · 历史存档",
+        icon: "⚙️",
+        items: [
+          {
+            id: "ind-overview",
+            gen: "中枢大厅",
+            genClass: "gen-special",
+            title: "巴别塔联合工业集群总控大厅",
+            date: "工业纪元",
+            desc: "太空电梯 +12,000M、核反应堆 -1,500M、深海收容区 -2,000M，巴别塔建造纪事与等高线波纹。",
+            url: "/functions?tab=overview"
+          },
+          {
+            id: "ind-ai",
+            gen: "AI 终端",
+            genClass: "gen-special",
+            title: "「全知之眼」在轨 AI 对话平台",
+            date: "AI 平台",
+            desc: "Channel // Logos_ 逻各斯在轨对话终端，巴别塔通用计算高速链路支持。",
+            url: "/functions?tab=ai&uplink=1"
+          },
+          {
+            id: "ind-badge",
+            gen: "制证系统",
+            genClass: "gen-special",
+            title: "统一制证服务平台",
+            date: "干员系统",
+            desc: "巴别塔工业集群干员凭证在线申请、制卡参数定制与通行证办理平台。",
+            url: "/functions/badge"
+          }
+        ]
+      },
+      {
+        category: "原版主页 · 历史原貌",
+        icon: "📜",
+        items: [
+          {
+            id: "home-poem",
+            gen: "诗篇开篇",
+            genClass: "gen-1",
+            title: "《大陆战争纪事》末日残垣诗篇主页",
+            date: "2024 初代",
+            desc: "末日残垣与血河插画、“天上的太阳将要坠下，群星闭上了昏倦的眼睛……”双语开篇。",
+            url: "/old/"
+          },
+          {
+            id: "home-galaxy",
+            gen: "星图总索引",
+            genClass: "gen-1",
+            title: "DATABANK // GALAXY 七大体系经典星图",
+            date: "2024 初代",
+            desc: "包含神祇、角色、敌对物种、圣物、留影、势力、专有名词七大体系的经典星盘图腾。",
+            url: "/old/encyclopedia/"
+          }
+        ]
+      },
+      {
+        category: "旧版创作中枢 · 开发者中心",
+        icon: "🛠️",
+        items: [
+          {
+            id: "dev-hub",
+            gen: "主控大厅",
+            genClass: "gen-special",
+            title: "All in One 开发者中心主控台",
+            date: "2024 - 2026",
+            desc: "综合控制中枢，统括百科词条、海陆图志、系统日志、矢量测绘四大系统模块及外部工具箱。",
+            url: "/history/creation-center/index.html?demo=1"
+          },
+          {
+            id: "dev-entries",
+            gen: "词条系统",
+            genClass: "gen-special",
+            title: "「百科全书」词条与设定编辑器",
+            date: "SYSTEM_01",
+            desc: "基于 Vue 3 + Supabase 构建，支持世界观设定、势力组织、人物传记与历史纪年表的综合数据编辑系统。",
+            url: "/history/creation-center/entries_editor.html"
+          },
+          {
+            id: "dev-map",
+            gen: "地图测绘",
+            genClass: "gen-special",
+            title: "「海陆图志」Leaflet 地图编辑器",
+            date: "SYSTEM_02",
+            desc: "支持三级网络区域划分、地理信息坐标录入、图钉节点拖拽定位与矢量几何编辑控制台。",
+            url: "/history/creation-center/map_editor.html"
+          },
+          {
+            id: "dev-logs",
+            gen: "更新日志",
+            genClass: "gen-special",
+            title: "系统版本更新日志编辑器",
+            date: "SYSTEM_03",
+            desc: "管理网站系统更新发布记录，支持新增、修订与归档版本公告。",
+            url: "/history/creation-center/log_editor.html"
+          },
+          {
+            id: "dev-svg",
+            gen: "矢量工具",
+            genClass: "gen-special",
+            title: "SVG 矢量边界测绘工具",
+            date: "辅助工具",
+            desc: "快速提取地图大陆与群岛边界多边形，构建高精矢量图层坐标体系。",
+            url: "/history/creation-center/svg_editor.html"
+          }
+        ]
+      }
+    ];
+
+    // 平铺列表用于快速上下切换
+    const FLAT_ITEMS = [];
+    CHRONICLES_DATA.forEach(cat => {
+      cat.items.forEach(it => {
+        FLAT_ITEMS.push({ ...it, categoryName: cat.category });
+      });
+    });
+
+    let currentIndex = 0;
+    const navContainer = document.getElementById('nav-container');
+    const frame = document.getElementById('viewer-frame');
+    const loading = document.getElementById('loading');
+    const loadingTitle = document.getElementById('loading-title');
+    const activeTag = document.getElementById('active-tag');
+    const activeCategory = document.getElementById('active-category');
+    const activeName = document.getElementById('active-name');
+    const btnExternal = document.getElementById('btn-external');
+    const sidebar = document.getElementById('sidebar');
+    const toggleSidebar = document.getElementById('toggle-sidebar');
+    const toggleIcon = document.getElementById('toggle-icon');
+
+    // 渲染左侧导航目录
+    function renderNav() {
+      navContainer.innerHTML = '';
+      CHRONICLES_DATA.forEach(cat => {
+        const group = document.createElement('div');
+        group.className = 'category-group';
+
+        const header = document.createElement('div');
+        header.className = 'category-header';
+        header.innerHTML = `
+          <div><span class="cat-icon">${cat.icon}</span>${cat.category}</div>
+          <span class="cat-count">${cat.items.length} 代</span>
+        `;
+        group.appendChild(header);
+
+        cat.items.forEach(it => {
+          const itemEl = document.createElement('div');
+          itemEl.className = 'version-item';
+          itemEl.id = `item-${it.id}`;
+          itemEl.innerHTML = `
+            <div class="item-top">
+              <span class="item-gen ${it.genClass}">${it.gen}</span>
+              <span class="item-date">${it.date}</span>
+            </div>
+            <div class="item-title">${it.title}</div>
+            <div class="item-desc">${it.desc}</div>
+          `;
+          itemEl.onclick = () => selectItemById(it.id);
+          group.appendChild(itemEl);
+        });
+
+        navContainer.appendChild(group);
+      });
+    }
+
+    // 选中某一代际
+    function selectItemByIndex(idx) {
+      if (idx < 0) idx = FLAT_ITEMS.length - 1;
+      if (idx >= FLAT_ITEMS.length) idx = 0;
+      currentIndex = idx;
+      const target = FLAT_ITEMS[currentIndex];
+
+      // 更新高亮样式
+      document.querySelectorAll('.version-item').forEach(el => el.classList.remove('active'));
+      const activeEl = document.getElementById(`item-${target.id}`);
+      if (activeEl) {
+        activeEl.classList.add('active');
+        activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+
+      // 更新顶部控制条
+      activeTag.className = `active-tag ${target.genClass}`;
+      activeTag.textContent = target.gen;
+      activeCategory.textContent = target.categoryName;
+      activeName.textContent = target.title;
+      btnExternal.href = target.url;
+
+      // 载入 iframe
+      loadingTitle.textContent = `正在载入：${target.title}…`;
+      loading.classList.add('active');
+      frame.classList.add('loading');
+      frame.src = target.url;
+
+      // 保存最后查看的版本到 URL hash
+      window.location.hash = target.id;
+    }
+
+    function selectItemById(id) {
+      const idx = FLAT_ITEMS.findIndex(it => it.id === id);
+      if (idx !== -1) selectItemByIndex(idx);
+    }
+
+    // iframe 加载完成事件
+    frame.addEventListener('load', () => {
+      loading.classList.remove('active');
+      frame.classList.remove('loading');
+    });
+
+    // 控制按钮事件
+    document.getElementById('btn-prev').onclick = () => selectItemByIndex(currentIndex - 1);
+    document.getElementById('btn-next').onclick = () => selectItemByIndex(currentIndex + 1);
+    document.getElementById('btn-reload').onclick = () => {
+      loading.classList.add('active');
+      frame.classList.add('loading');
+      frame.src = FLAT_ITEMS[currentIndex].url;
+    };
+
+    // 折叠侧边栏
+    let isCollapsed = false;
+    toggleSidebar.onclick = () => {
+      isCollapsed = !isCollapsed;
+      sidebar.classList.toggle('collapsed', isCollapsed);
+      toggleIcon.textContent = isCollapsed ? '▶' : '◀';
+    };
+
+    // 键盘快捷键支持
+    window.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        selectItemByIndex(currentIndex - 1);
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        selectItemByIndex(currentIndex + 1);
+      }
+    });
+
+    // 初始化运行
+    renderNav();
+    const initialHash = window.location.hash.replace('#', '');
+    if (initialHash && FLAT_ITEMS.some(it => it.id === initialHash)) {
+      selectItemById(initialHash);
+    } else {
+      selectItemByIndex(0);
+    }
+  </script>
+</body>
+</html>

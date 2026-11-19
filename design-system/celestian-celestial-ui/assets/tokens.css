@@ -1,0 +1,20 @@
+/* Optional, scoped starter. Prefer live project tokens when integrating. */
+.celestian-paper-ui {
+  color-scheme: light;
+  --cel-paper: #f2efe6;
+  --cel-blue: #24438f;
+  --cel-ink: #25375f;
+  --cel-gold: #b18b50;
+  --cel-gold-light: #dcc48f;
+  --cel-paper-edge: #c4ccdc;
+  --cel-muted: #687084;
+  --cel-fine-line: rgb(37 55 95 / 18%);
+  --cel-gold-line: rgb(177 139 80 / 45%);
+  --cel-font-body: var(--font-body, 'Noto Serif SC', 'Songti SC', SimSun, serif);
+  --cel-font-display: var(--font-display, Cinzel, Georgia, serif);
+  --cel-font-mono: var(--font-mono, 'JetBrains Mono', monospace);
+  --cel-font-classic: var(--font-classic, Georgia, serif);
+  background: var(--cel-paper);
+  color: var(--cel-ink);
+  font-family: var(--cel-font-body);
+}

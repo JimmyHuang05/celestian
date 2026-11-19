@@ -62,6 +62,8 @@ npm run dev
 | `npm run lint` | 运行 ESLint |
 | `node --test scripts/music-controller.test.mjs` | 运行音乐控制测试 |
 
+包含 MapPlus 素材的生产构建还需要 Python 3 和 Pillow（`python -m pip install Pillow`）。构建会从当前地图素材生成带内容哈希的浏览数据与瓦片。发布时完整上传 `assets/`，并将构建生成的 `mapplus/index.html` 用于 `/mapplus/`。该入口内嵌了默认底图概览。如果 Python 命令名不同，可以通过 `MAPPLUS_PYTHON` 指定。
+
 ## 代码导览
 
 ```text

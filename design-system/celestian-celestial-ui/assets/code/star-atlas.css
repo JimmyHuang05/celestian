@@ -1,0 +1,95 @@
+/* Paper, cobalt and gold: the approved symmetric celestial stage. */
+.atlas-sound-control,.atlas-refresh-control{color:#f2e8ce;border-color:#dcc48f80;background:#24438f}
+#celestian-star-atlas{width:100%;height:100%;background:#f2efe6}
+#celestian-star-atlas .ca-scene{--ui-scale:1.28;--ca-paper:#f2efe6;--ca-ink:#25375f;--ca-blue:#24438f;--ca-muted:#687084;position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:var(--ca-paper);color:var(--ca-ink);font:400 14px/1.4 Georgia,"Times New Roman","Songti SC","SimSun",serif;isolation:isolate}
+#celestian-star-atlas .ca-scene *{box-sizing:border-box}
+#celestian-star-atlas .ca-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#celestian-star-atlas .ca-header{position:absolute;left:calc(3.5% + var(--header-border-gap,24px));right:48.5%;top:calc(3.5% + var(--header-border-gap,24px));display:flex;justify-content:space-between;pointer-events:none;color:#f2e8ce}
+#celestian-star-atlas .ca-wordmark{font-family:var(--font-display);font-size:12px;letter-spacing:5px;transform:scale(var(--ui-scale));transform-origin:left top}
+#celestian-star-atlas .ca-wordmark>span{display:block;font-size:10px;letter-spacing:5px;margin-top:8px;opacity:.8}
+#celestian-star-atlas button{font-family:inherit;color:inherit;cursor:pointer}
+#celestian-star-atlas .ca-navigation{position:absolute;inset:0;pointer-events:none}
+#celestian-star-atlas .ca-node{position:absolute;width:132px;padding:0 4px 4px;background:none;border:0;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%) scale(var(--ui-scale));pointer-events:auto}
+#celestian-star-atlas .ca-node:focus-visible{outline:1px solid #b18b50;outline-offset:8px;border-radius:4px}
+#celestian-star-atlas .ca-symbol{position:relative;display:block;flex-shrink:0}
+#celestian-star-atlas .ca-node:not(.ca-primary) .ca-symbol{width:var(--orbit-size);height:var(--orbit-size);margin-bottom:14px;background:#f2efe6;border-radius:50%}
+#celestian-star-atlas .ca-name{font-family:var(--font-decorative);font-size:23px;letter-spacing:3px;white-space:nowrap;padding:0 5px;background:#f2efe6}
+#celestian-star-atlas .ca-sub{font-family:var(--font-body);font-size:9px;letter-spacing:1.3px;opacity:.8;margin-top:3px;background:#f2efe6}
+#celestian-star-atlas .ca-count{font-family:var(--font-mono);font-size:11px;letter-spacing:2px;margin-top:6px;min-width:47px;padding:0 0 4px;border-bottom:1px solid #25375f3b;background:#f2efe6}
+#celestian-star-atlas .ca-count em{font-size:9px;font-style:normal;opacity:.4}
+#celestian-star-atlas .ca-latin{font-family:var(--font-mono);font-size:7px;letter-spacing:3.2px;margin-top:6px;opacity:.65;background:#f2efe6}
+#celestian-star-atlas .ca-node[aria-pressed=true] .ca-name{color:var(--ca-blue)}
+#celestian-star-atlas .ca-node[aria-pressed=true] .ca-count{border-color:var(--ca-blue);color:var(--ca-blue)}
+#celestian-star-atlas .ca-primary{width:300px}
+#celestian-star-atlas .ca-primary .ca-symbol{width:clamp(220px,16vw,300px);height:clamp(145px,11vw,185px);margin-bottom:25px}
+#celestian-star-atlas .ca-primary .ca-name{font-size:30px;letter-spacing:10px}
+#celestian-star-atlas .ca-primary .ca-sub{letter-spacing:2px}
+#celestian-star-atlas .ca-primary .ca-count{font-size:13px}
+#celestian-star-atlas .ca-primary .ca-latin{letter-spacing:5px}
+#celestian-star-atlas .ca-node:not(.ca-primary) .animated-emblem{inset:8%;width:84%;height:84%;opacity:.94;filter:none}
+#celestian-star-atlas .orbit-frame{position:absolute;inset:0;border:1.5px solid #24438f;border-radius:50%;pointer-events:none}
+#celestian-star-atlas .orbit-frame:before{content:"";position:absolute;inset:4%;border:1px dashed #24438f88;border-radius:50%;transition:transform 3s linear}
+#celestian-star-atlas .orbit-frame:after{content:"";position:absolute;inset:9%;border:1px solid #24438f55;border-radius:50%}
+#celestian-star-atlas .ca-node:hover .orbit-frame:before,#celestian-star-atlas .ca-node:focus-visible .orbit-frame:before{transform:rotate(180deg)}
+#celestian-star-atlas .ca-node:hover .orbit-frame,#celestian-star-atlas .ca-node[aria-pressed=true] .orbit-frame{border-color:#172e70;box-shadow:0 0 18px #24438f18}
+#celestian-star-atlas .orbit-frame>i,#celestian-star-atlas .orbit-frame>b,#celestian-star-atlas .orbit-frame>em,#celestian-star-atlas .orbit-frame>small{position:absolute;width:5px;height:5px;background:#24438f;border:1px solid #f2efe6;transform:translate(-50%,-50%) rotate(45deg)}
+#celestian-star-atlas .orbit-frame>i{left:50%;top:0}
+#celestian-star-atlas .orbit-frame>b{left:50%;top:100%}
+#celestian-star-atlas .orbit-frame>em{left:0;top:50%}
+#celestian-star-atlas .orbit-frame>small{left:100%;top:50%}
+#celestian-star-atlas .ca-note{position:absolute;bottom:8%;left:clamp(112px,8vw,154px);display:flex;flex-direction:column;max-width:25%;gap:5px;pointer-events:none;transform:scale(var(--ui-scale));transform-origin:left bottom}
+.star-atlas-version>div{bottom:4px;right:16px}
+#celestian-star-atlas .ca-rule{width:38px;height:1px;background:var(--ca-blue);margin-bottom:6px}
+#celestian-star-atlas .ca-note-en{font-size:12px;color:var(--ca-blue)}
+#celestian-star-atlas .ca-note-zh{font-size:9px;letter-spacing:1px;opacity:.65}
+#celestian-star-atlas .ca-note-id{font-size:7px;letter-spacing:2px;margin-top:4px;opacity:.4}
+#celestian-star-atlas .ca-phase{position:absolute;right:4.6%;bottom:9%;width:108px;transform:scale(var(--ui-scale));transform-origin:right bottom}
+#celestian-star-atlas .ca-phase>label{display:flex;justify-content:space-between;font-size:8px;letter-spacing:1.5px;color:var(--ca-muted)}
+#celestian-star-atlas .ca-phase input{appearance:none;width:100%;height:22px;margin:2px 0 0;background:transparent;accent-color:var(--ca-blue);cursor:pointer}
+#celestian-star-atlas .ca-phase input::-webkit-slider-runnable-track{height:1px;background:var(--ca-muted)}
+#celestian-star-atlas .ca-phase input::-webkit-slider-thumb{-webkit-appearance:none;width:7px;height:7px;background:var(--ca-blue);border:0;border-radius:50%;margin-top:-3px}
+#celestian-star-atlas .ca-phase input::-moz-range-track{height:1px;background:var(--ca-muted)}
+#celestian-star-atlas .ca-phase input::-moz-range-thumb{width:7px;height:7px;background:var(--ca-blue);border:0;border-radius:50%}
+#celestian-star-atlas .ca-motion{position:absolute;bottom:4.5%;right:4.2%;border:0;background:none;padding:5px;min-height:30px;font-size:9px;letter-spacing:2px;color:var(--ca-muted);transform:scale(var(--ui-scale));transform-origin:right bottom}
+#celestian-star-atlas .ca-edge-note{position:absolute;bottom:.7%;left:50%;color:#f2e8ce;opacity:.7;transform:translateX(-50%);font-size:8px;letter-spacing:2px;pointer-events:none}
+#celestian-star-atlas .ca-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-height:760px),(min-width:681px) and (max-width:1100px){
+ #celestian-star-atlas .ca-scene{--ui-scale:1.12}
+ #celestian-star-atlas .ca-primary .ca-symbol{width:210px;height:135px;margin-bottom:15px}
+ #celestian-star-atlas .ca-primary .ca-name{font-size:24px}
+ #celestian-star-atlas .ca-node:not(.ca-primary) .ca-symbol{margin-bottom:7px}
+}
+@media(max-height:760px){
+ #celestian-star-atlas .ca-name{font-size:19px}
+ #celestian-star-atlas .ca-sub{font-size:8px}
+ #celestian-star-atlas .ca-count{margin-top:3px;padding-bottom:2px}
+ #celestian-star-atlas .ca-latin{margin-top:3px;font-size:6px}
+}
+@media(max-width:850px) and (min-width:681px){
+ #celestian-star-atlas .ca-node{width:110px}
+ #celestian-star-atlas .ca-primary{width:210px}
+ #celestian-star-atlas .ca-latin{font-size:6px;letter-spacing:2px}
+ #celestian-star-atlas .ca-note-zh{display:none}
+}
+@media(max-width:680px){
+ #celestian-star-atlas .ca-scene{--ui-scale:1}
+ #celestian-star-atlas .ca-header{right:6%}
+ #celestian-star-atlas .ca-wordmark{font-size:11px;letter-spacing:5px}
+ #celestian-star-atlas .ca-node{width:114px}
+ #celestian-star-atlas .ca-primary{width:270px}
+ #celestian-star-atlas .ca-primary .ca-symbol{width:230px;height:120px;margin-bottom:6px}
+ #celestian-star-atlas .ca-primary .ca-name{font-size:21px}
+ #celestian-star-atlas .ca-node:not(.ca-primary) .ca-symbol{margin-bottom:6px}
+ #celestian-star-atlas .ca-name{font-size:18px}
+ #celestian-star-atlas .ca-count{margin-top:2px;padding-bottom:1px}
+ #celestian-star-atlas .ca-sub{font-size:8px}
+ #celestian-star-atlas .ca-latin{font-size:6px;letter-spacing:2px;margin-top:2px}
+ #celestian-star-atlas .ca-note{left:100px;bottom:4.7%;max-width:calc(100% - 230px);gap:4px}
+ #celestian-star-atlas .ca-note-en{font-size:11px}
+ #celestian-star-atlas .ca-note-zh{display:none}
+ #celestian-star-atlas .ca-note-id{font-size:6px;letter-spacing:1px}
+ #celestian-star-atlas .ca-edge-note{display:none}
+ #celestian-star-atlas .ca-phase{right:6%;bottom:6%;width:90px}
+ #celestian-star-atlas .ca-motion{right:5%;bottom:2.3%}
+}
+@media(prefers-reduced-motion:reduce){#celestian-star-atlas .orbit-frame:before{transition:none}}

@@ -1,5 +1,4 @@
 import { getMusicManager } from './music-manager.js'
-import { mountMusicPlayer } from './music-player.js'
 import { pageForPath } from './page-registry.js'
 import { setPageCovered } from './page-lifecycle.js'
 import { isPlainNavigation } from './page-actions.js'
@@ -17,7 +16,9 @@ export function installPageNavigation() {
   let parentNavigation
   try { if (window.parent !== window) parentNavigation = window.parent.__celestianMusicNavigation } catch { /* Cross-origin embedding. */ }
   const manager = getMusicManager()
-  const player = parentNavigation ? window.parent.__celestianVinylPlayer : mountMusicPlayer(manager)
+  // Music remains managed globally; each page provides its own compact controls.
+  window.__celestianVinylPlayer?.destroy()
+  const player = null
   const owner = crypto.randomUUID()
   const originalPath = location.pathname
   const reactHost = Boolean(document.getElementById('root'))

@@ -1,0 +1,38 @@
+const {chromium}=require('../../tools/civ-atlas/node_modules/playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true}),p=await browser.newPage({viewport:{width:1440,height:1000}})
+ let draft={version:1,nodes:{va:[275,255],vb:[295,255],vc:[295,275],vd:[275,275],ve:[305,285],vf:[325,285],vg:[325,305],vh:[305,305]},edges:[['va','vb'],['vb','vc'],['vc','vd'],['vd','va'],['ve','vf'],['vf','vg'],['vg','vh'],['vh','ve']],rings:[]}
+ await p.route('**/__political-vector',async r=>{if(r.request().method()==='PUT')draft=r.request().postDataJSON().draft;await r.fulfill({contentType:'application/json',body:JSON.stringify({draft,token:'test',revision:'test'})})})
+ await p.goto('http://127.0.0.1:5173/political-study.html');await p.waitForFunction(()=>window.politicalStudy?.editor)
+ assert.equal(await p.locator('#country-cards button').count(),8)
+ await p.evaluate(()=>politicalStudy.map.setView([-280,300],2,{animate:false}))
+ async function drop(id,x,y){
+  const transfer=await p.evaluateHandle(()=>new DataTransfer())
+  await p.locator(`[data-country-id="${id}"]`).dispatchEvent('dragstart',{dataTransfer:transfer})
+  const pos=await p.evaluate(([x,y])=>{const m=politicalStudy.map,q=m.latLngToContainerPoint([-y,x]),r=m.getContainer().getBoundingClientRect();return {clientX:r.left+q.x,clientY:r.top+q.y}},[x,y])
+  await p.locator('#map').dispatchEvent('drop',{dataTransfer:transfer,...pos})
+  await p.locator(`[data-country-id="${id}"]`).dispatchEvent('dragend',{dataTransfer:transfer})
+ }
+ await drop('political-1',285,265);await drop('political-1',315,295)
+ assert.equal(await p.evaluate(()=>politicalStudy.editor.draft.rings.filter(r=>!r.hole&&r.country==='political-1').length),2)
+ assert.deepEqual(await p.evaluate(()=>[...politicalStudy.svg.querySelectorAll('path')].map(p=>p.getAttribute('fill'))),['#a65e55','#a65e55'])
+ await p.locator('#vector-undo').click();assert.equal(await p.evaluate(()=>politicalStudy.editor.draft.rings.filter(r=>r.country==='political-1').length),1)
+ await p.locator('#vector-redo').click()
+ await p.locator('#country-assignment summary').click();await p.locator('[name=title]').fill('测试新国家');await p.locator('[name=description]').fill('国家资料测试');await p.locator('#country-create button').click()
+ const id=await p.evaluate(()=>politicalStudy.editor.draft.countries[0].region_id)
+ await drop(id,315,295);await p.locator('#vector-save').click();await p.waitForFunction(()=>document.querySelector('#vector-status').textContent.includes('· 已保存'))
+ await p.reload();await p.waitForFunction(()=>window.politicalStudy?.editor)
+ assert.equal(await p.evaluate(id=>politicalStudy.editor.draft.rings.filter(r=>r.country===id).length,id),1)
+ const loaded=await p.evaluate(async()=>{const {loadPoliticalStudy}=await import('/src/map-political-study.js');const payload=await(await fetch('/mapplus/political-study-v2/countries.json')).json();const [svg,rows]=await loadPoliticalStudy(payload,undefined,politicalStudy.editor.draft);return rows.filter(c=>['political-1',politicalStudy.editor.draft.countries[0].region_id].includes(c.region_id))})
+ assert.equal(loaded[0].legacyRegionId,'region_3_1');assert.equal(loaded[0].countryOverview.capital,'翡兰珀');assert.equal(loaded[1].description,'国家资料测试');assert(loaded.every(c=>c.liveArea>0))
+ const preview=await p.evaluate(async()=>{
+  const L=await import('/node_modules/leaflet/dist/leaflet-src.esm.js'),{attachRegions}=await import('/src/map-regions.js'),{loadPoliticalStudy}=await import('/src/map-political-study.js')
+  const payload=await(await fetch('/mapplus/political-study-v2/countries.json')).json(),[svg,rows]=await loadPoliticalStudy(payload,undefined,politicalStudy.editor.draft)
+  let selected;const layer=attachRegions(L,politicalStudy.map,svg,rows,L.latLngBounds([[-1024,0],[0,2048]]),row=>selected=row,{political:true,settings:{countries:true}})
+  layer.select('political-1',{navigate:false});const doc=new DOMParser().parseFromString(selected.preview,'image/svg+xml'),result={count:doc.querySelectorAll('path').length,d:doc.querySelector('path')?.getAttribute('d'),viewBox:doc.documentElement.getAttribute('viewBox')};layer.destroy();return result
+ })
+ assert.equal(preview.count,1);assert(preview.d.length>10);assert(preview.viewBox&&!preview.viewBox.includes('Infinity'))
+ await drop('',315,295);assert.equal(await p.evaluate(()=>politicalStudy.editor.draft.rings.filter(r=>r.country===null).length),1)
+ await browser.close();console.log('Passed: seven profiles, multi-region drag assignment and color, undo/redo, custom country, mocked save/reload, map dossiers/area, unassign. User draft untouched.')
+})().catch(e=>{console.error(e);process.exit(1)})

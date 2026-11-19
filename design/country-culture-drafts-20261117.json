@@ -1,0 +1,377 @@
+{
+  "status": "accepted-for-local-preview",
+  "currentYear": 1818,
+  "note": "按用户确认的三分方案，原博拉维亚区域改为塔特里亚王国、潘诺维亚王国及博拉维亚专员辖区；已接入本地，尚未部署。首都、国家领袖、宗教未补设。",
+  "sources": {
+    "geometry": "public/mapplus/political-study-v2/vector-draft.json",
+    "terrain": "public/mapplus/terrain-16k-clean-v1/overview.webp",
+    "neighbors": "共享边界节点核对，结合现有文化与政体资料",
+    "historicalReferences": [
+      "https://www.habsburger.net/en/locations/trieste",
+      "https://georgia.travel/georgia-on-the-great-silk-road",
+      "https://www.montenegro.travel/en/unique-montenegro/cities-of-montenegro"
+    ]
+  },
+  "countries": [
+    {
+      "regionNumber": 68534,
+      "countryId": "custom-region-44930",
+      "proposedName": "博拉维亚专员辖区",
+      "proposedForeignName": "Reichskommissariat Boravien",
+      "politicalStatus": "霍亨泰因支配的专员辖区",
+      "confirmedRelations": {
+        "overlord": "霍亨泰因帝国"
+      },
+      "culture": {
+        "primary": "波希米亚—摩拉维亚本土文化；叠加霍亨泰因德语行政文化",
+        "influences": [
+          "霍亨泰因的行政文化"
+        ],
+        "naming": "本土文化语言为地名基础；博拉维亚专员署使用德语官方名称。"
+      },
+      "geographicBasis": "东部纵谷与东南低地，较湿润，南北交通相连。",
+      "description": "博拉维亚沿东部纵谷延伸至东南低地，农业、手工业与南北商路供养着谷中城镇。居民保留本土语言，重要市镇兼有帝国官方名称。\n\n霍亨泰因委任帝国专员掌握驻军、征收与交通，地方官署在监督下处理日常事务。谷地的道路与物产，使这里成为帝国控制西部通道的一处支点。"
+    },
+    {
+      "regionNumber": 57007,
+      "proposedName": "施泰尔马克专员辖区",
+      "proposedForeignName": "Reichskommissariat Steiermark",
+      "politicalStatus": "霍亨泰因支配的专员辖区，单独划分",
+      "confirmedRelations": {
+        "overlord": "霍亨泰因帝国"
+      },
+      "culture": {
+        "primary": "中欧南部德语，奥地利—巴伐利亚方向",
+        "influences": [
+          "霍亨泰因中央行政文化",
+          "邻近南斯拉夫山谷文化"
+        ],
+        "naming": "采用南部德语地名与地方方言；帝国专员署使用帝国行政命名。语言接近帝国不等于享有帝国本土地位。"
+      },
+      "geographicBasis": "五辖区中偏北、与帝国主体联系最紧密的一块，北端狭长，向南联结山前盆地，并接费尔德基希与克拉维纳辖区。",
+      "description": "施泰尔马克位于霍亨泰因通往南方的入口，山前盆地与谷道连接各处辖区。居民使用带有南方口音的德语，保留地方市集与城镇传统。\n\n帝国专员掌握驻军、税收和主要交通线，地方官署受其监督。军需运输与征发支配着道路沿线，也使这里成为帝国经营南方的重要支点。"
+    },
+    {
+      "regionNumber": 60414,
+      "proposedName": "瓦尔科尼亚专员辖区",
+      "proposedForeignName": "Reichskommissariat Valkonien",
+      "politicalStatus": "霍亨泰因支配的专员辖区，单独划分",
+      "confirmedRelations": {
+        "overlord": "霍亨泰因帝国"
+      },
+      "culture": {
+        "primary": "马扎尔，潘诺尼亚盆地方向",
+        "influences": [
+          "德语官僚与军队",
+          "南部斯拉夫文化"
+        ],
+        "naming": "居民姓名与村镇使用匈牙利语音系；对外行政区名使用帝国德语，两套名称并存。"
+      },
+      "geographicBasis": "位于五辖区东部的山前盆地，东侧近主山脉，接提尔塞尼亚和独立的42338；适合盆地农耕文化与帝国外来统治的组合。",
+      "description": "瓦尔科尼亚铺展于山脉西侧的盆地与缓坡，耕地和聚落沿河谷相连。居民保留自己的语言，村镇名称与专员署所用的帝国语明显不同。\n\n霍亨泰因通过帝国专员、驻军与地方官署维系统治，将农业和运输纳入军需体系。东南边境邻接提尔塞尼亚与卡尔尼亚，山口防务尤受重视。"
+    },
+    {
+      "regionNumber": 63066,
+      "proposedName": "弗里恩扎专员辖区",
+      "proposedForeignName": "Reichskommissariat Frienza",
+      "politicalStatus": "霍亨泰因支配的专员辖区，单独划分",
+      "confirmedRelations": {
+        "overlord": "霍亨泰因帝国"
+      },
+      "culture": {
+        "primary": "弗留利及东阿尔卑斯罗曼语文化",
+        "influences": [
+          "德语军政文化",
+          "南斯拉夫山地文化"
+        ],
+        "naming": "采用弗留利式本土地名；帝国专员署与军事地图使用德语译名。与33599文化相近，但政治地位不同。"
+      },
+      "geographicBasis": "五辖区的西南通道，狭长地形连接帝国侧腹地与南方33599，东邻42232山地国家。",
+      "description": "弗里恩扎沿山地西缘狭长展开，谷道北接帝国腹地，南通弗里乌拉。石砌聚落依坡而建，本土语言与南方邻国相近，军事地图却多采用德语地名。\n\n帝国专员控制山口、跨境货运与驻军。地方集市和修造工坊维持生计，商旅与亲族往来则不断穿行于辖区和独立邻邦之间。"
+    },
+    {
+      "regionNumber": 64473,
+      "proposedName": "费尔德基希专员辖区",
+      "proposedForeignName": "Reichskommissariat Feldkirch",
+      "politicalStatus": "霍亨泰因支配的专员辖区，单独划分",
+      "confirmedRelations": {
+        "overlord": "霍亨泰因帝国"
+      },
+      "culture": {
+        "primary": "阿尔卑斯德语山谷文化",
+        "influences": [
+          "南部斯拉夫聚落文化",
+          "霍亨泰因军事行政"
+        ],
+        "naming": "地名采用德语山谷、山口和村镇构词，保留地方方言差别；不照搬现实列支敦士登的国家制度。"
+      },
+      "geographicBasis": "五辖区中央偏西的小块谷地，周围是其他专员辖区；适合体量小、身份独立的山谷文化，不宜写成海港或大平原国家。",
+      "description": "费尔德基希是南方辖区之间的一片小型谷地，集镇、牧场与有限耕地供养着分散聚落。居民使用阿尔卑斯地方德语，保留各村镇的习俗。\n\n这里由单独的帝国专员机关管理，驻军控制道路，地方官署处理日常事务。连接周边辖区的谷道，使这片小领地具有超出其面积的交通价值。"
+    },
+    {
+      "regionNumber": 61881,
+      "proposedName": "克拉维纳专员辖区",
+      "proposedForeignName": "Reichskommissariat Klavina",
+      "politicalStatus": "霍亨泰因支配的专员辖区，单独划分",
+      "confirmedRelations": {
+        "overlord": "霍亨泰因帝国"
+      },
+      "culture": {
+        "primary": "斯洛文尼亚—克罗地亚过渡地带的南斯拉夫文化",
+        "influences": [
+          "德语城市行政",
+          "北部阿尔卑斯文化"
+        ],
+        "naming": "本土地名以南斯拉夫语音系为主，城镇可有德语行政异称；与独立的卡尔尼亚、德拉维亚保有文化亲缘。"
+      },
+      "geographicBasis": "南北辖区交汇处的谷地与丘陵，南接42232、东接42338。适合与两独立邻国相近、但受帝国统治的当地文化。",
+      "description": "克拉维纳位于南方诸辖区与独立国家之间，丘陵和谷道连接耕地与村镇。居民使用南斯拉夫语言，与卡尔尼亚、德拉维亚有着相近的地方传统。\n\n帝国专员掌握驻军、征收与交通，官署使用帝国语处理军政事务。南、东两侧的独立邻国结成军事同盟，使这里成为霍亨泰因的边境防务前沿。"
+    },
+    {
+      "regionNumber": 42338,
+      "proposedName": "卡尔尼亚共和国",
+      "proposedForeignName": "Republika Karnija",
+      "politicalStatus": "独立主权国家；共和制为本稿建议",
+      "confirmedRelations": {
+        "militaryAllies": [
+          42232
+        ],
+        "independentOf": [
+          "霍亨泰因帝国",
+          "提尔塞尼亚"
+        ]
+      },
+      "culture": {
+        "primary": "斯洛文尼亚，卡尼奥拉—卡林西亚方向",
+        "influences": [
+          "北部德语文化",
+          "东南意大利文化"
+        ],
+        "naming": "本土使用斯洛文尼亚式地名；边境城镇可有德语或意大利语异称。"
+      },
+      "geographicBasis": "狭长的山前与谷地国家，西北接专员辖区，东接提尔塞尼亚，西南与42232共享边界，具备直接军事合作条件。",
+      "description": "卡尔尼亚沿山前谷地狭长分布，西北接霍亨泰因专员辖区，东邻提尔塞尼亚。居民保留本土语言，边境城镇兼有德语与拉丁文化影响。\n\n共和国与德拉维亚结成军事同盟，各自保留主权，通过相连谷道和山口协调防务。贸易与军事交通共用的道路，是这个国家维系独立的关键。"
+    },
+    {
+      "regionNumber": 42232,
+      "proposedName": "德拉维亚王国",
+      "proposedForeignName": "Kraljevina Dravija",
+      "politicalStatus": "独立主权山地国家；君主制为本稿建议",
+      "confirmedRelations": {
+        "militaryAllies": [
+          42338
+        ]
+      },
+      "culture": {
+        "primary": "克罗地亚内陆及第纳里克山地的南斯拉夫文化",
+        "influences": [
+          "北部中欧文化",
+          "南部达尔马提亚商贸文化"
+        ],
+        "naming": "采用克罗地亚式地名；社会风貌突出山谷聚落与地方共同体，不以海商城市作为主体。"
+      },
+      "geographicBasis": "横贯南部区域群的内陆山地，北接专员辖区、东接提尔塞尼亚及42338，南侧联系数个海岸方向国家。",
+      "description": "德拉维亚是群山分隔的内陆国家，聚落沿河谷和缓坡展开，山林、牧地与谷地农业共同支撑生计。少数隘口连接各地，也扼守着南北往来的商路。\n\n王国与卡尔尼亚结成军事同盟，协调边境防御。面对北方霍亨泰因辖区与东侧提尔塞尼亚的压力，山地纵深和盟国支援共同保障其独立。"
+    },
+    {
+      "regionNumber": 33599,
+      "proposedName": "弗里乌拉共和国",
+      "proposedForeignName": "Republiche di Friula",
+      "politicalStatus": "独立主权国家；共和制为本稿建议",
+      "confirmedRelations": {
+        "bloc": "滨海集团",
+        "sovereign": true,
+        "notPartOf": "海岸邦联"
+      },
+      "culture": {
+        "primary": "弗留利—伊斯特里亚的亚得里亚拉丁文化",
+        "influences": [
+          "南斯拉夫地方文化",
+          "海岸邦联的葡萄牙式贸易文化"
+        ],
+        "naming": "以弗留利式地名为主；商港和边境可保留意大利式、斯拉夫式异称，葡萄牙影响主要体现于海贸用语。"
+      },
+      "geographicBasis": "区域群西南侧的小国，北接弗里恩扎辖区，东接山地国家，西南邻海岸邦联，是陆路与海岸方向相接的位置。",
+      "description": "弗里乌拉位于山地通道与海岸地带之间，北通弗里恩扎，东接德拉维亚，西南联系海岸邦联。拉丁地方语言与斯拉夫文化在边境市镇交汇。\n\n共和国以独立主权国家身份加入滨海集团，保留本国政府、关税与对外事务。内陆物产与海外货品经此转运，共同商路也为其提供外交依托。"
+    },
+    {
+      "regionNumber": 58112,
+      "proposedName": "蒙特拉共和国",
+      "proposedForeignName": "Republika Montara",
+      "politicalStatus": "独立主权国家；共和制为本稿建议",
+      "confirmedRelations": {
+        "bloc": "滨海集团",
+        "sovereign": true,
+        "notPartOf": "海岸邦联"
+      },
+      "culture": {
+        "primary": "黑山及亚得里亚海山地—海岸文化",
+        "influences": [
+          "意大利式沿海城市传统",
+          "海岸邦联的航运联系"
+        ],
+        "naming": "以黑山式南斯拉夫地名为主；沿海地名可保留拉丁异称。主体是多山岬角社会，不写成单一自由港。"
+      },
+      "geographicBasis": "南部多山岬角，山地靠近曲折海岸，北接7878，西侧邻海岸邦联；陆地纵深有限但拥有明显的海岸面向。",
+      "description": "蒙特拉占据南方多山岬角，石砌村镇散布于谷地与港湾，内陆牧地和沿海市集相互供给。山地习俗与拉丁海商传统，在狭窄的山海之间并存。\n\n共和国是滨海集团的独立成员，保有本国政府与海岸防务。山路限制陆上交通，沿岸航行和集团商贸网络因而成为对外联系的命脉。"
+    },
+    {
+      "regionNumber": 7878,
+      "proposedName": "达尔梅里亚共和国",
+      "proposedForeignName": "Republika Dalmerija",
+      "politicalStatus": "独立主权国家；共和制为本稿建议，阵营未定",
+      "confirmedRelations": {},
+      "culture": {
+        "primary": "达尔马提亚的南斯拉夫文化",
+        "influences": [
+          "威尼斯式拉丁商贸传统",
+          "北方山地文化"
+        ],
+        "naming": "本土使用南斯拉夫语地名，商业城市可有拉丁名称；不因邻接滨海集团就自动加入该集团。"
+      },
+      "geographicBasis": "狭长的东西向领土，北接德拉维亚，东邻提尔塞尼亚，西南靠近海岸邦联，南接蒙特拉。部分海岸关系尚需与水体层逐段核实，简介不预设大型军港。",
+      "description": "达尔梅里亚沿南部山地边缘东西展开，北通德拉维亚，南接蒙特拉，西向海岸邦联。狭长疆域中的集市承担内陆与海岸之间的货物转运。\n\n居民以南斯拉夫语言为主，商贸中保留拉丁名称与习惯。共和国处在多个阵营之间，依靠开放商路与邻国交往，维护本国的独立地位。"
+    },
+    {
+      "regionNumber": 34879,
+      "proposedName": "维利亚国",
+      "proposedForeignName": "Stato di Velia",
+      "politicalStatus": "提尔塞尼亚傀儡国；威权政体为本稿建议",
+      "confirmedRelations": {
+        "patron": "提尔塞尼亚",
+        "relationship": "与锡里亚国相同，受提尔塞尼亚控制"
+      },
+      "culture": {
+        "primary": "意大利—伊利里亚边境的拉丁地方文化",
+        "influences": [
+          "提尔塞尼亚的行政与军队文化",
+          "东侧阿尔巴尼亚式地方文化"
+        ],
+        "naming": "政权和官方城市名采用意大利语音系，乡村可保留非拉丁地名；文化接近不等同于自愿政治归附。"
+      },
+      "geographicBasis": "小块边境领土，直接接提尔塞尼亚、锡里亚国与31013。其依附关系有直接地理条件，不需要另设跨海控制链。",
+      "description": "维利亚位于提尔塞尼亚、锡里亚国与阿尔贝里亚之间，城镇沿谷道展开。官方使用拉丁语言，乡间仍保留与东侧山地相近的名称和习俗。\n\n与锡里亚国相同，维利亚是提尔塞尼亚控制的傀儡政权。地方政府负责日常行政，军事和对外事务受其庇护国支配，驻军与检查站控制边境通道。"
+    },
+    {
+      "regionNumber": 31013,
+      "proposedName": "阿尔贝里亚共和国",
+      "proposedForeignName": "Republika e Arbërisë",
+      "politicalStatus": "独立主权国家；共和制为本稿建议",
+      "confirmedRelations": {
+        "bloc": "半岛第三阵营",
+        "partners": [
+          34341
+        ],
+        "independentOf": [
+          "希斯伯尼亚",
+          "提尔塞尼亚"
+        ]
+      },
+      "culture": {
+        "primary": "阿尔巴尼亚，兼具伊庇鲁斯接触地带特征",
+        "influences": [
+          "希腊式城市与贸易文化",
+          "西方拉丁邻国"
+        ],
+        "naming": "本土使用阿尔巴尼亚式地名与人名，边境可以存在希腊异称；保留独立语言，不统称希腊化国家。"
+      },
+      "geographicBasis": "半岛内部较大的盆地与丘陵国家，接希斯伯尼亚、提尔塞尼亚、锡里亚两国及34879，北接34341，是第三阵营的主要腹地。",
+      "description": "阿尔贝里亚位于半岛内地的盆地与丘陵之间，保留独立语言和地方传统。东侧城镇受希斯伯尼亚文化影响，西侧则与拉丁地区频繁往来。\n\n共和国与北方瓦尔达里亚共同组成半岛第三阵营，各自保留主权，独立于希斯伯尼亚和提尔塞尼亚。相连的道路与腹地，是两国抵御外部控制的基础。"
+    },
+    {
+      "regionNumber": 34341,
+      "proposedName": "瓦尔达里亚先锋国",
+      "proposedForeignName": "Avangardna Država Vardarija",
+      "politicalStatus": "独立主权国家；受霍亨泰因帝国思潮影响的威权先锋政体",
+      "confirmedRelations": {
+        "bloc": "半岛第三阵营",
+        "partners": [
+          31013
+        ],
+        "independentOf": [
+          "希斯伯尼亚",
+          "提尔塞尼亚"
+        ],
+        "ideologicalInfluence": "霍亨泰因帝国"
+      },
+      "culture": {
+        "primary": "马其顿地区的南斯拉夫文化",
+        "influences": [
+          "希腊城市传统",
+          "南侧阿尔巴尼亚式文化"
+        ],
+        "naming": "以马其顿式南斯拉夫语音系命名，保留希腊异称；不同于阿尔贝里亚的语言体系。"
+      },
+      "geographicBasis": "位于31013北侧、山地东麓的小国，直接接希斯伯尼亚及提尔塞尼亚，与31013共享较长边界，可形成紧密的第三阵营。",
+      "description": "瓦尔达里亚位于半岛山地东侧，谷地向南接入阿尔贝里亚，居民保留本土语言与希斯伯尼亚城市文化的影响。\n\n受霍亨泰因帝国思潮影响，先锋国强调国家意志、集中权力与军事动员。它仍保持独立主权，与阿尔贝里亚共同组成半岛第三阵营，在希斯伯尼亚与提尔塞尼亚之间维护自身地位。"
+    },
+    {
+      "regionNumber": 53260,
+      "proposedName": "卡尔特维亚王国",
+      "proposedForeignName": "Kartvelia",
+      "politicalStatus": "独立主权国家；君主制为本稿建议",
+      "confirmedRelations": {},
+      "culture": {
+        "primary": "格鲁吉亚／卡特维尔山地文化",
+        "influences": [
+          "北方俄式文化",
+          "南方伊朗文化"
+        ],
+        "naming": "以格鲁吉亚语音系与独立本土文字传统为方向；不因邻接俄式帝国便采用俄语作为主体。"
+      },
+      "geographicBasis": "北方两个新国家中的西侧，处于维洛戈里亚与伊斯法尔之间，山岭与谷地交错，适合高加索文化交汇地带。",
+      "description": "卡尔特维亚位于维洛戈里亚与伊斯法尔之间，山谷中的耕地、村镇与石塔沿跨山道路相连。当地保留独立语言和文字，市镇又兼有南北商旅带来的文化影响。\n\n王国依靠山口贸易与邻邦交往，以设防聚落和谷地通道维护疆土。群山分隔各地，也使本土传统在两大帝国之间延续。"
+    },
+    {
+      "regionNumber": 55999,
+      "proposedName": "阿尔扎尼亚王国",
+      "proposedForeignName": "Arzania",
+      "politicalStatus": "独立主权国家；君主制为本稿建议",
+      "confirmedRelations": {},
+      "culture": {
+        "primary": "亚美尼亚高地文化",
+        "influences": [
+          "伊朗式贸易与宫廷文化",
+          "北方俄式文化接触"
+        ],
+        "naming": "以亚美尼亚式地名、人名和独立文字传统为方向，与西侧卡特维尔文化区别；不预先绑定现实宗教。"
+      },
+      "geographicBasis": "东西延伸的北方山地国家，西接53260，北、南分别接维洛戈里亚和伊斯法尔。地形更适合高地与山间盆地文化，而非草原游牧国家。",
+      "description": "阿尔扎尼亚沿北方山地东西延伸，石造聚落分布于盆地与谷道，耕作、牧养和长途贸易共同支撑生计。当地保留独立语言与文字，与西邻卡尔特维亚文化有别。\n\n王国北接维洛戈里亚，南邻伊斯法尔，商贸与上层生活受到伊斯法尔文化影响。守住跨山通道，是它在两大帝国之间维系独立的要务。"
+    },
+    {
+      "regionNumber": 64992,
+      "countryId": "custom-tatria",
+      "proposedName": "塔特里亚王国",
+      "proposedForeignName": "Tatranské kráľovstvo",
+      "politicalStatus": "独立主权王国",
+      "confirmedRelations": {
+        "sovereign": true
+      },
+      "culture": {
+        "primary": "喀尔巴阡西斯拉夫文化；斯洛伐克与塔特拉山地原型",
+        "influences": [],
+        "naming": "沿用对应主体文化的语言音系。"
+      },
+      "geographicBasis": "西北寒冷高山区，人口集中在较低谷地，山林与牧业为主。",
+      "description": "塔特里亚占据西北高山与寒冷谷地，聚落集中于较低的山间盆地。林业、牧养和山口运输支撑居民生计，陡顶木屋与设防集镇分布于谷道两侧。\n\n王国保留本土语言与山地传统，以隘口联系外界。群山限制耕地和交通，也为这个独立国家提供了防御纵深。"
+    },
+    {
+      "regionNumber": 68487,
+      "countryId": "custom-pannovia",
+      "proposedName": "潘诺维亚王国",
+      "proposedForeignName": "Pannóviai Királyság",
+      "politicalStatus": "独立主权王国",
+      "confirmedRelations": {
+        "sovereign": true
+      },
+      "culture": {
+        "primary": "潘诺尼亚马扎尔文化；匈牙利内陆盆地原型",
+        "influences": [],
+        "naming": "沿用对应主体文化的语言音系。"
+      },
+      "geographicBasis": "西南较暖少雨的盆地，河谷耕作与牧养相间。",
+      "description": "潘诺维亚位于西南较暖、少雨的盆地，河谷耕地与开阔牧场相间。村镇围绕水源和集市展开，谷物、牲畜与马匹交易构成当地经济的重要部分。\n\n王国保留独立语言与农牧传统，以山麓道路联系北方高地和东部谷地，并与南方琥珀诸国往来，在相邻强权之间维持自身主权。"
+    }
+  ]
+}

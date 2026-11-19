@@ -1,4 +1,4 @@
-import { CHUNK, WORLD } from './model.js'
+import { CHUNK } from './model.js'
 
 // Work from a snapshot, not previously repaired tiles. The halo prevents seams
 // and makes the result independent of tile iteration order.
@@ -42,7 +42,7 @@ export function repairCoastTile(labels, land, width, radius) {
 }
 
 export async function collectCoastRepairs(model, { radius = 16, progress = () => {}, cancelled = () => false } = {}) {
-  const columns = Math.ceil(WORLD.width / CHUNK), rows = Math.ceil(WORLD.height / CHUNK)
+  const columns = Math.ceil(model.world.width / CHUNK), rows = Math.ceil(model.world.height / CHUNK)
   const keys = new Set()
   for (const [key, chunk] of model.chunks) {
     if (!chunk.labels.some(Boolean)) continue

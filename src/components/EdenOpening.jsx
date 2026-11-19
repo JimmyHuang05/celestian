@@ -12,7 +12,7 @@ export default function EdenOpening({ onPhaseChange }) {
   if (entered) return null
   return <button type="button" className="eden-opening" onClick={enter} aria-label="进入无光的伊甸园">
     <span className="eden-opening__identity">
-      <img className="eden-opening__logo" src="/images/eden/celestian-requiem-prayer-v3.png" width="2172" height="724" alt="CELESTIAN REQUIEM" />
+      <img className="eden-opening__logo" src="/images/eden/celestian-requiem-prayer-v3.webp" width="2172" height="724" alt="CELESTIAN REQUIEM" />
       <span className="eden-opening__subtitle">无光的伊甸园</span>
     </span>
     <span className="eden-opening__start"><span />点击任意位置开始<span /></span>

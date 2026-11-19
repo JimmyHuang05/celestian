@@ -1,4 +1,4 @@
-import { CHUNK, WORLD } from './model.js'
+import { CHUNK } from './model.js'
 
 export function downloadFile(content, name, type) {
   const url = URL.createObjectURL(new Blob([content], { type }))
@@ -38,5 +38,8 @@ export function regionPaths(model) {
 
 export function exportPaintSVG(model, landMarkup) {
   const paths = regionPaths(model)
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WORLD.width}" height="${WORLD.height}" viewBox="0 0 ${WORLD.width} ${WORLD.height}"><metadata>${escape(JSON.stringify(model.regions))}</metadata><defs><clipPath id="land-mask">${landMarkup}</clipPath></defs><g clip-path="url(#land-mask)">${model.regions.map(r => `<path id="country-${r.id}"${r.source ? ` data-legacy-region="${escape(r.source.regionId)}"` : ''} data-name="${escape(r.name)}" fill="${r.color}" stroke="none" d="${(paths.get(r.id) || []).join('')}"><title>${escape(r.name)}</title></path>`).join('')}</g></svg>`
+  const { width, height } = model.world
+  const clip = landMarkup ? `<defs><clipPath id="land-mask">${landMarkup}</clipPath></defs>` : ''
+  const clipAttribute = landMarkup ? ' clip-path="url(#land-mask)"' : ''
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><metadata>${escape(JSON.stringify(model.regions))}</metadata>${clip}<g${clipAttribute}>${model.regions.map(r => `<path id="country-${r.id}"${r.source ? ` data-legacy-region="${escape(r.source.regionId)}"` : ''} data-name="${escape(r.name)}" fill="${r.color}" stroke="none" d="${(paths.get(r.id) || []).join('')}"><title>${escape(r.name)}</title></path>`).join('')}</g></svg>`
 }

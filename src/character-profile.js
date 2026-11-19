@@ -16,6 +16,11 @@ import {connectProfileNavigation} from './profile-navigation.js'
 
 connectProfileNavigation()
 
+// The entry transition is opt-in; the original profile retains its normal appearance.
+if (window.parent !== window && new URLSearchParams(location.search).get('nightfall') === '1') {
+  void import('./studies/nightfall-frame.js')
+}
+
 const narrowViewport=matchMedia(COMPACT_PROFILE_QUERY)
 let unmountGalaxy
 function syncGalaxy(){

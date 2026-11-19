@@ -6,7 +6,16 @@ import { readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import oldPreview from './scripts/old-preview.js'
 import devNavigation from './scripts/dev-navigation.js'
+import placementArchive from './scripts/placement-archive.js'
+import mapRouteDraft from './scripts/map-route-draft.js'
+import politicalVectorDraft from './scripts/political-vector-draft.js'
+import mapShipDraft from './scripts/map-ship-draft.js'
+import mapCopyEditor from './scripts/map-copy-editor.js'
+import waterDraft from './scripts/water-draft.js'
+import parcelDraft from './scripts/parcel-draft.js'
+import sharedMapPaint from './scripts/shared-map-paint.js'
 import retiredEditor from './scripts/retired-editor.js'
+import mapPlusRelease from './scripts/mapplus-release.js'
 
 function layeredMapPreview() {
   const assets = new Map([
@@ -123,8 +132,8 @@ const galleryProxy = {
   },
 }
 
-// The atlas can start with system fonts while the shared font rules download.
-// Keep the normal blocking stylesheet on the other entry routes.
+// Keep layout CSS render-blocking. Vite can bundle font rules and application
+// layout into the same stylesheet, so @font-face does not make it safe to defer.
 function optimizeMapEntry() {
   return {
     name: 'optimize-map-entry',
@@ -133,6 +142,9 @@ function optimizeMapEntry() {
       order: 'post',
       handler(html, { path, bundle }) {
         if (path !== '/index.html') return html
+        const atlasCSS=readFileSync(new URL('./src/fonts/atlas.css',import.meta.url),'utf8')
+        const atlasFonts=[...atlasCSS.matchAll(/url\("([^\"]*(?:atlas-zh-names|atlas-en)[^\"]*\.woff2)"\)/g)].map(m=>m[1])
+        html=html.replace('</head>',`<script>if(/^\\/mapplus(?:\\/|$)/.test(location.pathname)){for(const href of ${JSON.stringify(atlasFonts)}){const l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';l.href=href;document.head.append(l)}}</script></head>`)
         const emblems = Object.keys(bundle || {}).filter(file => /^assets\/node-emblem-.+\.svg$/.test(file))
         const homeBoot = `<script>if (/^\\/(?:encyclopedia\\/?)?$/.test(location.pathname)) {
           window.__celestianNodeEmblems = {}
@@ -151,26 +163,24 @@ function optimizeMapEntry() {
         html = html.replace('/* map-boot-geometry */ null', JSON.stringify({ width, height, tileSize, minZoom, maxZoom, coordinateSystemSha256 }))
         // Map lettering has its own embedded font subset. Let UI fonts load from
         // CSS when needed, instead of competing with tiles at high priority.
-        html = html.replace(/<link\b[^>]*rel="preload"[^>]*as="font"[^>]*>/g, link =>
+        return html.replace(/<link\b[^>]*rel="preload"[^>]*as="font"[^>]*>/g, link =>
           link.replace('>', ' media="not all">') +
           '<script>if (!/^\\/map\\/?$/.test(location.pathname)) document.currentScript.previousElementSibling.media = "all"</script>')
-        return html.replace(/<link\b[^>]*rel="stylesheet"[^>]*href="\/([^"]+)"[^>]*>/g, (link, file) => {
-          const asset = bundle?.[file]
-          if (asset?.type !== 'asset' || !String(asset.source).includes('@font-face')) return link
-          return link.replace('>', ' media="print" onload="this.media=\'all\'">') +
-            '<script>if (!document.documentElement.dataset.mapBoot) document.currentScript.previousElementSibling.media = "all"</script>'
-        })
       },
     },
   }
 }
 
 export default defineConfig({
+  cacheDir: '../output/vite-local-deps',
   server: { proxy: galleryProxy },
   preview: { proxy: galleryProxy },
   build: { rollupOptions: { input: {
     main: 'index.html',
+    politicalStudy: 'political-study.html',
+    mapShipEditor: 'map-ship-editor.html',
     characters: 'character-profile.html',
+    charactersClassic: 'character-profile-classic.html',
     astrology: 'faction-profile.html',
     affairs: 'unconventional-affairs.html',
     imperial: 'imperial-knights.html',
@@ -184,12 +194,21 @@ export default defineConfig({
     }),
   },
   plugins: [
+    mapCopyEditor(),
+    placementArchive(),
+    mapRouteDraft(), // Shared, file-backed route editor drafts.
+    politicalVectorDraft(),
+    mapShipDraft(),
+    waterDraft(),
+    parcelDraft(),
+    sharedMapPaint(),
     layeredMapPreview(),
+    mapPlusRelease(),
     optimizeMapEntry(),
     retiredEditor(),
     devNavigation(),
     oldPreview(),
     react(),
-    babel({ presets: [reactCompilerPreset()] })
+    babel({ include: /[\/]src[\/].*\.[jt]sx?$/, presets: [reactCompilerPreset()] })
   ],
 })

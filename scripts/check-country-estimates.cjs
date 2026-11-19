@@ -1,0 +1,26 @@
+const {chromium}=require('../../tools/civ-atlas/node_modules/playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true}),page=await browser.newPage()
+ await page.goto('http://127.0.0.1:5173/mapplus/')
+ const result=await page.evaluate(async()=>{
+  const {loadPoliticalStudy}=await import('/src/map-political-study.js'),{estimateCountries}=await import('/src/political-country-estimates.js')
+  const meta=await(await fetch('/mapplus/political-study-v2/countries.json')).json()
+  const draft=await(await fetch('/mapplus/political-study-v2/vector-draft.json')).json(),[svg,rows]=await loadPoliticalStudy(meta,undefined,draft)
+  const current=rows.filter(r=>r.liveArea>0).map(r=>({name:r.group_id,...r.countryOverview}))
+  const reference=rows.find(r=>r.region_id==='political-1')
+  if(!reference?.liveArea)throw Error('Expected assigned Alania reference')
+  const duplicate=svg.querySelector('[data-region-id="political-1"]').cloneNode();duplicate.dataset.regionId='custom-test';svg.append(duplicate)
+  const equal={region_id:'custom-test',liveArea:reference.liveArea};await estimateCountries(svg,[reference,equal],draft,meta.coordinateSystemSha256)
+  const {landAreaModel,formatLandArea,EARTH_LAND_KM2}=await import('/src/map-land-area.js')
+  const {countryDisplayDraft}=await import('/src/map-country-display.js')
+  const {countryPolygons}=await import('/src/political-assignment.js')
+  const model=await landAreaModel(),measured=model.measure(countryPolygons(countryDisplayDraft(draft),'political-1'),'test-reference').km2
+  return {current,reference:reference.countryOverview,equal:equal.countryOverview,expectedArea:formatLandArea(measured),globalArea:EARTH_LAND_KM2}
+ })
+ assert.equal(result.globalArea,148940000)
+ assert.equal(result.reference.territory,result.expectedArea);assert.equal(result.reference.population,'约 13,700 万人')
+ assert.equal(result.reference.population,result.equal.population)
+ console.log('Passed: global land-and-lakes calibration, live projected area, unchanged population model. No draft saved.')
+ await browser.close()
+})().catch(e=>{console.error(e);process.exit(1)})

@@ -19,7 +19,8 @@ function legacySource(value) {
 }
 
 export class PainterModel {
-  constructor(maskForChunk, notify = () => {}) {
+  constructor(maskForChunk, notify = () => {}, world = WORLD) {
+    this.world = world
     this.maskForChunk = maskForChunk
     this.notify = notify
     this.regions = [{ id: 1, name: '国家 1', color: COLORS[0] }]
@@ -36,17 +37,41 @@ export class PainterModel {
     return id
   }
   changed() { this.revision++; this.notify() }
-  begin(id, erase) { this.stroke = { id, erase, before: new Map() } }
+  begin(id, erase, { overwrite = false } = {}) { this.stroke = { id, erase, overwrite, before: new Map() } }
+  writeSpan(cx, cy, y, start, end, mask) {
+    const { id, erase, overwrite, before } = this.stroke
+    const key = `${cx},${cy}`
+    let chunk = this.chunks.get(key)
+    if (erase && !chunk) return
+    const offset = (y - cy * CHUNK) * CHUNK - cx * CHUNK
+    for (let x = start; x < end; x++) {
+      const i = offset + x
+      if (!mask[i]) continue
+      const owner = chunk?.labels[i] || 0
+      if (erase ? owner !== id : owner === id || (owner !== 0 && !overwrite)) continue
+      if (!chunk) {
+        chunk = { labels: new Uint16Array(CHUNK * CHUNK), version: 0 }
+        this.chunks.set(key, chunk)
+      }
+      if (!before.has(key)) before.set(key, chunk.labels.slice())
+      chunk.labels[i] = erase ? 0 : id
+      chunk.version++
+      this.dirty.add(key)
+    }
+  }
+  fillParcel(chunks) {
+    if (!this.stroke) return
+    for (const { cx, cy, mask } of chunks) {
+      const x = cx * CHUNK, top = cy * CHUNK
+      for (let y = top; y < top + CHUNK; y++) this.writeSpan(cx, cy, y, x, x + CHUNK, mask)
+    }
+  }
   stamp(x, y, radius) {
     if (!this.stroke) return
-    const { id, erase, before } = this.stroke
-    const x0 = Math.max(0, Math.floor(x - radius)), x1 = Math.min(WORLD.width - 1, Math.ceil(x + radius))
-    const y0 = Math.max(0, Math.floor(y - radius)), y1 = Math.min(WORLD.height - 1, Math.ceil(y + radius))
+    const x0 = Math.max(0, Math.floor(x - radius)), x1 = Math.min(this.world.width - 1, Math.ceil(x + radius))
+    const y0 = Math.max(0, Math.floor(y - radius)), y1 = Math.min(this.world.height - 1, Math.ceil(y + radius))
     for (let cy = Math.floor(y0 / CHUNK); cy <= Math.floor(y1 / CHUNK); cy++) {
       for (let cx = Math.floor(x0 / CHUNK); cx <= Math.floor(x1 / CHUNK); cx++) {
-        const key = `${cx},${cy}`
-        let chunk = this.chunks.get(key)
-        if (erase && !chunk) continue
         const mask = this.maskForChunk(cx, cy)
         if (!mask) continue
         for (let py = Math.max(y0, cy * CHUNK); py <= Math.min(y1, (cy + 1) * CHUNK - 1); py++) {
@@ -54,18 +79,7 @@ export class PainterModel {
           if (Math.abs(dy) > radius) continue
           const start = Math.max(x0, cx * CHUNK, Math.ceil(x - reach - .5))
           const end = Math.min(x1, (cx + 1) * CHUNK - 1, Math.floor(x + reach - .5))
-          for (let px = start; px <= end; px++) {
-            const i = (py - cy * CHUNK) * CHUNK + px - cx * CHUNK
-            if (!mask[i]) continue
-            const owner = chunk?.labels[i] || 0
-            // Never paint over another owner, or erase another owner's pixels.
-            if (erase ? owner !== id : owner !== 0) continue
-            if (!chunk) { chunk = { labels: new Uint16Array(CHUNK * CHUNK), version: 0 }; this.chunks.set(key, chunk) }
-            if (!before.has(key)) before.set(key, chunk.labels.slice())
-            chunk.labels[i] = erase ? 0 : id
-            chunk.version++
-            this.dirty.add(key)
-          }
+          this.writeSpan(cx, cy, py, start, end + 1, mask)
         }
       }
     }
@@ -112,9 +126,15 @@ export class PainterModel {
     this.restore(entry, 'after')
   }
   redo() { const e = this.redoStack.pop(); if (e) { this.undoStack.push(e); this.restore(e, 'after') } }
-  backup() {
+  backup(cache) {
     const tiles = []
-    for (const [key, { labels }] of [...this.chunks].sort(([a], [b]) => a.localeCompare(b))) {
+    for (const [key, chunk] of [...this.chunks].sort(([a], [b]) => a.localeCompare(b))) {
+      const { labels, version } = chunk
+      const cached = cache?.get(chunk)
+      if (cached && cached.version === version) {
+        if (cached.runs.length) tiles.push({ key, runs: cached.runs })
+        continue
+      }
       const runs = []
       for (let i = 0; i < labels.length;) {
         const id = labels[i], start = i++
@@ -122,17 +142,21 @@ export class PainterModel {
         if (id) runs.push([start, i - start, id])
       }
       if (runs.length) tiles.push({ key, runs })
+      cache?.set(chunk, { version, runs })
     }
-    return { format: 'celestian-map-paint-v1', world: WORLD, regions: this.regions, tiles }
+    return { format: 'celestian-map-paint-v1', world: this.world, regions: this.regions, tiles,
+      ...(this.paletteOnly ? { paletteOnly: true } : {}) }
   }
   importBackup(data) {
-    if (data?.format !== 'celestian-map-paint-v1' || data.world?.sha !== WORLD.sha || !Array.isArray(data.regions) || !Array.isArray(data.tiles)) throw new Error('备份格式或地图版本不匹配')
-    if (!data.regions.length || data.regions.length > 65534 || data.tiles.length > Math.ceil(WORLD.width / CHUNK) * Math.ceil(WORLD.height / CHUNK)) throw new Error('备份内容不完整')
+    const { width, height, sha } = this.world
+    if (data?.format !== 'celestian-map-paint-v1' || data.world?.sha !== sha || !Array.isArray(data.regions) || !Array.isArray(data.tiles)) throw new Error('备份格式或地图版本不匹配')
+    if (!data.regions.length || data.regions.length > 65534 || data.tiles.length > Math.ceil(width / CHUNK) * Math.ceil(height / CHUNK)) throw new Error('备份内容不完整')
     const ids = new Set()
     const regions = data.regions.map(r => {
       if (!Number.isInteger(r.id) || r.id < 1 || r.id > 65534 || ids.has(r.id) || typeof r.name !== 'string' || !/^#[0-9a-f]{6}$/i.test(r.color)) throw new Error('国家资料无效')
       ids.add(r.id)
       const region = { id: r.id, name: r.name.slice(0, 80), color: r.color }
+      if (typeof r.preset === 'string' && /^[a-z-]{1,64}$/.test(r.preset)) region.preset = r.preset
       if (r.source) region.source = legacySource(r.source)
       if (r.sources) {
         if (!Array.isArray(r.sources) || r.sources.length > 65534) throw new Error('原区域资料无效')
@@ -146,7 +170,7 @@ export class PainterModel {
       if (typeof tile.key !== 'string' || !/^\d+,\d+$/.test(tile.key) || !Array.isArray(tile.runs) || chunks.has(tile.key)) throw new Error('涂色数据无效')
       const [x, y] = tile.key.split(',').map(Number)
       if (`${x},${y}` !== tile.key) throw new Error('涂色数据无效')
-      if (x >= Math.ceil(WORLD.width / CHUNK) || y >= Math.ceil(WORLD.height / CHUNK)) throw new Error('涂色范围超出地图')
+      if (x >= Math.ceil(width / CHUNK) || y >= Math.ceil(height / CHUNK)) throw new Error('涂色范围超出地图')
       const labels = new Uint16Array(CHUNK * CHUNK), mask = this.maskForChunk(x, y)
       let end = 0
       for (const run of tile.runs) {
@@ -158,7 +182,11 @@ export class PainterModel {
       }
       chunks.set(tile.key, { labels, version: 1 })
     }
+    this.installBackup({ regions, chunks, paletteOnly: data.paletteOnly === true })
+  }
+  installBackup({ regions, chunks, paletteOnly }) {
     for (const key of this.chunks.keys()) if (!chunks.has(key)) chunks.set(key, { labels: new Uint16Array(CHUNK * CHUNK), version: 1 })
+    this.paletteOnly = paletteOnly
     this.regions = regions; this.chunks = chunks; this.dirty = new Set(chunks.keys())
     this.undoStack = []; this.redoStack = []
     this.changed()

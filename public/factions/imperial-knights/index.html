@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171814">
+  <meta name="description" content="帝国骑士团授旗厅：瑞德皇家王冠骑士团、霍恩瓦赫特家族骑士团、帝国十字骑士团、银猞猁骑士团、北境骑士团。">
+  <title>帝国骑士团 · 授旗厅</title>
+  <link rel="preload" as="image" href="/imperial-knights/hall-v1/hall.webp">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/imperial-inscription-400-BJEE6OMO.woff2" crossorigin>
+  <link rel="preload" as="image" href="/imperial-knights/damask-v1/imperial-damask.svg" fetchpriority="high">
+  <link rel="preload" as="image" href="/imperial-knights/damask-v1/lion-damask.svg" fetchpriority="high">
+  <link rel="preload" as="image" href="/imperial-knights/selected-heraldry-v3/bear-selected.svg" fetchpriority="high">
+  <link rel="preload" as="image" href="/imperial-knights/selected-heraldry-v3/wolf-selected.svg" fetchpriority="high">
+  <link rel="preload" as="image" href="/imperial-knights/selected-heraldry-v3/lynx-selected.svg" fetchpriority="high">
+  <script type="module" crossorigin src="/assets/imperial-knights-Br1Rf8ai.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/faction-catalog-tQzOHVv1.js">
+  <link rel="stylesheet" crossorigin href="/assets/faction-catalog-xPWJNqLG.css">
+  <link rel="stylesheet" crossorigin href="/assets/imperial-knights-CTQftHdv.css">
+</head>
+<body>
+  <main class="knights">
+  <section class="hall" id="hall" aria-label="帝国骑士团授旗厅">
+    <header class="topbar">
+      <a class="wordmark" href="/">CELESTIAN<span>势力志</span></a>
+      <button id="motion-toggle" type="button" aria-pressed="false">暂停旗动 <span aria-hidden="true">Ⅱ</span></button>
+    </header>
+    <div class="standards-gallery">
+      <div class="hall-scene">
+        <div class="hall-backdrop" aria-hidden="true"></div>
+        <div class="hall-dust" aria-hidden="true"></div>
+        <div class="standards" role="group" aria-label="五支骑士团战旗"></div>
+        <svg class="hall-clip-definitions" width="0" height="0" aria-hidden="true"><defs>
+          <!-- Compress studio-bright metal into the hall's muted ambient range; preserve alpha. -->
+          <filter id="guard-stone-light" color-interpolation-filters="sRGB">
+            <feColorMatrix type="saturate" values=".58"/>
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues=".018 .073 .132 .192 .253 .314 .374 .428 .477 .519 .553"/>
+              <feFuncG type="table" tableValues=".020 .074 .131 .189 .247 .305 .362 .414 .460 .499 .531"/>
+              <feFuncB type="table" tableValues=".018 .066 .116 .167 .218 .270 .321 .368 .410 .446 .476"/>
+            </feComponentTransfer>
+          </filter>
+          <!-- Recessed outer sentries retain shadow detail while bright metal rolls off into ambient light. -->
+          <filter id="guard-recess-light" color-interpolation-filters="sRGB">
+            <feColorMatrix type="saturate" values=".48"/>
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues=".018 .073 .132 .185 .222 .247 .264 .277 .287 .295 .302"/>
+              <feFuncG type="table" tableValues=".020 .074 .131 .182 .216 .239 .255 .267 .277 .285 .291"/>
+              <feFuncB type="table" tableValues=".018 .066 .116 .161 .192 .213 .227 .238 .247 .254 .260"/>
+            </feComponentTransfer>
+          </filter>
+          <!-- The foreground is the original painting, cut at the inner stone edges. -->
+          <clipPath id="hall-masonry" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(.0005980861244 .0010626992561)" d="M0 0H1672V805H0Z
+            M117 306C117 248 160 196 209 190C257 197 295 245 295 305L290 637L285 656L285 805H123V656L117 638Z
+            M396 302C396 247 435 203 476 197C517 202 554 248 554 302L551 641L549 657V805H398V657L396 640Z
+            M696 299C696 185 758 103 838 95C919 103 981 185 981 299L977 670L981 805H692L696 670Z
+            M1126 302C1126 250 1162 205 1199 198C1241 206 1276 251 1276 303L1273 642L1275 662V805H1128V662L1126 643Z
+            M1382 304C1382 251 1417 203 1464 197C1510 202 1548 250 1548 305L1546 640L1549 660V805H1384V660L1382 640Z"/></clipPath>
+        </defs></svg>
+        <div class="hall-foreground hall-backdrop" aria-hidden="true"></div>
+        <div class="hall-guards" role="img" aria-label="六根石柱下，卫兵从左至右按 BBAABB 排列，中间两名为披风甲，两侧四名为沟槽甲，持剑肃立">
+          <div class="hall-guard guard-b hall-guard-far-left"><span class="guard-floor-shadow"></span><span class="guard-body"><img src="/imperial-knights/guards-v1/guard-fluted.png" alt="" width="1024" height="1536" decoding="async"></span></div>
+          <div class="hall-guard guard-b hall-guard-mid-left"><span class="guard-floor-shadow"></span><span class="guard-body"><img src="/imperial-knights/guards-v1/guard-fluted.png" alt="" width="1024" height="1536" decoding="async"></span></div>
+          <div class="hall-guard guard-a hall-guard-left"><span class="guard-floor-shadow"></span><span class="guard-body"><img src="/imperial-knights/guards-v1/guard-mantled.png?v=2" alt="" width="1024" height="1536" decoding="async"></span></div>
+          <div class="hall-guard guard-a hall-guard-right"><span class="guard-floor-shadow"></span><span class="guard-body"><img src="/imperial-knights/guards-v1/guard-mantled.png?v=2" alt="" width="1024" height="1536" decoding="async"></span></div>
+          <div class="hall-guard guard-b hall-guard-mid-right"><span class="guard-floor-shadow"></span><span class="guard-body"><img src="/imperial-knights/guards-v1/guard-fluted.png" alt="" width="1024" height="1536" decoding="async"></span></div>
+          <div class="hall-guard guard-b hall-guard-far-right"><span class="guard-floor-shadow"></span><span class="guard-body"><img src="/imperial-knights/guards-v1/guard-fluted.png" alt="" width="1024" height="1536" decoding="async"></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="gallery-hint">横向滑动阅览五旗 <span aria-hidden="true">↔</span></p>
+    <span class="hall-index" aria-hidden="true">I — V <i></i> THE STANDARDS</span>
+  </section>
+  <footer id="faction-navigation-host"></footer>
+  </main>
+</body>
+</html>
+

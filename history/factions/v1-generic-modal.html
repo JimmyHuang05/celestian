@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>势力档案 · 第一代通用UI版本（怀旧）</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0c0f17; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif; }
+    .top-bar {
+      height: 44px; background: rgba(18, 24, 38, 0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(212, 181, 142, 0.2);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+      color: #e7e5e4; font-size: 13px; z-index: 100; position: relative;
+    }
+    .top-bar .title { font-weight: 600; color: #d4b58e; display: flex; align-items: center; gap: 8px; }
+    .top-bar .tag { background: rgba(212, 181, 142, 0.15); color: #d4b58e; border: 1px solid rgba(212, 181, 142, 0.3); padding: 1px 6px; border-radius: 4px; font-size: 11px; }
+    .top-bar .actions { display: flex; align-items: center; gap: 12px; }
+    .top-bar a { color: #a8a29e; text-decoration: none; font-size: 12px; transition: color 0.2s; }
+    .top-bar a:hover { color: #d4b58e; }
+    .top-bar .btn-switch { padding: 4px 10px; background: rgba(255,255,255,0.06); border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); }
+    .top-bar .btn-switch:hover { background: rgba(212, 181, 142, 0.2); border-color: #d4b58e; }
+    iframe { width: 100%; height: calc(100% - 44px); border: none; display: block; }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="title">
+      <span>势力档案 · 第一代通用 UI 版本</span>
+      <span class="tag">经典25势力数据抽屉</span>
+    </div>
+    <div class="actions">
+      <a href="/history/factions/v2-immersive-fullscreen.html" class="btn-switch">切换至：第二代全屏沉浸版 ➔</a>
+      <a href="/faction-profile.html" class="btn-switch">切换至：第三代规范档案 ➔</a>
+      <a href="/history/">返回演进廊 ↗</a>
+    </div>
+  </header>
+  <iframe src="/old/encyclopedia/factions" title="势力档案第一代通用UI"></iframe>
+</body>
+</html>

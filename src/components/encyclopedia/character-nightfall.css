@@ -1,0 +1,9 @@
+.character-nightfall{position:fixed;inset:0;isolation:isolate;background:#f2efe6}
+.character-nightfall>.nightfall-home,.character-nightfall>.nightfall-destination{position:absolute;inset:0;width:100%;height:100%}
+.character-nightfall>.nightfall-home{z-index:1}
+.character-nightfall>.nightfall-destination{z-index:5;visibility:hidden;clip-path:circle(0 at 50% 50%);background:#111827}
+.character-nightfall>.nightfall-destination iframe{display:block;width:100%;height:100%;border:0;background:#111827}
+.character-nightfall[data-phase="entering"]>.nightfall-destination,.character-nightfall[data-phase="leaving"]>.nightfall-destination{will-change:clip-path}
+.nightfall-effects{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;visibility:hidden}
+.character-nightfall-status{position:absolute;z-index:4;left:50%;bottom:3%;transform:translateX(-50%);margin:0;padding:7px 13px;background:#f2efe6ed;color:#24438f;font:11px var(--font-body);letter-spacing:.1em;pointer-events:none}
+.character-nightfall-status[hidden]{display:none}

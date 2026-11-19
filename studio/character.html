@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>众生录 · 人物创作者工作台 | CELESTIAN STUDIO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8f9fa;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    .font-serif-sc { font-family: 'Noto Serif SC', serif; }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+
+    .input-field {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #d4b58e;
+      box-shadow: 0 0 0 3px rgba(212, 181, 142, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4b58e 0%, #c2a27b 100%);
+      color: #ffffff;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(212, 181, 142, 0.35);
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #dfc39e 0%, #b8966d 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(212, 181, 142, 0.45);
+    }
+
+    .dropzone-active {
+      border-color: #d4b58e !important;
+      background-color: rgba(212, 181, 142, 0.1) !important;
+    }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-size: 3.2rem;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 8px;
+      color: #9a7442;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+    }
+
+    /* Threshold Door Arch Window */
+    .arch-window {
+      border-radius: 300px 300px 16px 16px;
+    }
+  </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+  <!-- Top Action Bar (Platinum White-Gold) -->
+  <header class="h-16 bg-white/95 backdrop-blur-md border-b border-gray-200 px-5 flex items-center justify-between shrink-0 z-40 shadow-sm">
+    <div class="flex items-center gap-3.5">
+      <a href="/studio/" class="w-9 h-9 rounded-xl bg-[#d4b58e]/15 border border-[#d4b58e]/35 flex items-center justify-center text-[#9a7442] hover:bg-[#d4b58e] hover:text-white transition-all shadow-sm" title="返回开发者门户总览">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+      </a>
+      <div class="flex items-center gap-2">
+        <h1 class="font-serif-sc font-bold text-base text-gray-900 flex items-center gap-2">
+          <i data-lucide="user-check" class="w-5 h-5 text-[#9a7442]"></i> 众生录 · 人物创作者工作台
+        </h1>
+        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#d4b58e]/15 text-[#9a7442] border border-[#d4b58e]/30 font-mono font-bold">
+          门扉架构
+        </span>
+      </div>
+    </div>
+
+    <!-- Center: Character Switcher Dropdown -->
+    <div class="flex items-center gap-2.5 bg-gray-50 border border-gray-200 p-1.5 rounded-xl">
+      <span class="text-xs text-gray-500 font-serif-sc font-medium hidden sm:inline pl-1.5">当前编辑人物:</span>
+      <select id="char-select" onchange="switchCharacter(this.value)" class="bg-white border border-gray-300 text-gray-800 font-serif-sc text-xs font-semibold px-3 py-1.5 rounded-lg focus:outline-none focus:border-[#d4b58e] cursor-pointer shadow-sm">
+        <!-- populated dynamically -->
+      </select>
+      <button onclick="createNewCharacter()" class="px-3 py-1.5 btn-gold font-bold rounded-lg text-xs font-serif-sc flex items-center gap-1 shadow-sm">
+        <i data-lucide="plus" class="w-3.5 h-3.5"></i> 新建人物
+      </button>
+      <button onclick="deleteCurrentCharacter()" class="p-1.5 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-lg text-xs transition-all shadow-sm" title="删除当前人物">
+        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+
+    <!-- Right: Save & Export Controls -->
+    <div class="flex items-center gap-2">
+      <a href="/character-profile.html" class="hidden xl:flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-300 text-xs font-serif-sc font-semibold transition-colors" title="查看正式页面展示效果">
+        <i data-lucide="external-link" class="w-3.5 h-3.5"></i> 正式页面
+      </a>
+      <div id="save-status" class="text-xs font-mono text-emerald-600 flex items-center gap-1 hidden md:flex pl-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> 本地已同步
+      </div>
+      <button onclick="exportSingleCharacter()" class="px-3 py-1.5 bg-white hover:bg-gray-50 text-gray-700 border border-gray-300 rounded-lg text-xs font-serif-sc font-semibold transition-colors flex items-center gap-1 shadow-sm">
+        <i data-lucide="share" class="w-3.5 h-3.5"></i> 导出卡包
+      </button>
+      <button onclick="exportAllCharacters()" class="px-3 py-1.5 btn-gold font-bold rounded-lg text-xs font-serif-sc transition-colors flex items-center gap-1 shadow-sm">
+        <i data-lucide="download" class="w-3.5 h-3.5"></i> 导出全部 (JSON)
+      </button>
+    </div>
+  </header>
+
+  <!-- Split Screen Workspace -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- LEFT: Visual Form Editor (Scrollable, White-Gold Alabaster) -->
+    <main class="w-full lg:w-[54%] h-full overflow-y-auto p-6 space-y-6 bg-[#f8f9fa]">
+
+      <!-- Section 1: Basic Profile Settings -->
+      <section class="bg-white border border-gray-200/90 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-5 rounded-full bg-[#d4b58e]"></span>
+            <h2 class="text-sm font-bold font-serif-sc text-gray-900">一、 基础设定与身份</h2>
+          </div>
+          <span class="text-[11px] text-gray-400 font-mono font-bold">BASIC INFO</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-serif-sc font-bold text-gray-700 mb-1.5">角色中文名 <span class="text-red-500">*</span></label>
+            <input type="text" id="input-name" oninput="updateField('name', this.value)" class="input-field font-serif-sc" placeholder="例如：伊洛薇恩">
+          </div>
+          <div>
+            <label class="block text-xs font-serif-sc font-bold text-gray-700 mb-1.5">称号 / 副标题</label>
+            <input type="text" id="input-dossierSubtitle" oninput="updateField('dossierSubtitle', this.value)" class="input-field font-serif-sc" placeholder="例如：「秩序」与「公义」的织者">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-serif-sc font-bold text-gray-700 mb-1.5">核心铭言 / 引言</label>
+            <input type="text" id="input-title" oninput="updateField('title', this.value)" class="input-field font-serif-sc" placeholder="例如：吾之所言即为正义">
+          </div>
+          <div>
+            <label class="block text-xs font-serif-sc font-bold text-gray-700 mb-1.5">所属势力</label>
+            <input type="text" id="input-affiliation" oninput="updateKeyValue('势力', this.value)" class="input-field font-serif-sc" placeholder="例如：奥兰尼亚非常规事务署">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-serif-sc font-bold text-gray-700 mb-1.5">势力矢量徽记 SVG 路径 (Emblem)</label>
+          <input type="text" id="input-emblem" oninput="updateField('emblem', this.value)" class="input-field font-mono text-xs" placeholder="/character-profile/elowen-order-justice-v2.svg">
+        </div>
+      </section>
+
+      <!-- Section 2: Image Upload & Client-Side WebP Compression -->
+      <section class="bg-white border border-gray-200/90 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-5 rounded-full bg-[#d4b58e]"></span>
+            <h2 class="text-sm font-bold font-serif-sc text-gray-900">二、 门扉高清立绘上传与智能 WebP 压缩</h2>
+          </div>
+          <span class="text-[11px] text-gray-400 font-mono font-bold">PORTRAIT & WEBP</span>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <div id="dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" onclick="document.getElementById('file-input').click()" class="border-2 border-dashed border-gray-300 hover:border-[#d4b58e] rounded-xl p-6 text-center cursor-pointer transition-all bg-gray-50/50 hover:bg-[#d4b58e]/5">
+          <input type="file" id="file-input" onchange="handleFileSelect(event)" accept="image/png,image/jpeg,image/webp" class="hidden">
+          <div class="w-12 h-12 mx-auto mb-2.5 rounded-full bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-600">
+            <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+          </div>
+          <p class="text-xs font-serif-sc font-bold text-gray-800">
+            点击或拖拽任意角色立绘到此处（PNG / JPG / WebP）
+          </p>
+          <p class="text-[11px] text-gray-500 font-serif-sc mt-1">
+            浏览器本地无损/高清压制为 WebP 格式，保留立绘细节同时节省 80%+ 体积
+          </p>
+        </div>
+
+        <!-- Realtime Compression Feedback Box -->
+        <div id="compress-result" class="hidden bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-serif-sc font-bold text-gray-800 flex items-center gap-1.5">
+              <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i> 已完成 WebP 智能压制
+            </span>
+            <span id="compress-ratio" class="text-xs font-mono font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">-86%</span>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs font-mono text-gray-600">
+            <img id="compress-thumb" class="w-16 h-20 object-cover rounded-lg border border-gray-300 shadow-sm" src="" alt="Thumbnail">
+            <div class="space-y-1">
+              <div>原始大小: <span id="size-before" class="text-gray-900 font-bold">2.4 MB</span></div>
+              <div>WebP大小: <span id="size-after" class="text-emerald-700 font-bold">340 KB</span></div>
+              <div class="text-[11px] text-gray-500 font-serif-sc pt-1">分辨率规格: 自适应至 800px 高清立绘标准</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 pt-2 border-t border-gray-200">
+            <button onclick="applyCompressedImage()" class="px-3.5 py-1.5 btn-gold rounded-lg text-xs font-serif-sc font-bold flex items-center gap-1 shadow-sm">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i> 应用至当前门扉立绘
+            </button>
+            <button onclick="downloadCompressedImage()" class="px-3.5 py-1.5 bg-white hover:bg-gray-100 text-gray-700 border border-gray-300 rounded-lg text-xs font-serif-sc font-semibold flex items-center gap-1 shadow-sm">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> 单独下载 WebP 文件
+            </button>
+          </div>
+        </div>
+
+        <!-- Direct Image Path Input -->
+        <div class="pt-2">
+          <label class="block text-xs font-serif-sc font-bold text-gray-700 mb-1">立绘资源路径 (绝对路径或 Base64)</label>
+          <input type="text" id="input-image" oninput="updateField('image', this.value)" class="input-field font-mono text-xs" placeholder="/character-profile/redraws/xxx.webp">
+        </div>
+      </section>
+
+      <!-- Section 3: Attributes Editor (Key-Value) -->
+      <section class="bg-white border border-gray-200/90 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-5 rounded-full bg-[#d4b58e]"></span>
+            <h2 class="text-sm font-bold font-serif-sc text-gray-900">三、 人物属性规格表 (Key-Value)</h2>
+          </div>
+          <button onclick="addKeyValueRow()" class="px-2.5 py-1 bg-gray-50 hover:bg-gray-100 text-[#9a7442] border border-gray-300 rounded-lg text-xs font-serif-sc font-bold flex items-center gap-1 shadow-sm">
+            <i data-lucide="plus" class="w-3 h-3"></i> 添加属性
+          </button>
+        </div>
+
+        <div id="key-values-container" class="space-y-2.5">
+          <!-- dynamic key-value rows -->
+        </div>
+      </section>
+
+      <!-- Section 4: Biography & Story Paragraphs Editor -->
+      <section class="bg-white border border-gray-200/90 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-5 rounded-full bg-[#d4b58e]"></span>
+            <h2 class="text-sm font-bold font-serif-sc text-gray-900">四、 生平传记与故事段落编排</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="addStoryBlock('dropCap')" class="px-2.5 py-1 bg-gray-50 hover:bg-gray-100 text-[#9a7442] border border-gray-300 rounded-lg text-xs font-serif-sc font-bold flex items-center gap-1 shadow-sm">
+              <i data-lucide="type" class="w-3 h-3"></i> 首字下沉段
+            </button>
+            <button onclick="addStoryBlock('normal')" class="px-2.5 py-1 bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-300 rounded-lg text-xs font-serif-sc font-bold flex items-center gap-1 shadow-sm">
+              <i data-lucide="align-left" class="w-3 h-3"></i> 普通段落
+            </button>
+          </div>
+        </div>
+
+        <div id="story-blocks-container" class="space-y-3">
+          <!-- blocks injected dynamically -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- RIGHT: Live Modern Threshold Portal & Dossier Preview -->
+    <aside class="hidden lg:flex w-[46%] h-full flex-col bg-[#edf0f4] border-l border-gray-200 shadow-xl relative">
+      <!-- Preview Mode Switcher (Clean White-Gold Tabs) -->
+      <div class="h-14 border-b border-gray-200 px-5 flex items-center justify-between shrink-0 bg-white">
+        <div class="flex items-center gap-1.5 bg-gray-100 p-1 rounded-xl">
+          <button id="tab-portal" onclick="setPreviewTab('portal')" class="px-3.5 py-1.5 rounded-lg text-xs font-serif-sc font-bold bg-[#d4b58e] text-white shadow-sm transition-all flex items-center gap-1.5">
+            <i data-lucide="door-open" class="w-3.5 h-3.5"></i> 现代门扉立绘
+          </button>
+          <button id="tab-dossier" onclick="setPreviewTab('dossier')" class="px-3.5 py-1.5 rounded-lg text-xs font-serif-sc font-medium text-gray-600 hover:text-gray-900 transition-all flex items-center gap-1.5">
+            <i data-lucide="scroll" class="w-3.5 h-3.5"></i> 羊皮纸机密档案
+          </button>
+        </div>
+        <span class="text-[11px] font-mono text-gray-400 font-bold">THRESHOLD PREVIEW</span>
+      </div>
+
+      <!-- Preview Viewport 1: Modern Threshold Portal Doorway -->
+      <div id="viewport-portal" class="flex-1 overflow-y-auto p-8 flex items-center justify-center relative bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#ffffff] via-[#f2f4f8] to-[#e1e6ee]">
+        
+        <!-- Architectural Portal Doorway Structure -->
+        <div class="relative w-[340px] h-[540px] arch-window bg-[#0d121b] border-2 border-[#d4b58e]/60 shadow-[0_24px_60px_rgba(0,0,0,0.3)] overflow-hidden flex flex-col justify-between p-6 select-none transition-transform duration-300 hover:scale-[1.015]">
+          
+          <!-- Outer Architectural Golden Rings & Rays -->
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#d4b58e]/20 via-transparent to-transparent pointer-events-none"></div>
+
+          <!-- Top Roman Numeral & Title -->
+          <div class="relative z-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="font-cinzel text-xs font-bold text-[#d4b58e] tracking-widest" id="prev-roman">PERSONA / I</span>
+            </div>
+            <!-- Character Vector Emblem in Golden Seal -->
+            <div class="w-10 h-10 rounded-full border border-[#d4b58e]/50 bg-[#161c26]/90 p-1.5 shadow-md flex items-center justify-center">
+              <img id="prev-emblem-img" src="/character-profile/elowen-order-justice-v2.svg" class="w-full h-full object-contain filter drop-shadow" alt="Emblem">
+            </div>
+          </div>
+
+          <!-- Main Character Cutout Portrait Image -->
+          <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none pt-12 pb-16">
+            <img id="prev-portrait-img" class="max-h-full max-w-full object-contain object-bottom filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.8)]" src="/character-profile/redraws/elowen-v6-neckline.webp" alt="Character Portrait">
+          </div>
+
+          <!-- Bottom Identity Gradient & Text -->
+          <div class="relative z-20 text-center space-y-1.5 bg-gradient-to-t from-black via-black/85 to-transparent pt-12 pb-2 -mx-6 px-6">
+            <div id="prev-portal-subtitle" class="text-xs font-serif-sc text-[#d4b58e] font-semibold tracking-wider">
+              「秩序」与「公义」的织者
+            </div>
+            <h3 id="prev-portal-name" class="text-2xl font-black font-serif-sc text-white tracking-widest drop-shadow-[0_2px_10px_rgba(0,0,0,1)]">
+              伊洛薇恩
+            </h3>
+            <div id="prev-portal-title" class="text-xs font-serif-sc text-gray-300 italic tracking-wide opacity-90">
+              “吾之所言即为正义”
+            </div>
+            <div class="text-[10px] font-mono tracking-widest text-gray-500 pt-1">
+              A LIFE BEYOND THE FRAME
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Preview Viewport 2: Parchment Dossier Page (Clean Alabaster) -->
+      <div id="viewport-dossier" class="flex-1 overflow-y-auto p-8 hidden bg-[#f4f6f8]">
+        <div class="max-w-md mx-auto bg-white border border-[#d4b58e]/35 rounded-2xl p-7 shadow-lg space-y-6">
+          <div class="text-center pb-4 border-b border-gray-100 flex flex-col items-center">
+            <div class="w-12 h-12 rounded-full border border-[#d4b58e]/50 bg-amber-50/50 p-2 mb-2">
+              <img id="prev-dossier-emblem" src="/character-profile/elowen-order-justice-v2.svg" class="w-full h-full object-contain" alt="Emblem">
+            </div>
+            <span id="prev-dossier-sub" class="text-xs text-[#9a7442] font-serif-sc font-bold">「秩序」与「公义」的织者</span>
+            <h2 id="prev-dossier-name" class="text-3xl font-black font-serif-sc text-gray-900 mt-1">伊洛薇恩</h2>
+            <p id="prev-dossier-title" class="text-xs text-gray-500 italic font-serif-sc mt-1">“吾之所言即为正义”</p>
+          </div>
+
+          <!-- Key Values Table Preview -->
+          <div id="prev-dossier-facts" class="grid grid-cols-2 gap-2 text-xs font-serif-sc bg-gray-50 p-3.5 rounded-xl border border-gray-200">
+            <!-- facts rendered here -->
+          </div>
+
+          <!-- Story Text Preview -->
+          <div id="prev-dossier-story" class="text-xs leading-relaxed text-gray-700 font-serif-sc space-y-3">
+            <!-- paragraphs rendered here -->
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <script>
+    // --- State & Core Characters ---
+    const ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+    let characters = [];
+    let currentIndex = 0;
+    let compressedDataUrl = null;
+    let compressedBlob = null;
+
+    // Load initial data from characters.json or LocalStorage
+    async function init() {
+      const cached = localStorage.getItem('celestian_studio_characters');
+      if (cached) {
+        try {
+          characters = JSON.parse(cached);
+        } catch (e) {}
+      }
+
+      if (!characters || !characters.length) {
+        try {
+          const res = await fetch('/character-profile/characters.json');
+          if (res.ok) {
+            characters = await res.json();
+            saveToStorage();
+          }
+        } catch (e) {
+          console.error('Failed to load characters.json', e);
+        }
+      }
+
+      // Check URL for ?action=new
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('action') === 'new') {
+        createNewCharacter(false);
+      }
+
+      renderCharacterDropdown();
+      loadCharacterIntoForm(currentIndex);
+      lucide.createIcons();
+    }
+
+    function saveToStorage() {
+      localStorage.setItem('celestian_studio_characters', JSON.stringify(characters));
+      flashSavedStatus();
+    }
+
+    function flashSavedStatus() {
+      const el = document.getElementById('save-status');
+      if (el) {
+        el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> 本地已同步保存';
+      }
+    }
+
+    function renderCharacterDropdown() {
+      const select = document.getElementById('char-select');
+      select.innerHTML = '';
+      characters.forEach((char, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${idx + 1}. ${char.name} (${char.dossierSubtitle || '无称号'})`;
+        select.appendChild(opt);
+      });
+      select.value = currentIndex;
+    }
+
+    function switchCharacter(idx) {
+      currentIndex = parseInt(idx, 10);
+      loadCharacterIntoForm(currentIndex);
+    }
+
+    function loadCharacterIntoForm(idx) {
+      const char = characters[idx];
+      if (!char) return;
+
+      document.getElementById('input-name').value = char.name || '';
+      document.getElementById('input-dossierSubtitle').value = char.dossierSubtitle || '';
+      document.getElementById('input-title').value = char.title || '';
+      document.getElementById('input-image').value = char.image || '';
+      document.getElementById('input-emblem').value = char.emblem || '';
+
+      // Affiliation
+      const affilBlock = (char.blocks || []).find(b => b.type === 'key-value' && b.key === '势力');
+      document.getElementById('input-affiliation').value = affilBlock ? affilBlock.value.replace(/<[^>]*>/g, '') : '';
+
+      renderKeyValues(char);
+      renderStoryBlocks(char);
+      updateRealtimePreview();
+    }
+
+    function updateField(field, value) {
+      if (!characters[currentIndex]) return;
+      characters[currentIndex][field] = value;
+      saveToStorage();
+      updateRealtimePreview();
+    }
+
+    function updateKeyValue(key, val) {
+      const char = characters[currentIndex];
+      if (!char.blocks) char.blocks = [];
+      let b = char.blocks.find(x => x.type === 'key-value' && x.key === key);
+      if (!b) {
+        b = { id: Math.random().toString(36).substr(2, 9), type: 'key-value', key, value: val };
+        char.blocks.unshift(b);
+      } else {
+        b.value = val;
+      }
+      saveToStorage();
+      updateRealtimePreview();
+    }
+
+    // --- Key Values (Attributes) Editor ---
+    function renderKeyValues(char) {
+      const container = document.getElementById('key-values-container');
+      container.innerHTML = '';
+
+      const kvBlocks = (char.blocks || []).filter(b => b.type === 'key-value');
+
+      kvBlocks.forEach(b => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl p-2 shadow-sm';
+        row.innerHTML = `
+          <input type="text" value="${b.key}" oninput="updateKVBlock('${b.id}', 'key', this.value)" class="input-field text-xs font-serif-sc font-bold w-1/3" placeholder="属性名">
+          <input type="text" value="${(b.value || '').replace(/<[^>]*>/g, '')}" oninput="updateKVBlock('${b.id}', 'value', this.value)" class="input-field text-xs font-serif-sc flex-1" placeholder="属性值">
+          <button onclick="deleteKVBlock('${b.id}')" class="p-1.5 text-gray-400 hover:text-red-500 rounded-lg hover:bg-red-50 transition-colors" title="删除行">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        `;
+        container.appendChild(row);
+      });
+      lucide.createIcons();
+    }
+
+    function addKeyValueRow() {
+      const char = characters[currentIndex];
+      if (!char.blocks) char.blocks = [];
+      char.blocks.push({
+        id: Math.random().toString(36).substr(2, 9),
+        type: 'key-value',
+        key: '新属性',
+        value: '设定描述'
+      });
+      saveToStorage();
+      renderKeyValues(char);
+      updateRealtimePreview();
+    }
+
+    function updateKVBlock(id, keyOrVal, val) {
+      const char = characters[currentIndex];
+      const b = (char.blocks || []).find(x => x.id === id);
+      if (b) {
+        b[keyOrVal] = val;
+        saveToStorage();
+        updateRealtimePreview();
+      }
+    }
+
+    function deleteKVBlock(id) {
+      const char = characters[currentIndex];
+      char.blocks = char.blocks.filter(x => x.id !== id);
+      saveToStorage();
+      renderKeyValues(char);
+      updateRealtimePreview();
+    }
+
+    // --- Story Blocks Editor ---
+    function renderStoryBlocks(char) {
+      const container = document.getElementById('story-blocks-container');
+      container.innerHTML = '';
+
+      const storyBlocks = (char.blocks || []).filter(b => b.type === 'paragraph' || b.type === 'quote');
+
+      storyBlocks.forEach((b, bIdx) => {
+        const el = document.createElement('div');
+        el.className = 'bg-gray-50 border border-gray-200 rounded-xl p-3.5 space-y-2.5 shadow-sm group';
+
+        const isDropCap = !!b.dropCap;
+        el.innerHTML = `
+          <div class="flex items-center justify-between text-xs text-gray-500">
+            <span class="font-serif-sc font-bold flex items-center gap-1.5 text-gray-800">
+              ${isDropCap ? '<span class="text-[#9a7442]">🔤 首字下沉段落</span>' : '📝 普通叙述段落'}
+            </span>
+            <div class="flex items-center gap-1">
+              <label class="flex items-center gap-1 text-[11px] text-gray-500 cursor-pointer mr-2 font-medium">
+                <input type="checkbox" ${isDropCap ? 'checked' : ''} onchange="toggleDropCap(${bIdx}, this.checked)" class="rounded text-[#9a7442] focus:ring-0">
+                首字下沉
+              </label>
+              <button onclick="moveStoryBlock(${bIdx}, -1)" class="p-1 hover:text-gray-800 hover:bg-gray-200 rounded" title="上移"><i data-lucide="chevron-up" class="w-3.5 h-3.5"></i></button>
+              <button onclick="moveStoryBlock(${bIdx}, 1)" class="p-1 hover:text-gray-800 hover:bg-gray-200 rounded" title="下移"><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></button>
+              <button onclick="deleteStoryBlock(${bIdx})" class="p-1 hover:text-red-500 hover:bg-red-50 rounded" title="删除"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+          <textarea rows="3" oninput="updateStoryContent(${bIdx}, this.value)" class="input-field text-xs font-serif-sc leading-relaxed bg-white" placeholder="输入段落文字内容...">${b.content || ''}</textarea>
+        `;
+        container.appendChild(el);
+      });
+      lucide.createIcons();
+    }
+
+    function addStoryBlock(type) {
+      const char = characters[currentIndex];
+      if (!char.blocks) char.blocks = [];
+      char.blocks.push({
+        type: 'paragraph',
+        content: type === 'dropCap' ? '故事从这一天开始写下新的篇章。' : '新的经历在此铺展开来。',
+        dropCap: type === 'dropCap'
+      });
+      saveToStorage();
+      renderStoryBlocks(char);
+      updateRealtimePreview();
+    }
+
+    function updateStoryContent(idx, text) {
+      const char = characters[currentIndex];
+      const storyBlocks = (char.blocks || []).filter(b => b.type === 'paragraph' || b.type === 'quote');
+      if (storyBlocks[idx]) {
+        storyBlocks[idx].content = text;
+        saveToStorage();
+        updateRealtimePreview();
+      }
+    }
+
+    function toggleDropCap(idx, isChecked) {
+      const char = characters[currentIndex];
+      const storyBlocks = (char.blocks || []).filter(b => b.type === 'paragraph' || b.type === 'quote');
+      if (storyBlocks[idx]) {
+        storyBlocks[idx].dropCap = isChecked;
+        saveToStorage();
+        renderStoryBlocks(char);
+        updateRealtimePreview();
+      }
+    }
+
+    function moveStoryBlock(idx, dir) {
+      const char = characters[currentIndex];
+      const storyBlocks = (char.blocks || []).filter(b => b.type === 'paragraph' || b.type === 'quote');
+      const target = idx + dir;
+      if (target < 0 || target >= storyBlocks.length) return;
+      const temp = storyBlocks[idx];
+      storyBlocks[idx] = storyBlocks[target];
+      storyBlocks[target] = temp;
+      saveToStorage();
+      renderStoryBlocks(char);
+      updateRealtimePreview();
+    }
+
+    function deleteStoryBlock(idx) {
+      const char = characters[currentIndex];
+      const storyBlocks = (char.blocks || []).filter(b => b.type === 'paragraph' || b.type === 'quote');
+      const toRemove = storyBlocks[idx];
+      char.blocks = char.blocks.filter(b => b !== toRemove);
+      saveToStorage();
+      renderStoryBlocks(char);
+      updateRealtimePreview();
+    }
+
+    // --- Create / Delete Character ---
+    function createNewCharacter(promptUser = true) {
+      const defaultName = promptUser ? (prompt('请输入新角色姓名：', '新角色') || '').trim() : '新角色';
+      if (!defaultName) return;
+
+      const newChar = {
+        id: 'char_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 5),
+        name: defaultName,
+        dossierSubtitle: '初入世界的旅者',
+        title: '心之所向，行之所往',
+        image: '/character-profile/redraws/isabella-a-v4.webp',
+        emblem: '/character-profile/isabella-emblem.svg',
+        blocks: [
+          { id: Math.random().toString(36).substr(2, 9), type: 'key-value', key: '姓名', value: defaultName },
+          { id: Math.random().toString(36).substr(2, 9), type: 'key-value', key: '势力', value: '自由城邦' },
+          { type: 'paragraph', content: '关于这位新面孔的传说，才刚刚揭开帷幕。', dropCap: true }
+        ]
+      };
+
+      characters.push(newChar);
+      currentIndex = characters.length - 1;
+      saveToStorage();
+      renderCharacterDropdown();
+      loadCharacterIntoForm(currentIndex);
+    }
+
+    function deleteCurrentCharacter() {
+      if (characters.length <= 1) {
+        alert('至少需保留一个角色。');
+        return;
+      }
+      const char = characters[currentIndex];
+      if (confirm(`确认删除角色「${char.name}」吗？`)) {
+        characters.splice(currentIndex, 1);
+        currentIndex = Math.max(0, currentIndex - 1);
+        saveToStorage();
+        renderCharacterDropdown();
+        loadCharacterIntoForm(currentIndex);
+      }
+    }
+
+    // --- Client-Side Image Compression Engine ---
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('dropzone').classList.add('dropzone-active');
+    }
+    function handleDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('dropzone').classList.remove('dropzone-active');
+    }
+    function handleDrop(e) {
+      e.preventDefault();
+      document.getElementById('dropzone').classList.remove('dropzone-active');
+      const files = e.dataTransfer.files;
+      if (files && files[0]) processImageFile(files[0]);
+    }
+    function handleFileSelect(e) {
+      const files = e.target.files;
+      if (files && files[0]) processImageFile(files[0]);
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function processImageFile(file) {
+      const originalSize = file.size;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 800;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, width, height);
+
+          canvas.toBlob(function(blob) {
+            compressedBlob = blob;
+            compressedDataUrl = canvas.toDataURL('image/webp', 0.85);
+
+            const compressedSize = blob.size;
+            const savings = Math.max(0, Math.round((1 - compressedSize / originalSize) * 100));
+
+            // Display results
+            document.getElementById('size-before').textContent = formatBytes(originalSize);
+            document.getElementById('size-after').textContent = formatBytes(compressedSize);
+            document.getElementById('compress-ratio').textContent = `-${savings}%`;
+            document.getElementById('compress-thumb').src = compressedDataUrl;
+            document.getElementById('compress-result').classList.remove('hidden');
+
+            lucide.createIcons();
+          }, 'image/webp', 0.85);
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyCompressedImage() {
+      if (!compressedDataUrl) return;
+      document.getElementById('input-image').value = compressedDataUrl;
+      updateField('image', compressedDataUrl);
+      flashSavedStatus();
+    }
+
+    function downloadCompressedImage() {
+      if (!compressedBlob) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(compressedBlob);
+      const name = (characters[currentIndex].name || 'character').toLowerCase();
+      a.download = `${name}-portrait-optimized.webp`;
+      a.click();
+    }
+
+    // --- Realtime Modern Threshold Preview Sync ---
+    function updateRealtimePreview() {
+      const char = characters[currentIndex];
+      if (!char) return;
+
+      const romanIndex = ROMANS[currentIndex] || `${currentIndex + 1}`;
+      document.getElementById('prev-roman').textContent = `PERSONA / ${romanIndex}`;
+
+      // 1. Threshold Portal Live Preview
+      document.getElementById('prev-portal-name').textContent = char.name || '未命名';
+      document.getElementById('prev-portal-subtitle').textContent = char.dossierSubtitle || '';
+      document.getElementById('prev-portal-title').textContent = char.title ? `“${char.title}”` : '';
+      
+      if (char.image) {
+        document.getElementById('prev-portrait-img').src = char.image;
+      }
+      if (char.emblem) {
+        document.getElementById('prev-emblem-img').src = char.emblem;
+        document.getElementById('prev-dossier-emblem').src = char.emblem;
+      }
+
+      // 2. Dossier Parchment Live Preview
+      document.getElementById('prev-dossier-name').textContent = char.name || '未命名';
+      document.getElementById('prev-dossier-sub').textContent = char.dossierSubtitle || '';
+      document.getElementById('prev-dossier-title').textContent = char.title ? `“${char.title}”` : '';
+
+      // Facts
+      const factsContainer = document.getElementById('prev-dossier-facts');
+      factsContainer.innerHTML = '';
+      (char.blocks || []).filter(b => b.type === 'key-value').forEach(b => {
+        const item = document.createElement('div');
+        item.className = 'flex justify-between py-1 border-b border-gray-200';
+        item.innerHTML = `<span class="text-gray-500 font-medium">${b.key}</span><span class="text-gray-900 font-bold">${(b.value || '').replace(/<[^>]*>/g, '')}</span>`;
+        factsContainer.appendChild(item);
+      });
+
+      // Story
+      const storyContainer = document.getElementById('prev-dossier-story');
+      storyContainer.innerHTML = '';
+      (char.blocks || []).filter(b => b.type === 'paragraph' || b.type === 'quote').forEach(b => {
+        const p = document.createElement('p');
+        p.className = b.dropCap ? 'drop-cap' : '';
+        p.textContent = b.content || '';
+        storyContainer.appendChild(p);
+      });
+    }
+
+    function setPreviewTab(tab) {
+      const vPortal = document.getElementById('viewport-portal');
+      const vDossier = document.getElementById('viewport-dossier');
+      const btnPortal = document.getElementById('tab-portal');
+      const btnDossier = document.getElementById('tab-dossier');
+
+      if (tab === 'portal') {
+        vPortal.classList.remove('hidden');
+        vDossier.classList.add('hidden');
+        btnPortal.className = 'px-3.5 py-1.5 rounded-lg text-xs font-serif-sc font-bold bg-[#d4b58e] text-white shadow-sm transition-all flex items-center gap-1.5';
+        btnDossier.className = 'px-3.5 py-1.5 rounded-lg text-xs font-serif-sc font-medium text-gray-600 hover:text-gray-900 transition-all flex items-center gap-1.5';
+      } else {
+        vPortal.classList.add('hidden');
+        vDossier.classList.remove('hidden');
+        btnDossier.className = 'px-3.5 py-1.5 rounded-lg text-xs font-serif-sc font-bold bg-[#d4b58e] text-white shadow-sm transition-all flex items-center gap-1.5';
+        btnPortal.className = 'px-3.5 py-1.5 rounded-lg text-xs font-serif-sc font-medium text-gray-600 hover:text-gray-900 transition-all flex items-center gap-1.5';
+      }
+    }
+
+    // --- Export Utilities ---
+    function exportSingleCharacter() {
+      const char = characters[currentIndex];
+      const blob = new Blob([JSON.stringify(char, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `character-${(char.name || 'card')}.json`;
+      a.click();
+    }
+
+    function exportAllCharacters() {
+      const blob = new Blob([JSON.stringify(characters, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'characters.json';
+      a.click();
+    }
+
+    init();
+  </script>
+</body>
+</html>

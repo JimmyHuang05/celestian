@@ -10,7 +10,7 @@ const factories={
   'ec561630-2810-41a0-8524-857bfa8365e1':()=>import('./day-fourteen-motion-renderer.js').then(module=>module.createDayFourteenMotion),
 }
 
-export function mountPortraitMotion(portrait){
+export function mountPortraitMotion(portrait, options = {}){
   const host=portrait.parentElement,reduced=matchMedia('(prefers-reduced-motion: reduce)')
   const cache=new Map()
   let active,entry,version=0,disposed=false,raf=0,last=0,time=0,frames=0,inspectionPaused=false
@@ -74,7 +74,50 @@ export function mountPortraitMotion(portrait){
     }).catch(error=>{item.failed=true;console.warn(`${character.name}动态暂不可用，保留原立绘。`,error);return null})
     return item
   }
+  const preparedImages = new Map()
+  function prepare(character) {
+    if (!preparedImages.has(character.image)) {
+      const image = new Image()
+      image.src = character.image
+      const promise = image.decode().then(() => image).catch(error => {
+        preparedImages.delete(character.image)
+        throw error
+      })
+      preparedImages.set(character.image, promise)
+    }
+    return Promise.all([
+      preparedImages.get(character.image),
+      !reduced.matches && factories[character.id] ? load(character).promise : null,
+    ])
+  }
+  async function selectSmooth(character) {
+    if (disposed) return
+    const request = ++version
+    let image, ready
+    try { [image, ready] = await prepare(character) } catch {
+      if (!disposed && request === version) setState('error', character)
+      return
+    }
+    if (disposed || request !== version) return
+    // Both the decoded portrait and its first dynamic frame are ready before
+    // replacing the previous character. The page owns one shared transition.
+    stop(); active = null
+    entry = character; time = 0; inspectionPaused = false
+    cache.forEach(item => { item.canvas.hidden = true })
+    portrait.src = image.src
+    portrait.alt = character.name + '的角色立绘'
+    portrait.hidden = false
+    portrait.classList.remove('has-motion')
+    if (ready && !ready.failed && !reduced.matches) {
+      active = ready; ready.canvas.hidden = false
+      layout(); ready.renderer.render(0)
+      portrait.classList.add('has-motion')
+      start()
+    }
+    setState('ready', character)
+  }
   async function select(character){
+    if (options.smooth) return selectSmooth(character)
     if(disposed)return
     entry=character;const request=++version
     stop();active=null;time=0;inspectionPaused=false
@@ -122,5 +165,5 @@ export function mountPortraitMotion(portrait){
     get state(){return {id:entry?.id,ready:Boolean(active),time,frames,contexts:cache.size}},
     frameAt(seconds){inspectionPaused=true;stop();time=seconds;active?.renderer?.render(time)},
   }
-  return {select,destroy}
+  return {select,prepare,destroy}
 }

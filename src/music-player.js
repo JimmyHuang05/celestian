@@ -29,6 +29,7 @@ export function mountMusicPlayer(manager) {
       <div class="celestian-player__content">
         <div class="celestian-player__information">
           <span class="celestian-player__title" aria-live="polite"></span>
+          <span class="celestian-player__title-en" lang="en"></span>
           <span class="celestian-player__subtitle"></span>
           <input class="celestian-player__seek" type="range" min="0" max="1000" step="1" value="0" disabled aria-label="歌曲进度">
         </div>
@@ -40,6 +41,7 @@ export function mountMusicPlayer(manager) {
   const panel = root.querySelector('.celestian-player__panel')
   const title = root.querySelector('.celestian-player__title')
   const subtitle = root.querySelector('.celestian-player__subtitle')
+  const titleEn = root.querySelector('.celestian-player__title-en')
   const play = root.querySelector('.celestian-player__play')
   const glyph = play.querySelector('path')
   const seek = root.querySelector('.celestian-player__seek')
@@ -113,6 +115,11 @@ export function mountMusicPlayer(manager) {
     root.dataset.playing = String(state.playing)
     root.dataset.pending = String(state.pending)
     updateCover(state.cover || '')
+    if (titleEn.textContent !== (state.titleEn || '')) {
+      titleEn.textContent = state.titleEn || ''
+      titleEn.title = state.titleEn || ''
+      titleEn.hidden = !state.titleEn
+    }
     if (currentTitle !== state.title) {
       currentTitle = state.title
       title.textContent = state.title

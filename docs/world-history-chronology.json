@@ -1,0 +1,1620 @@
+{
+  "calendar": "第四纪纪年（与既有伊甸世界观设定集一致）",
+  "presentYear": 1818,
+  "latestEstablishedYear": 1818,
+  "notes": [
+    "故事当前年份：1818年，由用户明确设定。事件正文与“至今”年数以此为基准；1809年“信天翁”首飞仍是既有事件，不再作为历史事件的上限。",
+    "奥兰尼亚的829、1536、1640、1707、1721、1803年及18世纪20年代至90年代工业革命为已确认锚点。",
+    "其余补充年份为本次授权编写的世界观设定，不是现实历史年份。",
+    "时期栏为叙事分期，可与其他阶段部分重叠；正文内的事件日期才用于跨国排序。",
+    "维洛戈里亚边疆开拓跨越改革时期，伏棱1684年建港，1732年接入罗德里亚航路，严格晚于1721年大陆发现。",
+    "霍亨泰因962年为松散旧帝国起点，1776年为现代统一帝国成立；法尔肯里德1766年出任宰相，1806年引进反应机。",
+    "半岛共同史：612年共同国家形成，1664年分裂，1668—1768年百年战争，1692年圣约建立；锡里亚1696年加入圣约，1761年分裂，1805年战事升级。",
+    "百年战争为多轮战争与停战的总称；1768年两大国全面停战，但未解决1761年已开始的锡里亚内战。圣约是国家间防务与贸易体系，不等同于希斯伯尼亚。",
+    "锡里亚共同史：924年建国，1696年加入圣约，1756年征发危机，1761年分裂并爆发内战，1784年统一谈判失败，1805年战事升级。西部锡里亚国（纳罗纳）接受西邻提尔塞尼亚援助；东部共和国（萨洛纳）延续圣约并接受希斯伯尼亚海路支援。",
+    "修订：撤销“1805年首次分裂”的旧设定。双方民众渴望统一，两大支持国均反对损害自身控制力的统一方案；内战在百年战争结束后仍持续。",
+    "阿尔贝里亚与瓦尔达里亚：1518年共同共和国形成，1674年阿尔贝里亚确立中立政策，1790年代国家社会主义传入沿海，1799年沿海独立，1801年停火通商。阿尔贝里亚自1799年失去出海口。两国保持独立并在贸易上相互依赖，不再采用“共同组成半岛第三阵营”的旧设定。",
+    "瓦尔达里亚历史栏从独立前夕开始，共四阶段；1518年等共同早期历史仅在阿尔贝里亚条目中展开。国家社会主义思想的传播不等于霍亨泰因直接统治或军事控制瓦尔达里亚。",
+    "霍亨泰因占领地：博拉维亚1778年、施泰尔马克1785年、费尔德基希1791年、瓦尔科尼亚1799年、克拉维纳1808年、弗里恩扎1816年。最早占领至1818年为40年；最新弗里恩扎仍由临时军事委员会军管，尚未设专员署。",
+    "1804年为既有专员管治体系的整顿，并非全部占领地的征服或设立起点。早期征服由王朝政府发动，国家社会党1798年进入权力核心后接管并强化管治；弗里恩扎临时军事委员会是地方军管机关，不同于1801年重组的帝国中央军事委员会。",
+    "圣约成员分工：伊奥尼亚、提洛斯、法罗斯均参与1692年创约，分别侧重大陆补给、海商金融与海峡防务；锡里亚于1696年另行加入。三国共享百年战争、1784年规则修订和1805年锡里亚战事升级的日期，但保留独立的政治与历史条目。",
+    "滨海国家集团：1754年由伊斯塔维拉、琥珀王国、海岸邦联创立；弗里乌拉1773年、蒙特拉1775年、香佩安1781年加入。琥珀共和国、罗兰骑士团国不属于集团；瓦莱西亚同盟为永久中立国，不加入集团。",
+    "琥珀共同史：1728年财政争议、1742年北部共和国独立、1749年停战分治。共和国历史栏从独立前夕开始，不作为1754年创约或1788年集团规则协调的参与者；1788年共和国道路整修为另一独立事件。",
+    "瓦莱西亚：1324年地方盟约、1576年限制国家对外参战、1769年永久中立获承认；私人海外服役与国家参战须区分，永久中立保留武装自卫权，不加入滨海国家集团或其他军事阵营。",
+    "既有世界观锚点：第四纪1257年第一次全球以太潮汐；1813年第二次全球以太潮汐；1818年为第二次爆发五年后。依据eden-compendium.html，不是本轮新编事件；各国1813年后的应对史尚待逐国补充。"
+  ],
+  "events": [
+    {
+      "id": "peninsula-common-state",
+      "year": 612,
+      "description": "半岛主要城市确立共同议事与防务制度，统一国家形成",
+      "dependsOn": [],
+      "country": "提尔塞尼亚、希斯伯尼亚",
+      "participants": [
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "alania-unification",
+      "country": "奥兰尼亚帝国",
+      "period": "中世纪早期",
+      "year": 829,
+      "description": "大征服完成，诸王国归于同一王冠",
+      "dependsOn": []
+    },
+    {
+      "id": "velogoriya-river-compact",
+      "country": "维洛戈里亚帝国",
+      "period": "中世纪早期",
+      "year": 862,
+      "description": "主要河港缔结通商与护航协定",
+      "dependsOn": []
+    },
+    {
+      "id": "siria-common-state",
+      "year": 924,
+      "description": "锡里亚河谷城镇与沿海港口形成共同政权",
+      "dependsOn": [],
+      "country": "锡里亚国、锡里亚共和国",
+      "participants": [
+        "锡里亚国",
+        "锡里亚共和国",
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "ambra-kingdom-foundation",
+      "country": "琥珀王国",
+      "year": 942,
+      "description": "湖区领主与城市在共同王冠下联合，琥珀王国形成",
+      "dependsOn": []
+    },
+    {
+      "id": "hohen-old-empire",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "中世纪早期",
+      "year": 962,
+      "description": "诸侯共同拥立皇帝，早期帝国建立",
+      "dependsOn": []
+    },
+    {
+      "id": "delos-port-charter",
+      "country": "提洛斯城邦",
+      "year": 1024,
+      "description": "订立港务公约，形成议会与行会共治传统",
+      "dependsOn": []
+    },
+    {
+      "id": "peninsula-military-office",
+      "year": 1048,
+      "description": "塔克维尼亚设常设军务机构，承担西部与南湾防务",
+      "dependsOn": [
+        "peninsula-common-state"
+      ],
+      "country": "提尔塞尼亚、希斯伯尼亚",
+      "participants": [
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "ionia-city-union",
+      "country": "伊奥尼亚",
+      "year": 1086,
+      "description": "阿尔戈斯与周边港城订立共同防务和市场协定",
+      "dependsOn": []
+    },
+    {
+      "id": "estavira-town-charters",
+      "country": "伊斯塔维拉王国",
+      "period": "中世纪早期",
+      "year": 1136,
+      "description": "边疆城镇特许，确认集市与自治权利",
+      "dependsOn": []
+    },
+    {
+      "id": "pharos-port-charter",
+      "country": "法罗斯城邦",
+      "year": 1186,
+      "description": "居民、船主与守军订立港务管理安排",
+      "dependsOn": []
+    },
+    {
+      "id": "velogoriya-steppe-conquest",
+      "country": "维洛戈里亚帝国",
+      "period": "中世纪后期",
+      "year": 1228,
+      "description": "部分公国臣服于草原征服者",
+      "dependsOn": [
+        "velogoriya-river-compact"
+      ]
+    },
+    {
+      "id": "first-global-ether-tide",
+      "country": "全球",
+      "year": 1257,
+      "description": "第四纪第一次全球以太潮汐爆发",
+      "dependsOn": [],
+      "source": "eden-compendium.html#2.6-第四纪编年史：新人类再生至现代二次以太潮汐"
+    },
+    {
+      "id": "coast-port-union",
+      "country": "海岸邦联",
+      "year": 1276,
+      "description": "港城护航与争端裁决协定，形成早期邦联",
+      "dependsOn": []
+    },
+    {
+      "id": "hohen-princely-rights",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "中世纪后期",
+      "year": 1282,
+      "description": "诸侯会议确认领邦权限",
+      "dependsOn": [
+        "hohen-old-empire"
+      ]
+    },
+    {
+      "id": "isfar-frontier-alliance",
+      "country": "伊斯法尔崇高国",
+      "period": "王朝兴起时期",
+      "year": 1288,
+      "description": "米赫兰家族主持边疆部族盟约",
+      "dependsOn": []
+    },
+    {
+      "id": "valesia-valley-oath",
+      "country": "瓦莱西亚同盟",
+      "year": 1324,
+      "description": "山谷社群订立共同誓约",
+      "dependsOn": []
+    },
+    {
+      "id": "friula-market-charter",
+      "country": "弗里乌拉共和国",
+      "year": 1332,
+      "description": "主要城镇通过共同市场章程",
+      "dependsOn": []
+    },
+    {
+      "id": "valesia-mountain-defense",
+      "country": "瓦莱西亚同盟",
+      "year": 1387,
+      "description": "山口战争获胜，巩固共同防务",
+      "dependsOn": [
+        "valesia-valley-oath"
+      ]
+    },
+    {
+      "id": "ambra-bellamonte-accession",
+      "country": "琥珀王国",
+      "year": 1428,
+      "description": "贝拉蒙特家族取得王位",
+      "dependsOn": [
+        "ambra-kingdom-foundation"
+      ]
+    },
+    {
+      "id": "montara-local-union",
+      "country": "蒙特拉共和国",
+      "year": 1458,
+      "description": "山地村社与港湾订立互助防务协定",
+      "dependsOn": []
+    },
+    {
+      "id": "estavira-dynastic-union",
+      "country": "伊斯塔维拉王国",
+      "period": "中世纪后期",
+      "year": 1468,
+      "description": "王室联姻奠定王朝联合基础",
+      "dependsOn": []
+    },
+    {
+      "id": "valesia-common-council",
+      "country": "瓦莱西亚同盟",
+      "year": 1482,
+      "description": "修订共同议事、军事征集及费用分担安排",
+      "dependsOn": [
+        "valesia-mountain-defense"
+      ]
+    },
+    {
+      "id": "velogoriya-independence",
+      "country": "维洛戈里亚帝国",
+      "period": "中世纪后期",
+      "year": 1486,
+      "description": "停止纳贡并击退征讨，摆脱草原控制",
+      "dependsOn": [
+        "velogoriya-steppe-conquest"
+      ]
+    },
+    {
+      "id": "estavira-unification",
+      "country": "伊斯塔维拉王国",
+      "period": "中世纪后期",
+      "year": 1487,
+      "description": "主要王国归于同一王冠",
+      "dependsOn": [
+        "estavira-dynastic-union"
+      ]
+    },
+    {
+      "id": "meridia-discovery",
+      "country": "伊斯塔维拉王国",
+      "period": "大航海时期",
+      "year": 1494,
+      "description": "伊斯塔维拉航海者发现梅里迪亚大陆",
+      "dependsOn": [
+        "estavira-unification"
+      ]
+    },
+    {
+      "id": "estavira-overseas-administration",
+      "country": "伊斯塔维拉王国",
+      "period": "大航海时期",
+      "year": 1508,
+      "description": "首批海外总督机构设立",
+      "dependsOn": [
+        "meridia-discovery"
+      ]
+    },
+    {
+      "id": "hohen-dynasty",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "近代早期",
+      "year": 1512,
+      "description": "霍亨泰因家族取得克罗恩堡及周边领地",
+      "dependsOn": []
+    },
+    {
+      "id": "isfar-dynastic-conquest",
+      "country": "伊斯法尔崇高国",
+      "period": "征服与入主时期",
+      "year": 1516,
+      "description": "王朝入主主要河谷与城市",
+      "dependsOn": [
+        "isfar-frontier-alliance"
+      ]
+    },
+    {
+      "id": "alberia-republic",
+      "country": "阿尔贝里亚共和国",
+      "year": 1518,
+      "description": "内陆矿镇、农业盆地与沿海港市形成阿尔贝里亚共和国",
+      "dependsOn": []
+    },
+    {
+      "id": "isfar-capital",
+      "country": "伊斯法尔崇高国",
+      "period": "征服与入主时期",
+      "year": 1523,
+      "description": "塞利米耶确立为政治中心",
+      "dependsOn": [
+        "isfar-dynastic-conquest"
+      ]
+    },
+    {
+      "id": "alania-tilanshaka",
+      "country": "奥兰尼亚帝国",
+      "period": "近代早期",
+      "year": 1536,
+      "description": "军事征服蒂尔安沙卡，此后通过王室联姻完成合并",
+      "dependsOn": []
+    },
+    {
+      "id": "isfar-provincial-reforms",
+      "country": "伊斯法尔崇高国",
+      "period": "制度整合时期",
+      "year": 1542,
+      "description": "行省整顿敕令，确立中央与总督治理体系",
+      "dependsOn": [
+        "isfar-capital"
+      ]
+    },
+    {
+      "id": "velogoriya-tsardom",
+      "country": "维洛戈里亚帝国",
+      "period": "近代早期",
+      "year": 1548,
+      "description": "采用沙皇称号，强化中央集权",
+      "dependsOn": [
+        "velogoriya-independence"
+      ]
+    },
+    {
+      "id": "estavira-convoy-system",
+      "country": "伊斯塔维拉王国",
+      "period": "海外鼎盛时期",
+      "year": 1562,
+      "description": "跨洋护航体系整编，进入海上鼎盛时期",
+      "dependsOn": [
+        "estavira-overseas-administration"
+      ]
+    },
+    {
+      "id": "coast-federal-charter",
+      "country": "海岸邦联",
+      "year": 1564,
+      "description": "修订邦联章程，欧佩里亚确立为议事中心",
+      "dependsOn": [
+        "coast-port-union"
+      ]
+    },
+    {
+      "id": "ciampiana-free-port",
+      "country": "香佩安自由市",
+      "year": 1569,
+      "description": "订立港口特许，自由港形成",
+      "dependsOn": []
+    },
+    {
+      "id": "valesia-neutrality-turn",
+      "country": "瓦莱西亚同盟",
+      "year": 1576,
+      "description": "境外战争损失促使同盟限制以国家名义参战",
+      "dependsOn": [
+        "valesia-common-council"
+      ]
+    },
+    {
+      "id": "velogoriya-serf-restrictions",
+      "country": "维洛戈里亚帝国",
+      "period": "近代早期",
+      "year": 1582,
+      "description": "加强农民迁徙限制，固定农奴关系",
+      "dependsOn": [
+        "velogoriya-tsardom"
+      ]
+    },
+    {
+      "id": "isfar-strait-customs",
+      "country": "伊斯法尔崇高国",
+      "period": "疆域鼎盛时期",
+      "year": 1584,
+      "description": "南方海峡主要港口纳入中央关税管理",
+      "dependsOn": [
+        "isfar-provincial-reforms"
+      ]
+    },
+    {
+      "id": "peninsula-tax-dispute",
+      "year": 1596,
+      "description": "中央推行统一军税，引发城市特权与财政分配争议",
+      "dependsOn": [
+        "peninsula-common-state"
+      ],
+      "country": "提尔塞尼亚、希斯伯尼亚",
+      "participants": [
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "velogoriya-frontier-charters",
+      "country": "维洛戈里亚帝国",
+      "period": "边疆开拓时期",
+      "year": 1616,
+      "description": "边疆拓殖特许颁发",
+      "dependsOn": [
+        "velogoriya-tsardom"
+      ]
+    },
+    {
+      "id": "peninsula-command-dispute",
+      "year": 1638,
+      "description": "常备军指挥权改革使中央集权与城市自治之争激化",
+      "dependsOn": [
+        "peninsula-tax-dispute"
+      ],
+      "country": "提尔塞尼亚、希斯伯尼亚",
+      "participants": [
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "alania-revolution",
+      "country": "奥兰尼亚帝国",
+      "period": "革命与宪政时期",
+      "year": 1640,
+      "description": "资产阶级革命爆发",
+      "dependsOn": []
+    },
+    {
+      "id": "friula-republic",
+      "country": "弗里乌拉共和国",
+      "year": 1647,
+      "description": "重组共同政府并确立共和政权",
+      "dependsOn": [
+        "friula-market-charter"
+      ]
+    },
+    {
+      "id": "hohen-standing-army",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "近代早期",
+      "year": 1658,
+      "description": "整顿财政与官僚体系，支持常备军",
+      "dependsOn": [
+        "hohen-dynasty"
+      ]
+    },
+    {
+      "id": "peninsula-partition",
+      "year": 1664,
+      "description": "提尔塞尼亚与希斯伯尼亚分别建立政权，争议法统",
+      "dependsOn": [
+        "peninsula-command-dispute"
+      ],
+      "country": "提尔塞尼亚、希斯伯尼亚",
+      "participants": [
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "peninsula-hundred-years-war",
+      "year": 1668,
+      "endYear": 1768,
+      "description": "百年战争：多轮战争与停战的总称，1768年全面停战",
+      "dependsOn": [
+        "peninsula-partition"
+      ],
+      "country": "提尔塞尼亚、希斯伯尼亚",
+      "participants": [
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "alberia-neutrality",
+      "country": "阿尔贝里亚共和国",
+      "year": 1674,
+      "description": "宣布不参加百年战争并限制外国驻军，确立中立政策",
+      "dependsOn": [
+        "alberia-republic",
+        "peninsula-hundred-years-war"
+      ]
+    },
+    {
+      "id": "isfar-land-register",
+      "country": "伊斯法尔崇高国",
+      "period": "疆域鼎盛时期",
+      "year": 1678,
+      "description": "新一轮土地与赋役登记",
+      "dependsOn": [
+        "isfar-strait-customs"
+      ]
+    },
+    {
+      "id": "ciampiana-civic-administration",
+      "country": "香佩安自由市",
+      "year": 1683,
+      "description": "整顿商人市政并确立专员监督制度",
+      "dependsOn": [
+        "ciampiana-free-port"
+      ]
+    },
+    {
+      "id": "volen-fort-port",
+      "country": "维洛戈里亚帝国",
+      "period": "边疆开拓时期",
+      "year": 1684,
+      "description": "伏棱堡寨与港站建立",
+      "dependsOn": [
+        "velogoriya-frontier-charters"
+      ]
+    },
+    {
+      "id": "montara-common-government",
+      "country": "蒙特拉共和国",
+      "year": 1691,
+      "description": "修订议事安排，设立稳定的共同财政与海岸守备",
+      "dependsOn": [
+        "montara-local-union"
+      ]
+    },
+    {
+      "id": "chasherithes-covenant",
+      "year": 1692,
+      "description": "查士赫里忒圣约签订，形成以希斯伯尼亚为核心的共同防务体系",
+      "dependsOn": [
+        "peninsula-hundred-years-war",
+        "delos-port-charter",
+        "ionia-city-union",
+        "pharos-port-charter"
+      ],
+      "country": "提尔塞尼亚、希斯伯尼亚、伊奥尼亚、提洛斯城邦、法罗斯城邦",
+      "participants": [
+        "提尔塞尼亚",
+        "希斯伯尼亚",
+        "伊奥尼亚",
+        "提洛斯城邦",
+        "法罗斯城邦"
+      ],
+      "signatories": [
+        "希斯伯尼亚",
+        "伊奥尼亚",
+        "提洛斯城邦",
+        "法罗斯城邦"
+      ]
+    },
+    {
+      "id": "siria-joins-covenant",
+      "year": 1696,
+      "description": "统一的锡里亚加入查士赫里忒圣约",
+      "dependsOn": [
+        "siria-common-state",
+        "chasherithes-covenant"
+      ],
+      "country": "锡里亚国、锡里亚共和国",
+      "participants": [
+        "锡里亚国",
+        "锡里亚共和国",
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "tyrsenia-naval-reorganization",
+      "country": "提尔塞尼亚",
+      "year": 1698,
+      "description": "整编船坞与舰队补给机构",
+      "dependsOn": [
+        "chasherithes-covenant"
+      ]
+    },
+    {
+      "id": "velogoriya-imperial-reforms",
+      "country": "维洛戈里亚帝国",
+      "period": "帝国改革时期",
+      "year": 1702,
+      "description": "官僚、军队与教育改革敕令",
+      "dependsOn": []
+    },
+    {
+      "id": "alania-providentia",
+      "country": "奥兰尼亚帝国",
+      "period": "海外扩张时期",
+      "year": 1707,
+      "description": "发现普罗维登提亚岛",
+      "dependsOn": []
+    },
+    {
+      "id": "limogard-capital",
+      "country": "维洛戈里亚帝国",
+      "period": "帝国改革时期",
+      "year": 1711,
+      "description": "利莫加德确立帝都与军港地位",
+      "dependsOn": [
+        "velogoriya-imperial-reforms"
+      ]
+    },
+    {
+      "id": "peninsula-first-armistice",
+      "year": 1714,
+      "description": "双方达成阶段性停战，恢复部分商路",
+      "dependsOn": [
+        "chasherithes-covenant"
+      ],
+      "country": "提尔塞尼亚、希斯伯尼亚",
+      "participants": [
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "northern-fleet",
+      "country": "维洛戈里亚帝国",
+      "period": "帝国改革时期",
+      "year": 1718,
+      "description": "北洋舰队统一编制",
+      "dependsOn": [
+        "limogard-capital"
+      ]
+    },
+    {
+      "id": "alania-first-industrial",
+      "country": "奥兰尼亚帝国",
+      "period": "第一次工业革命时期",
+      "year": 1720,
+      "endYear": 1799,
+      "description": "第一次工业革命，由蒸汽动力推广至机器生产与铁路运输",
+      "dependsOn": []
+    },
+    {
+      "id": "rodria-discovery",
+      "country": "奥兰尼亚帝国",
+      "period": "海外扩张时期",
+      "year": 1721,
+      "description": "罗德里亚大陆被发现",
+      "dependsOn": []
+    },
+    {
+      "id": "ambra-tax-dispute",
+      "country": "琥珀王国、琥珀共和国",
+      "participants": [
+        "琥珀王国",
+        "琥珀共和国"
+      ],
+      "year": 1728,
+      "description": "扩大征税引发王室与北部城市的财政、代表权争议",
+      "dependsOn": [
+        "ambra-bellamonte-accession"
+      ]
+    },
+    {
+      "id": "peninsula-war-renewal",
+      "year": 1731,
+      "description": "关税与边境驻军争端引发新一轮战争",
+      "dependsOn": [
+        "peninsula-first-armistice"
+      ],
+      "country": "提尔塞尼亚、希斯伯尼亚",
+      "participants": [
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "volen-rodria-route",
+      "country": "维洛戈里亚帝国",
+      "period": "边疆开拓时期",
+      "year": 1732,
+      "description": "伏棱开辟通往罗德里亚的远航补给线",
+      "dependsOn": [
+        "volen-fort-port",
+        "rodria-discovery"
+      ]
+    },
+    {
+      "id": "pharos-emergency-powers",
+      "country": "法罗斯城邦",
+      "year": 1741,
+      "description": "授予舰队统领战时港务、征收及治安权限",
+      "dependsOn": [
+        "peninsula-war-renewal",
+        "chasherithes-covenant"
+      ]
+    },
+    {
+      "id": "ambra-republic-independence",
+      "country": "琥珀王国、琥珀共和国",
+      "participants": [
+        "琥珀王国",
+        "琥珀共和国"
+      ],
+      "year": 1742,
+      "description": "北部城镇革命，琥珀共和国建立",
+      "dependsOn": [
+        "ambra-tax-dispute"
+      ]
+    },
+    {
+      "id": "isfar-famine",
+      "country": "伊斯法尔崇高国",
+      "period": "内外危机时期",
+      "year": 1742,
+      "endYear": 1746,
+      "description": "连续旱灾与歉收，暴露土地和水利问题",
+      "dependsOn": [
+        "isfar-land-register"
+      ]
+    },
+    {
+      "id": "hohen-customs",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "18世纪",
+      "year": 1746,
+      "description": "关税同盟建立",
+      "dependsOn": [
+        "hohen-standing-army",
+        "alania-first-industrial"
+      ]
+    },
+    {
+      "id": "delos-clearing",
+      "country": "提洛斯城邦",
+      "year": 1748,
+      "description": "主要商馆建立联合清算机制",
+      "dependsOn": [
+        "peninsula-war-renewal",
+        "chasherithes-covenant"
+      ]
+    },
+    {
+      "id": "ionia-war-loan",
+      "country": "伊奥尼亚",
+      "year": 1748,
+      "description": "接受希斯伯尼亚战争贷款，授予港务和驻军便利",
+      "dependsOn": [
+        "peninsula-war-renewal",
+        "chasherithes-covenant"
+      ]
+    },
+    {
+      "id": "peninsula-contested-ports",
+      "year": 1748,
+      "description": "邻近港口与地方政权成为双方扶植和干预的重点",
+      "dependsOn": [
+        "peninsula-war-renewal"
+      ],
+      "country": "提尔塞尼亚、希斯伯尼亚",
+      "participants": [
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "ambra-partition-settlement",
+      "country": "琥珀王国、琥珀共和国",
+      "participants": [
+        "琥珀王国",
+        "琥珀共和国"
+      ],
+      "year": 1749,
+      "description": "停战与分治安排确立两个独立政权",
+      "dependsOn": [
+        "ambra-republic-independence"
+      ]
+    },
+    {
+      "id": "coastal-group-foundation",
+      "country": "伊斯塔维拉王国、琥珀王国、海岸邦联",
+      "participants": [
+        "伊斯塔维拉王国",
+        "琥珀王国",
+        "海岸邦联"
+      ],
+      "year": 1754,
+      "description": "伊斯塔维拉、琥珀王国与海岸邦联签订洛雷迪亚海贸协定，形成滨海国家集团；琥珀共和国未加入",
+      "dependsOn": [
+        "ambra-partition-settlement",
+        "coast-federal-charter",
+        "estavira-unification"
+      ]
+    },
+    {
+      "id": "siria-tax-crisis",
+      "year": 1756,
+      "description": "军税与粮食征收危机激化锡里亚东西分歧",
+      "dependsOn": [
+        "siria-joins-covenant"
+      ],
+      "country": "锡里亚国、锡里亚共和国",
+      "participants": [
+        "锡里亚国",
+        "锡里亚共和国",
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "ambra-republic-institutions",
+      "country": "琥珀共和国",
+      "year": 1758,
+      "description": "整顿中央议事、执政机构及地方自治分工，维持集团外独立外交",
+      "dependsOn": [
+        "ambra-partition-settlement"
+      ]
+    },
+    {
+      "id": "siria-civil-war",
+      "year": 1761,
+      "description": "锡里亚分裂并爆发内战：西部锡里亚国由提尔塞尼亚支持，东部共和国延续圣约并由希斯伯尼亚支持",
+      "dependsOn": [
+        "siria-tax-crisis"
+      ],
+      "country": "锡里亚国、锡里亚共和国",
+      "participants": [
+        "锡里亚国",
+        "锡里亚共和国",
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "ambra-constitutional-reform",
+      "country": "琥珀王国",
+      "year": 1762,
+      "description": "确认代议机构在税收和公共支出方面的权利",
+      "dependsOn": [
+        "ambra-partition-settlement"
+      ]
+    },
+    {
+      "id": "hohen-constitutional-movement",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "近代统一时期",
+      "year": 1762,
+      "description": "宪政与统一运动展开",
+      "dependsOn": [
+        "hohen-customs"
+      ]
+    },
+    {
+      "id": "hohen-movement-suppressed",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "近代统一时期",
+      "year": 1764,
+      "description": "镇压激进运动并吸收部分改革",
+      "dependsOn": [
+        "hohen-constitutional-movement"
+      ]
+    },
+    {
+      "id": "falkenried-chancellor",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "近代统一时期",
+      "year": 1766,
+      "description": "奥托·冯·法尔肯里德出任宰相",
+      "dependsOn": [
+        "hohen-movement-suppressed"
+      ]
+    },
+    {
+      "id": "hohen-unification",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "近代统一时期",
+      "year": 1768,
+      "endYear": 1776,
+      "description": "统一战争与诸侯谈判，1776年完成统一",
+      "dependsOn": [
+        "falkenried-chancellor"
+      ]
+    },
+    {
+      "id": "isfar-provincial-unrest",
+      "country": "伊斯法尔崇高国",
+      "period": "内外危机时期",
+      "year": 1768,
+      "description": "多地动乱，中央依赖地方筹饷募兵",
+      "dependsOn": [
+        "isfar-famine"
+      ]
+    },
+    {
+      "id": "peninsula-general-armistice",
+      "year": 1768,
+      "description": "全面停战：冻结主要战线，未解决法统和全部边界争议",
+      "dependsOn": [
+        "peninsula-contested-ports"
+      ],
+      "country": "提尔塞尼亚、希斯伯尼亚",
+      "participants": [
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "valesia-permanent-neutrality",
+      "country": "瓦莱西亚同盟",
+      "year": 1769,
+      "description": "周边主要国家通过协定承认独立与永久中立",
+      "dependsOn": [
+        "valesia-neutrality-turn",
+        "peninsula-general-armistice"
+      ]
+    },
+    {
+      "id": "friula-joins-coastal-group",
+      "country": "弗里乌拉共和国",
+      "year": 1773,
+      "description": "以独立主权国家身份加入滨海国家集团",
+      "dependsOn": [
+        "friula-republic",
+        "coastal-group-foundation"
+      ]
+    },
+    {
+      "id": "montara-joins-coastal-group",
+      "country": "蒙特拉共和国",
+      "year": 1775,
+      "description": "加入滨海国家集团并保留主权及地方制度",
+      "dependsOn": [
+        "montara-common-government",
+        "coastal-group-foundation"
+      ]
+    },
+    {
+      "id": "alberia-mining-charter",
+      "country": "阿尔贝里亚共和国",
+      "year": 1778,
+      "description": "修订矿业与道路章程，推动矿区与沿海贸易发展",
+      "dependsOn": [
+        "alberia-republic",
+        "peninsula-general-armistice"
+      ]
+    },
+    {
+      "id": "boravia-occupation",
+      "country": "博拉维亚专员辖区",
+      "participants": [
+        "博拉维亚专员辖区",
+        "神圣的霍亨泰因帝国"
+      ],
+      "year": 1778,
+      "description": "博拉维亚专员辖区被霍亨泰因夺取",
+      "dependsOn": [
+        "hohen-unification"
+      ]
+    },
+    {
+      "id": "estavira-industrial-imports",
+      "country": "伊斯塔维拉王国",
+      "period": "第一次工业革命时期",
+      "year": 1778,
+      "description": "调整港口贸易章程，扩大机器及工业品进口",
+      "dependsOn": [
+        "alania-first-industrial"
+      ]
+    },
+    {
+      "id": "tyrsenia-port-reconstruction",
+      "country": "提尔塞尼亚",
+      "year": 1779,
+      "description": "战后港口、船坞与沿岸运输整顿，逐步引进蒸汽机械",
+      "dependsOn": [
+        "peninsula-general-armistice",
+        "alania-first-industrial"
+      ]
+    },
+    {
+      "id": "ciampiana-joins-coastal-group",
+      "country": "香佩安自由市",
+      "year": 1781,
+      "description": "加入滨海国家集团，保留自由港特许及市政制度",
+      "dependsOn": [
+        "ciampiana-civic-administration",
+        "coastal-group-foundation"
+      ]
+    },
+    {
+      "id": "hohen-industrial-program",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "工业扩张时期",
+      "year": 1782,
+      "description": "矿业与机械制造扶持计划",
+      "dependsOn": [
+        "hohen-unification"
+      ]
+    },
+    {
+      "id": "valesia-government-charter",
+      "country": "瓦莱西亚同盟",
+      "year": 1782,
+      "description": "通过共同政务章程，整顿联邦执政委员会",
+      "dependsOn": [
+        "valesia-permanent-neutrality"
+      ]
+    },
+    {
+      "id": "hispernia-maritime-revision",
+      "country": "希斯伯尼亚",
+      "year": 1784,
+      "description": "修订圣约共同海事与补给规则",
+      "dependsOn": [
+        "peninsula-general-armistice",
+        "chasherithes-covenant"
+      ]
+    },
+    {
+      "id": "siria-reunification-talks",
+      "year": 1784,
+      "description": "民间推动停火与统一谈判，两大支持方相互否决统一安排",
+      "dependsOn": [
+        "siria-civil-war",
+        "peninsula-general-armistice"
+      ],
+      "country": "锡里亚国、锡里亚共和国",
+      "participants": [
+        "锡里亚国",
+        "锡里亚共和国",
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "steiermark-occupation",
+      "country": "施泰尔马克专员辖区",
+      "participants": [
+        "施泰尔马克专员辖区",
+        "神圣的霍亨泰因帝国"
+      ],
+      "year": 1785,
+      "description": "施泰尔马克专员辖区被霍亨泰因夺取",
+      "dependsOn": [
+        "hohen-unification"
+      ]
+    },
+    {
+      "id": "boravia-registration",
+      "country": "博拉维亚专员辖区",
+      "year": 1786,
+      "description": "土地、户口登记与行政整合",
+      "dependsOn": [
+        "boravia-occupation"
+      ]
+    },
+    {
+      "id": "loriva-system",
+      "country": "奥兰尼亚帝国",
+      "period": "当代",
+      "year": 1786,
+      "description": "洛丽华货币协定及国际结算安排开始形成",
+      "dependsOn": []
+    },
+    {
+      "id": "ambra-republic-roads",
+      "country": "琥珀共和国",
+      "year": 1788,
+      "description": "独立推进市场与道路整修，非集团规则协调的一部分",
+      "dependsOn": [
+        "ambra-republic-institutions"
+      ]
+    },
+    {
+      "id": "coastal-trade-rules",
+      "country": "伊斯塔维拉王国、琥珀王国、海岸邦联、弗里乌拉共和国、蒙特拉共和国、香佩安自由市",
+      "participants": [
+        "伊斯塔维拉王国",
+        "琥珀王国",
+        "海岸邦联",
+        "弗里乌拉共和国",
+        "蒙特拉共和国",
+        "香佩安自由市"
+      ],
+      "year": 1788,
+      "description": "集团成员协调货运文书、港务及海贸规则，不含琥珀共和国",
+      "dependsOn": [
+        "coastal-group-foundation",
+        "friula-joins-coastal-group",
+        "montara-joins-coastal-group",
+        "ciampiana-joins-coastal-group"
+      ]
+    },
+    {
+      "id": "velogoriya-emancipation",
+      "country": "维洛戈里亚帝国",
+      "period": "近代改革时期",
+      "year": 1789,
+      "description": "解放敕令，启动农奴解放及土地赎买改革",
+      "dependsOn": []
+    },
+    {
+      "id": "vardarija-ideological-influence",
+      "country": "阿尔贝里亚共和国、瓦尔达里亚先锋国",
+      "participants": [
+        "阿尔贝里亚共和国",
+        "瓦尔达里亚先锋国"
+      ],
+      "year": 1790,
+      "endYear": 1798,
+      "description": "1790年代霍亨泰因国家社会主义经贸易、留学及报刊传入沿海地区",
+      "dependsOn": [
+        "alberia-mining-charter",
+        "falkenried-chancellor"
+      ]
+    },
+    {
+      "id": "estavira-fiscal-reforms",
+      "country": "伊斯塔维拉王国",
+      "period": "近代改革时期",
+      "year": 1791,
+      "description": "财政整顿敕令，改革税收和商业特权",
+      "dependsOn": [
+        "estavira-industrial-imports"
+      ]
+    },
+    {
+      "id": "feldkirch-occupation",
+      "country": "费尔德基希专员辖区",
+      "participants": [
+        "费尔德基希专员辖区",
+        "神圣的霍亨泰因帝国"
+      ],
+      "year": 1791,
+      "description": "费尔德基希专员辖区被霍亨泰因夺取",
+      "dependsOn": [
+        "hohen-unification"
+      ]
+    },
+    {
+      "id": "hohen-railway-program",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "工业扩张时期",
+      "year": 1791,
+      "description": "干线铁路建设纳入国家筹划",
+      "dependsOn": [
+        "hohen-industrial-program"
+      ]
+    },
+    {
+      "id": "isfar-new-policies",
+      "country": "伊斯法尔崇高国",
+      "period": "改革新政时期",
+      "year": 1792,
+      "description": "新政敕令，推进财政、军务与行政改革",
+      "dependsOn": [
+        "isfar-provincial-unrest"
+      ]
+    },
+    {
+      "id": "steiermark-roads",
+      "country": "施泰尔马克专员辖区",
+      "year": 1793,
+      "description": "整顿道路、关卡与运输征发",
+      "dependsOn": [
+        "steiermark-occupation"
+      ]
+    },
+    {
+      "id": "boravia-transport",
+      "country": "博拉维亚专员辖区",
+      "year": 1794,
+      "description": "道路与矿产运输线纳入帝国规划",
+      "dependsOn": [
+        "boravia-registration"
+      ]
+    },
+    {
+      "id": "pharos-port-reforms",
+      "country": "法罗斯城邦",
+      "year": 1794,
+      "description": "整顿船坞、引航和港口收费，优先支持常备海防",
+      "dependsOn": [
+        "peninsula-general-armistice",
+        "pharos-emergency-powers"
+      ]
+    },
+    {
+      "id": "velogoriya-industrial-loans",
+      "country": "维洛戈里亚帝国",
+      "period": "近代改革时期",
+      "year": 1794,
+      "description": "铁路与矿业贷款安排",
+      "dependsOn": [
+        "velogoriya-emancipation"
+      ]
+    },
+    {
+      "id": "valesia-commercial-rules",
+      "country": "瓦莱西亚同盟",
+      "year": 1795,
+      "description": "协调商事裁决与跨州结算规则",
+      "dependsOn": [
+        "valesia-government-charter"
+      ]
+    },
+    {
+      "id": "feldkirch-commission",
+      "country": "费尔德基希专员辖区",
+      "year": 1796,
+      "description": "独立专员机关成立，保留村镇日常事务管理",
+      "dependsOn": [
+        "feldkirch-occupation"
+      ]
+    },
+    {
+      "id": "isfar-new-army",
+      "country": "伊斯法尔崇高国",
+      "period": "改革新政时期",
+      "year": 1796,
+      "description": "新军、兵工厂与技术学堂建设",
+      "dependsOn": [
+        "isfar-new-policies"
+      ]
+    },
+    {
+      "id": "tyrsenia-lifetime-dictator",
+      "country": "提尔塞尼亚",
+      "year": 1796,
+      "description": "阿鲁恩斯·韦尔图姆纳取得终身独裁官职位",
+      "dependsOn": [
+        "tyrsenia-port-reconstruction"
+      ]
+    },
+    {
+      "id": "hispernia-public-works",
+      "country": "希斯伯尼亚",
+      "year": 1797,
+      "description": "元老院与公民大会通过港务与公共工程拨款",
+      "dependsOn": [
+        "hispernia-maritime-revision"
+      ]
+    },
+    {
+      "id": "hohen-party-power",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "当代",
+      "year": 1798,
+      "description": "国家社会党进入中央权力核心",
+      "dependsOn": [
+        "falkenried-chancellor"
+      ]
+    },
+    {
+      "id": "vardarija-vanguard-movement",
+      "country": "阿尔贝里亚共和国、瓦尔达里亚先锋国",
+      "participants": [
+        "阿尔贝里亚共和国",
+        "瓦尔达里亚先锋国"
+      ],
+      "year": 1798,
+      "description": "沿海先锋组织扩大活动，政治分歧激化",
+      "dependsOn": [
+        "vardarija-ideological-influence"
+      ]
+    },
+    {
+      "id": "estavira-railway-concessions",
+      "country": "伊斯塔维拉王国",
+      "period": "近代改革时期",
+      "year": 1799,
+      "description": "首批铁路建设特许颁出",
+      "dependsOn": [
+        "estavira-fiscal-reforms"
+      ]
+    },
+    {
+      "id": "valkonia-occupation",
+      "country": "瓦尔科尼亚专员辖区",
+      "participants": [
+        "瓦尔科尼亚专员辖区",
+        "神圣的霍亨泰因帝国"
+      ],
+      "year": 1799,
+      "description": "瓦尔科尼亚专员辖区被霍亨泰因夺取",
+      "dependsOn": [
+        "hohen-unification"
+      ]
+    },
+    {
+      "id": "vardarija-independence",
+      "country": "阿尔贝里亚共和国、瓦尔达里亚先锋国",
+      "participants": [
+        "阿尔贝里亚共和国",
+        "瓦尔达里亚先锋国"
+      ],
+      "year": 1799,
+      "description": "瓦尔达里亚沿海地区独立，阿尔贝里亚失去出海口成为内陆国",
+      "dependsOn": [
+        "vardarija-vanguard-movement"
+      ]
+    },
+    {
+      "id": "alberia-vardarija-armistice",
+      "country": "阿尔贝里亚共和国、瓦尔达里亚先锋国",
+      "participants": [
+        "阿尔贝里亚共和国",
+        "瓦尔达里亚先锋国"
+      ],
+      "year": 1801,
+      "description": "停火与临时通商安排，未解决领土与政治争议",
+      "dependsOn": [
+        "vardarija-independence"
+      ]
+    },
+    {
+      "id": "hohen-military-council",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "当代",
+      "year": 1801,
+      "description": "皇帝重组军事委员会，强化君主专制",
+      "dependsOn": [
+        "hohen-party-power"
+      ]
+    },
+    {
+      "id": "steiermark-railways",
+      "country": "施泰尔马克专员辖区",
+      "year": 1802,
+      "description": "主要交通线接入帝国铁路规划",
+      "dependsOn": [
+        "steiermark-roads"
+      ]
+    },
+    {
+      "id": "ph-coast-mechanization",
+      "country": "海岸邦联",
+      "year": 1803,
+      "description": "各港逐步引进新式动力和机械设备",
+      "dependsOn": [
+        "coastal-trade-rules",
+        "reaction-engine"
+      ]
+    },
+    {
+      "id": "reaction-engine",
+      "country": "奥兰尼亚帝国",
+      "period": "第二次工业革命时期",
+      "year": 1803,
+      "description": "率先实现反应机在生产领域的应用，开启第二次工业革命",
+      "dependsOn": [
+        "alania-first-industrial"
+      ]
+    },
+    {
+      "id": "hohen-commissioner-territories",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "当代",
+      "year": 1804,
+      "description": "整顿既有专员辖区的行政、驻军与财政体系，并非对外征服的起点",
+      "dependsOn": [
+        "hohen-military-council",
+        "boravia-occupation",
+        "steiermark-occupation",
+        "feldkirch-commission",
+        "valkonia-occupation"
+      ]
+    },
+    {
+      "id": "isfar-railway-contracts",
+      "country": "伊斯法尔崇高国",
+      "period": "改革新政时期",
+      "year": 1804,
+      "description": "首批铁路特许合同签订",
+      "dependsOn": [
+        "isfar-new-army"
+      ]
+    },
+    {
+      "id": "siria-war-escalation",
+      "year": 1805,
+      "description": "锡里亚边境交通线与沿海据点争夺导致新一轮大规模战事，并非首次分裂",
+      "dependsOn": [
+        "siria-reunification-talks"
+      ],
+      "country": "锡里亚国、锡里亚共和国",
+      "participants": [
+        "锡里亚国",
+        "锡里亚共和国",
+        "提尔塞尼亚",
+        "希斯伯尼亚"
+      ]
+    },
+    {
+      "id": "ciampiana-port-expansion",
+      "country": "香佩安自由市",
+      "year": 1806,
+      "description": "扩建仓栈、码头与交易设施",
+      "dependsOn": [
+        "ciampiana-joins-coastal-group"
+      ]
+    },
+    {
+      "id": "hohen-reaction-adoption",
+      "country": "神圣的霍亨泰因帝国",
+      "period": "工业扩张时期",
+      "year": 1806,
+      "description": "引进反应机并在大型工场试用",
+      "dependsOn": [
+        "reaction-engine",
+        "hohen-industrial-program"
+      ]
+    },
+    {
+      "id": "vardarija-port-industry-plan",
+      "country": "瓦尔达里亚先锋国",
+      "year": 1806,
+      "description": "推出港口与工业建设计划",
+      "dependsOn": [
+        "alberia-vardarija-armistice"
+      ]
+    },
+    {
+      "id": "alberia-export-diversification",
+      "country": "阿尔贝里亚共和国",
+      "year": 1807,
+      "description": "修订矿产出口与过境贸易规则，推动市场与通道多元化",
+      "dependsOn": [
+        "alberia-vardarija-armistice"
+      ]
+    },
+    {
+      "id": "estavira-port-renewal",
+      "country": "伊斯塔维拉王国",
+      "period": "当代",
+      "year": 1807,
+      "description": "港务与船坞更新计划",
+      "dependsOn": [
+        "estavira-railway-concessions"
+      ]
+    },
+    {
+      "id": "feldkirch-supply-roads",
+      "country": "费尔德基希专员辖区",
+      "year": 1807,
+      "description": "扩大谷道与补给站建设",
+      "dependsOn": [
+        "feldkirch-commission"
+      ]
+    },
+    {
+      "id": "velogoriya-northern-program",
+      "country": "维洛戈里亚帝国",
+      "period": "当代",
+      "year": 1807,
+      "description": "北方交通与军需建设纲要",
+      "dependsOn": [
+        "velogoriya-industrial-loans",
+        "northern-fleet"
+      ]
+    },
+    {
+      "id": "isfar-policy-coordination",
+      "country": "伊斯法尔崇高国",
+      "period": "当代",
+      "year": 1808,
+      "description": "内廷会议统筹新政财政与工程",
+      "dependsOn": [
+        "isfar-railway-contracts"
+      ]
+    },
+    {
+      "id": "klavina-occupation",
+      "country": "克拉维纳专员辖区",
+      "participants": [
+        "克拉维纳专员辖区",
+        "神圣的霍亨泰因帝国"
+      ],
+      "year": 1808,
+      "description": "克拉维纳专员辖区被霍亨泰因夺取",
+      "dependsOn": [
+        "hohen-military-council"
+      ]
+    },
+    {
+      "id": "montara-port-roads",
+      "country": "蒙特拉共和国",
+      "year": 1808,
+      "description": "整修主要码头及连接谷地的道路",
+      "dependsOn": [
+        "montara-joins-coastal-group"
+      ]
+    },
+    {
+      "id": "valesia-mountain-roads",
+      "country": "瓦莱西亚同盟",
+      "year": 1808,
+      "description": "改善山口道路和城市运输，支持精密制造",
+      "dependsOn": [
+        "valesia-commercial-rules"
+      ]
+    },
+    {
+      "id": "albatross-first-flight",
+      "country": "布列托尼亚公国",
+      "year": 1809,
+      "description": "既有设定：南特里亚“信天翁”以太飞机首飞",
+      "dependsOn": [
+        "reaction-engine"
+      ],
+      "source": "src/brittonia-cities.js"
+    },
+    {
+      "id": "steiermark-logistics",
+      "country": "施泰尔马克专员辖区",
+      "year": 1809,
+      "description": "扩建军需仓储与交通管理机构",
+      "dependsOn": [
+        "steiermark-railways"
+      ]
+    },
+    {
+      "id": "klavina-border-controls",
+      "country": "克拉维纳专员辖区",
+      "year": 1811,
+      "description": "加强人口登记、道路检查与跨境货运管理",
+      "dependsOn": [
+        "klavina-occupation"
+      ]
+    },
+    {
+      "id": "valkonia-frontier-forts",
+      "country": "瓦尔科尼亚专员辖区",
+      "year": 1812,
+      "description": "加强东南边境设防与粮食储备",
+      "dependsOn": [
+        "valkonia-occupation"
+      ]
+    },
+    {
+      "id": "second-global-ether-tide",
+      "country": "全球",
+      "year": 1813,
+      "description": "1813年初彗星陨石空爆催化，提前诱发第二次全球以太潮汐；1818年为爆发五年后",
+      "dependsOn": [
+        "first-global-ether-tide"
+      ],
+      "source": "eden-compendium.html#阶段四：现代焦点——第二次全球以太潮汐爆发-第四纪-1810---1813年+"
+    },
+    {
+      "id": "klavina-border-defense",
+      "country": "克拉维纳专员辖区",
+      "year": 1815,
+      "description": "加强针对南方邻国的边境防务",
+      "dependsOn": [
+        "klavina-border-controls"
+      ]
+    },
+    {
+      "id": "frienza-occupation",
+      "country": "弗里恩扎军事行政区",
+      "participants": [
+        "弗里恩扎军事行政区",
+        "神圣的霍亨泰因帝国"
+      ],
+      "year": 1816,
+      "description": "弗里恩扎军事行政区被霍亨泰因夺取，设临时军事委员会实施军管",
+      "dependsOn": [
+        "hohen-military-council"
+      ]
+    },
+    {
+      "id": "frienza-military-controls",
+      "country": "弗里恩扎军事行政区",
+      "year": 1817,
+      "description": "临时军事委员会扩大清剿与紧急管制，军管延续",
+      "dependsOn": [
+        "frienza-occupation"
+      ]
+    },
+    {
+      "id": "world-present",
+      "kind": "reference",
+      "country": "世界共同纪年",
+      "year": 1818,
+      "description": "故事当前年份：1818年",
+      "dependsOn": []
+    }
+  ],
+  "organizations": {
+    "coastalStatesGroup": {
+      "name": "滨海国家集团",
+      "formedYear": 1754,
+      "foundingAgreement": "洛雷迪亚海贸协定",
+      "nature": "各国保留政府、关税与外交权的贸易、航路安全及地区事务合作体系",
+      "members": [
+        {
+          "country": "伊斯塔维拉王国",
+          "joinedYear": 1754
+        },
+        {
+          "country": "琥珀王国",
+          "joinedYear": 1754
+        },
+        {
+          "country": "海岸邦联",
+          "joinedYear": 1754
+        },
+        {
+          "country": "弗里乌拉共和国",
+          "joinedYear": 1773
+        },
+        {
+          "country": "蒙特拉共和国",
+          "joinedYear": 1775
+        },
+        {
+          "country": "香佩安自由市",
+          "joinedYear": 1781
+        }
+      ],
+      "confirmedNonMembers": [
+        "琥珀共和国",
+        "瓦莱西亚同盟",
+        "罗兰骑士团国"
+      ]
+    }
+  },
+  "neutralStates": {
+    "瓦莱西亚同盟": {
+      "status": "永久中立",
+      "coastalGroupMember": false,
+      "recognizedYear": 1769
+    }
+  }
+}

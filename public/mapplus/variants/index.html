@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civ Atlas · 50 版地形预览</title>
+<style>
+:root{color-scheme:dark;background:#101923;color:#e9ddc1;font:16px system-ui,sans-serif}
+body{margin:0}main{max-width:1680px;margin:auto;padding:clamp(18px,4vw,52px)}
+header{margin-bottom:24px}h1{font-size:clamp(25px,4vw,44px);margin:.3em 0}p{color:#c3b99f}
+a{color:#e9cc93}small{color:#b4ab95}
+#worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:18px}
+#worlds[data-set="world"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,570px),1fr))}
+button{font:inherit;color:inherit;background:#1b2932;border:1px solid #776749;border-radius:8px;cursor:pointer}
+.card{text-align:left;padding:0;overflow:hidden}.card:hover,.card:focus-visible{border-color:#f3d292}
+img{display:block;width:100%;height:auto;background:#243a46}.card img{aspect-ratio:12/5}
+.caption{display:flex;justify-content:space-between;gap:8px;padding:10px 13px}
+.description{display:block;padding:0 13px 13px;line-height:1.5}
+dialog{width:min(94vw,1440px);box-sizing:border-box;border:1px solid #a3895b;background:#17232b;color:inherit;padding:12px}
+dialog::backdrop{background:#090d12dc}nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px}
+nav button{padding:7px 12px}nav button:disabled{opacity:.45}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/mapplus/">返回新地图</a><h1>Civ Atlas · 50 版地形预览</h1>
+<p id="intro">北纬 75° 至南纬 75° · 点图放大 · 左右方向键切换</p></header>
+<p><a href="?set=world">世界总图</a>　<a href="?set=continents">五至七洲版</a>　<a href="?set=macro">大洲版 · 8 张</a>　<a href="?set=original">原始批次 · 50 张</a></p>
+<p id="status" role="status">正在加载版本列表…</p>
+<div id="worlds"></div>
+</main>
+<dialog aria-labelledby="world-title">
+  <img id="large" width="1440" height="600" alt="">
+  <nav>
+    <button id="previous" type="button">上一版</button>
+    <strong id="world-title"></strong>
+    <button id="next" type="button">下一版</button>
+    <form method="dialog"><button type="submit">关闭</button></form>
+  </nav>
+</dialog>
+<script>
+(async () => {
+const gallery = document.querySelector('#worlds')
+const status = document.querySelector('#status')
+const dialog = document.querySelector('dialog')
+const large = document.querySelector('#large')
+const title = document.querySelector('#world-title')
+const previous = document.querySelector('#previous')
+const next = document.querySelector('#next')
+const set = new URLSearchParams(location.search).get('set')
+const macro = set === 'macro'
+const continents = set === 'continents'
+const worldScale = set === 'world'
+if (worldScale || macro || continents) {
+  const heading = worldScale ? '世界总图 · 三种海陆布局' :
+    continents ? 'Civ Atlas · 五至七洲版' : 'Civ Atlas · 大洲版'
+  document.title = heading
+  document.querySelector('h1').textContent = heading
+}
+if (worldScale) {
+  gallery.dataset.set = 'world'
+  document.querySelector('#intro').textContent = '罗宾森投影 · 北纬 75° 至南纬 75° · 点图放大'
+}
+let worlds = []
+let current = 0
+
+function show(index) {
+  if (index < 0 || index >= worlds.length) return
+  current = index
+  const { id, seed, name, width = 1440, height = 600 } = worlds[index]
+  title.textContent = name ? id + ' · ' + name : '第 ' + id + ' 版 · 种子 ' + seed
+  large.alt = title.textContent
+  large.width = width
+  large.height = height
+  large.src = id + '.webp'
+  previous.disabled = index === 0
+  next.disabled = index === worlds.length - 1
+  if (!dialog.open) dialog.showModal()
+}
+
+previous.addEventListener('click', () => show(current - 1))
+next.addEventListener('click', () => show(current + 1))
+dialog.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') show(current - 1)
+  if (event.key === 'ArrowRight') show(current + 1)
+})
+
+try {
+  const source = worldScale ? 'world-scale-worlds.json' :
+    continents ? 'continents-worlds.json' : macro ? 'macro-worlds.json' : 'worlds.json'
+  const response = await fetch(source)
+  if (!response.ok) throw new Error('Unable to load worlds')
+  worlds = await response.json()
+  for (const [index, { id, seed, top3, major, name, description, width = 1440, height = 600 }] of worlds.entries()) {
+    const card = document.createElement('button')
+    card.type = 'button'
+    card.className = 'card'
+    const image = new Image(width, height)
+    image.style.aspectRatio = width + ' / ' + height
+    image.loading = 'lazy'
+    image.alt = '第 ' + id + ' 版地形'
+    image.src = id + '.webp'
+    const caption = document.createElement('span')
+    caption.className = 'caption'
+    const number = document.createElement('strong')
+    number.textContent = name ? id + ' · ' + name : '第 ' + id + ' 版'
+    const detail = document.createElement('small')
+    detail.textContent = worldScale ? '地理地形图' : continents ? major + ' 块主要陆地' :
+      macro ? '最大三块陆地占 ' + Math.round(top3 * 100) + '%' : '种子 ' + seed
+    caption.append(number, detail)
+    card.append(image, caption)
+    if (description) {
+      const summary = document.createElement('small')
+      summary.className = 'description'
+      summary.textContent = description
+      card.append(summary)
+    }
+    card.addEventListener('click', () => show(index))
+    gallery.append(card)
+  }
+  status.hidden = true
+} catch {
+  status.textContent = '版本列表加载失败，请刷新重试。'
+}
+})()
+</script>
+</body>
+</html>

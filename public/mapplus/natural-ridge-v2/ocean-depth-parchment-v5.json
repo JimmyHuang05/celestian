@@ -1,0 +1,19 @@
+{
+  "sources": [
+    "style-geo.webp"
+  ],
+  "size": [
+    4096,
+    2048
+  ],
+  "bytes": 576212,
+  "geographicDepthWeight": 1,
+  "edgeSofteningPixels": 1.2,
+  "alphaPercentiles": [
+    0.0281,
+    0.1922,
+    0.2919
+  ],
+  "landPixelsWithInk": 0,
+  "icePixelsWithInk": 0
+}

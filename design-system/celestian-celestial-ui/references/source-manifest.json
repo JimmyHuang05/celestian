@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "skill": "celestian-celestial-ui",
+  "packagedOn": "2026-11-12",
+  "description": "纸上星仪视觉体系，原参考、已采用页面与试验页面分别标记；图片原样复制",
+  "files": [
+    {
+      "path": "references/images/01-spiral-staircase.png",
+      "kind": "original-inspiration",
+      "sourceFile": "6ca7f41e78b244895f9ea7a98ef84cc5.png",
+      "note": "用户提供的 Fable 构成参考：螺旋阶梯；作者截图标示 396",
+      "sha256": "5d65fb6939dec0460dd634b856ba4d7a8b54926635fa816418f4e00d8199dcce"
+    },
+    {
+      "path": "references/images/02-architectural-atlas.png",
+      "kind": "original-inspiration",
+      "sourceFile": "b96b979fabcbda597121c81520ed67f8.png",
+      "note": "用户提供的 Fable 构成参考：建筑测绘与蓝色天体",
+      "sha256": "3eb23d3b782e541d5cf49f583310b726f8b3c501b7d7b31810bc5ae3040b0ef0"
+    },
+    {
+      "path": "references/images/03-blue-gold-stage.png",
+      "kind": "original-inspiration",
+      "sourceFile": "309054db67e5bbadc1eca9a31efe68f6.png",
+      "note": "用户提供的蓝金神谕舞台参考，画面署名 ZHIJU",
+      "sha256": "320f602b64c1beb1d9b5693b1f40cbd4e3dc1bbea825cec0f1ed62ea4e9fd60d"
+    },
+    {
+      "path": "references/images/04-approved-home.png",
+      "kind": "adopted-project-page",
+      "sourceFile": "codex-clipboard-c26fa621-a6b2-4743-9678-d0fe8473d36b.png",
+      "note": "已采用的 Celestian 主页，用户截图",
+      "sha256": "a11816609e905c9a9c3c0a4f6ab26aff7d5998edca4b6cadcf31649a250ca50c"
+    },
+    {
+      "path": "references/images/05-original-character.png",
+      "kind": "retained-production-page",
+      "sourceFile": "codex-clipboard-4f0cc47e-6e20-49d7-bbf8-32cc4da24a5f.png",
+      "note": "原版群星角色页，用户截图",
+      "sha256": "bd9021483d4c6f8091ce9ae3a52b2133a281e7e8819ad43107c9407e4295b229"
+    },
+    {
+      "path": "references/images/06-threshold-study.png",
+      "kind": "experimental-local-preview",
+      "sourceFile": "threshold-style-reference.png",
+      "note": "2026-11-12 门扉实验页，当前本地浏览器截图；尚未替换正式页",
+      "sha256": "6625d0a4c618124af12344a8c333d5bb3b2d471c51f4315c85dd9035ce64d6c6"
+    },
+    {
+      "path": "assets/code/StarAtlas.jsx",
+      "kind": "code-snapshot",
+      "sourceFile": "src/components/encyclopedia/StarAtlas.jsx",
+      "sha256": "551f51c6a3e2735bd10f12c03b3b1e39187b4cb0d081fadcdc4c7b964921a802"
+    },
+    {
+      "path": "assets/code/star-atlas.css",
+      "kind": "code-snapshot",
+      "sourceFile": "src/components/encyclopedia/star-atlas.css",
+      "sha256": "3ba682a442378fda6a7fcd63575a26f43fac26864747fe2dcc44f20fe00ff6a8"
+    },
+    {
+      "path": "assets/code/star-atlas.js",
+      "kind": "code-snapshot",
+      "sourceFile": "src/components/encyclopedia/star-atlas.js",
+      "sha256": "e9a7c5a4e30db7610a6cdb70cbf5883ab1714d850d5eb4898b174861496fad7a"
+    },
+    {
+      "path": "assets/code/character-threshold-study.css",
+      "kind": "code-snapshot",
+      "sourceFile": "src/studies/character-threshold-study.css",
+      "sha256": "6d0d097442243178a6e6896585e7259136e825101cd53619e5083d081392ebfa"
+    },
+    {
+      "path": "assets/code/threshold-scene.js",
+      "kind": "code-snapshot",
+      "sourceFile": "src/studies/threshold-scene.js",
+      "sha256": "3e8a4b1f83cacd49aef478addf8a3e2728e0e8a68f0d1a085145925b55f4faae"
+    },
+    {
+      "path": "assets/code/threshold-door-track.js",
+      "kind": "code-snapshot",
+      "sourceFile": "src/studies/threshold-door-track.js",
+      "sha256": "7572481bb0215c61525484402679a143a58bd50f192d48ff5246c88d409a949d"
+    },
+    {
+      "path": "assets/code/page-actions.css",
+      "kind": "code-snapshot",
+      "sourceFile": "src/page-actions.css",
+      "sha256": "80d8920cdaed4de11b01369a95afa916fb7065f04c66b698b04bf4cf42a9ba31"
+    },
+    {
+      "path": "assets/code/font-roles.css",
+      "kind": "code-snapshot",
+      "sourceFile": "src/fonts/index.css",
+      "sha256": "daf44d901a2dbc1fe1082811338819850a2ef178a84644fc1e78039b0ae102f5"
+    },
+    {
+      "path": "assets/emblems/node-emblem-characters.svg",
+      "kind": "project-svg",
+      "sourceFile": "src/assets/encyclopedia-icons/node-emblem-characters.svg",
+      "sha256": "77f1be44bdc704699b8b71a86844f36bbc959e1df78f3f8fee58e31ed102122a"
+    },
+    {
+      "path": "assets/emblems/node-emblem-enemies.svg",
+      "kind": "project-svg",
+      "sourceFile": "src/assets/encyclopedia-icons/node-emblem-enemies.svg",
+      "sha256": "07c0c00b19dd68aa99f6c9b4c895afb9265fed06fdd745bfe558755d61127ed7"
+    },
+    {
+      "path": "assets/emblems/node-emblem-factions.svg",
+      "kind": "project-svg",
+      "sourceFile": "src/assets/encyclopedia-icons/node-emblem-factions.svg",
+      "sha256": "6530b1b07516612d04ed3a9b8e1694707d1d13cdceca234636feb5591f77a473"
+    },
+    {
+      "path": "assets/emblems/node-emblem-gallery.svg",
+      "kind": "project-svg",
+      "sourceFile": "src/assets/encyclopedia-icons/node-emblem-gallery.svg",
+      "sha256": "2d3bccf1d0e05b2d003cb17f4ad5fcb0989902aa18a151a80fa48158d33738ff"
+    },
+    {
+      "path": "assets/emblems/node-emblem-relics.svg",
+      "kind": "project-svg",
+      "sourceFile": "src/assets/encyclopedia-icons/node-emblem-relics.svg",
+      "sha256": "214efe6b62a963889d1eb574fe6b8a0733174b4b184ee57192bc05aeab2acf13"
+    },
+    {
+      "path": "assets/emblems/node-emblem-terms.svg",
+      "kind": "project-svg",
+      "sourceFile": "src/assets/encyclopedia-icons/node-emblem-terms.svg",
+      "sha256": "36161fcb3777a2da8ab07d3121f8b4b476f37f19dddf1317b40fc8eef5801d13"
+    }
+  ]
+}

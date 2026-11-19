@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伊甸大系：物理图景、以太法则与四纪编年史 | 学术研报档案</title>
+    <meta name="description" content="项目作者视角的伊甸世界观设定集，以第四纪1818年、第二次全球以太潮汐爆发五年后为当前时间。">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', '"Source Han Serif SC"', 'Georgia', 'serif'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Hiragino Sans GB"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', '"SF Mono"', 'Consolas', 'monospace'],
+                        cinzel: ['Cinzel', 'serif']
+                    },
+                    colors: {
+                        paper: '#fbfaf5',
+                        'paper-card': '#f5f3ec',
+                        'ink-dark': '#1c1917',
+                        'archival-gold': '#966929',
+                        'imperial-crimson': '#861927',
+                        'navy-oxford': '#1b2a4a'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Academic Paper styling */
+        :root {
+            --bg-paper: #fbfaf5;
+            --bg-card: #f5f2e9;
+            --text-ink: #1c1917;
+            --border-academic: #e7e2d7;
+            --accent-crimson: #861927;
+            --accent-gold: #966929;
+            --accent-navy: #1b2a4a;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--text-ink);
+            font-family: 'Noto Serif SC', Georgia, serif;
+            letter-spacing: 0.01em;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-sans-mode body,
+        .font-sans-mode .reading-article {
+            font-family: 'Inter', -apple-system, sans-serif !important;
+        }
+
+        /* Header Seal */
+        .academic-header-seal {
+            border-bottom: 2px solid #861927;
+            background: linear-gradient(180deg, #f7f4eb 0%, #f0ebde 100%);
+        }
+
+        /* Drop cap for lead */
+        .chapter-separator + p::first-letter {
+            float: left;
+            font-size: 3.2em;
+            line-height: 0.85;
+            padding-right: 0.15em;
+            padding-top: 0.05em;
+            font-family: 'Cinzel', 'Noto Serif SC', serif;
+            font-weight: 700;
+            color: #861927;
+        }
+
+        /* Academic Callout Boxes */
+        .academic-callout {
+            border-radius: 4px;
+            padding: 1rem 1.25rem;
+            position: relative;
+        }
+        .sacred-epigram {
+            background: rgba(254, 243, 199, 0.45);
+            border: 1px solid rgba(217, 119, 6, 0.35);
+        }
+        .dark .sacred-epigram {
+            background: rgba(45, 34, 18, 0.5);
+            border: 1px solid rgba(217, 119, 6, 0.4);
+        }
+        .classified-dossier {
+            background: rgba(254, 226, 226, 0.4);
+            border: 1px solid rgba(220, 38, 38, 0.35);
+            border-left: 4px solid #861927;
+        }
+        .dark .classified-dossier {
+            background: rgba(69, 10, 10, 0.35);
+            border: 1px solid rgba(220, 38, 38, 0.4);
+            border-left: 4px solid #b91c1c;
+        }
+        .academic-note {
+            background: rgba(240, 249, 255, 0.5);
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            border-left: 4px solid #0284c7;
+        }
+        .dark .academic-note {
+            background: rgba(12, 74, 110, 0.25);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            border-left: 4px solid #38bdf8;
+        }
+        .callout-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            opacity: 0.85;
+        }
+
+        /* Tooltip term */
+        .term-tooltip {
+            border-bottom: 1px dotted #966929;
+            cursor: help;
+            position: relative;
+            font-weight: 500;
+        }
+        .term-tooltip:hover::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1c1917;
+            color: #f5f3ec;
+            padding: 0.35rem 0.65rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            white-space: normal;
+            width: max-content;
+            max-width: 280px;
+            z-index: 50;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+            pointer-events: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: normal;
+        }
+
+        /* Table styling */
+        .academic-table {
+            border: 1px solid #d6cfbf;
+            font-size: 0.82rem;
+        }
+        .dark .academic-table {
+            border: 1px solid #44403c;
+        }
+        .academic-table th {
+            border-bottom: 2px solid #861927;
+        }
+        .academic-table td, .academic-table th {
+            padding: 0.5rem 0.7rem;
+            border-right: 1px solid #e7e2d7;
+        }
+        .dark .academic-table td, .dark .academic-table th {
+            border-right: 1px solid #292524;
+        }
+
+        /* Scroll progress bar */
+        #scroll-progress {
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #861927 0%, #b45309 50%, #1b2a4a 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            transition: width 0.1s;
+        }
+
+        /* Active TOC highlight */
+        .toc-link.active {
+            border-left-color: #861927 !important;
+            background-color: rgba(245, 242, 233, 0.95);
+            color: #861927 !important;
+            font-weight: 600;
+        }
+        .dark .toc-link.active {
+            border-left-color: #b91c1c !important;
+            background-color: rgba(41, 37, 36, 0.9);
+            color: #fca5a5 !important;
+        }
+
+        /* Print styles */
+        @media print {
+            #sidebar, #top-controls, #scroll-progress, .back-to-top {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt !important;
+            }
+            .main-content {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .chapter-separator {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body class="bg-paper text-stone-900 dark:bg-stone-950 dark:text-stone-100 min-h-screen">
+
+    <!-- Fixed Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Top Academic Bar -->
+    <header class="academic-header-seal py-2.5 px-4 lg:px-8 border-b border-stone-300 dark:border-stone-800 dark:bg-stone-900 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 font-mono text-[11px] text-stone-700 dark:text-stone-300">
+                <span class="px-2 py-0.5 rounded bg-red-900/10 text-red-900 dark:bg-red-900/40 dark:text-red-300 font-bold border border-red-800/20">
+                    <i data-lucide="shield-alert" class="w-3 h-3 inline-block -mt-0.5 mr-0.5"></i> 作者视角 · 世界观设定稿
+                </span>
+                <span class="hidden sm:inline text-stone-400">|</span>
+                <span class="hidden sm:inline font-semibold">EDEN-CANON-1818</span>
+                <span class="hidden md:inline text-stone-400">|</span>
+                <span class="hidden md:inline">第四纪 1818 年（第二次全球以太潮汐爆发五年后）</span>
+            </div>
+            <div class="flex items-center gap-2" id="top-controls">
+                <button id="btn-toggle-font" class="px-2 py-1 bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-stone-300 rounded text-xs hover:bg-stone-300 transition" title="切换排版字体（宋体/黑体）">
+                    <span class="font-serif">宋</span>/<span class="font-sans">黑</span>
+                </button>
+                <button id="btn-toggle-size" class="px-2 py-1 bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-stone-300 rounded text-xs hover:bg-stone-300 transition" title="调整正文字号">
+                    A<span class="text-[10px]">±</span>
+                </button>
+                <button id="btn-toggle-theme" class="px-2 py-1 bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-stone-300 rounded text-xs hover:bg-stone-300 transition" title="切换阅读主题（纸质/夜读）">
+                    <i data-lucide="moon" class="w-3.5 h-3.5 inline"></i>
+                </button>
+                <button onclick="window.print()" class="px-2 py-1 bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-stone-300 rounded text-xs hover:bg-stone-300 transition" title="打印/导出学术PDF">
+                    <i data-lucide="printer" class="w-3.5 h-3.5 inline"></i>
+                </button>
+                <button id="btn-toggle-sidebar" class="lg:hidden px-2 py-1 bg-amber-700 text-white rounded text-xs">
+                    <i data-lucide="menu" class="w-3.5 h-3.5 inline"></i> 目录
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row min-h-[calc(100vh-42px)]">
+
+        <!-- Left Academic Sidebar (TOC & Search) -->
+        <aside id="sidebar" class="hidden lg:block w-full lg:w-80 shrink-0 border-r border-stone-200 dark:border-stone-800 bg-[#f7f5ed] dark:bg-stone-900/90 lg:sticky lg:top-0 lg:h-[calc(100vh-42px)] lg:overflow-y-auto p-4 z-30">
+            <div class="mb-4">
+                <div class="flex items-center gap-2 pb-2 border-b border-stone-300 dark:border-stone-700">
+                    <i data-lucide="library" class="w-4 h-4 text-amber-800 dark:text-amber-400"></i>
+                    <span class="text-xs uppercase tracking-widest font-mono font-bold text-stone-800 dark:text-stone-200">文献总目录 / INDEX</span>
+                </div>
+                
+                <!-- Search Box -->
+                <div class="mt-3 relative">
+                    <input type="text" id="toc-search" placeholder="检索章节名或学术术语..." class="w-full text-xs py-1.5 pl-8 pr-2 bg-stone-100 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 rounded text-stone-800 dark:text-stone-200 placeholder-stone-400 focus:outline-none focus:border-amber-700">
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-2.5"></i>
+                </div>
+            </div>
+
+            <!-- Quick Stats Card -->
+            <div class="p-3 mb-4 bg-white/70 dark:bg-stone-800/50 rounded border border-stone-300/80 dark:border-stone-700/80 text-[11px] font-mono space-y-1 text-stone-600 dark:text-stone-400">
+                <div class="flex justify-between"><span>篇章架构:</span> <strong class="text-stone-800 dark:text-stone-200">7 大主体篇章</strong></div>
+                <div class="flex justify-between"><span>时序跨度:</span> <strong class="text-stone-800 dark:text-stone-200">四纪 + 黑暗时代</strong></div>
+                <div class="flex justify-between"><span>概念神明:</span> <strong class="text-stone-800 dark:text-stone-200">双极 14 神 / 5 显化</strong></div>
+                <div class="flex justify-between"><span>核心织者:</span> <strong class="text-sky-700 dark:text-sky-400">6 大先行实证档案</strong></div>
+                <div class="flex justify-between"><span>地缘列强:</span> <strong class="text-stone-800 dark:text-stone-200">7 大战略政治实体</strong></div>
+                <div class="flex justify-between"><span>当前焦点:</span> <strong class="text-red-700 dark:text-red-400">第四纪 1818 年</strong></div>
+            </div>
+
+            <!-- Hierarchical Links -->
+            <nav id="toc-nav" class="space-y-0.5 text-xs">
+                
+        <a href="#一-天体演变与空间引力拓扑" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-2 font-medium text-stone-800 dark:text-stone-200 text-xs border-l-2 border-transparent hover:border-amber-600 hover:text-amber-800 dark:hover:text-amber-300" data-target="一-天体演变与空间引力拓扑">
+            一、 天体演变与空间引力拓扑
+        </a>
+        
+
+        <a href="#1.1-原始天体碰撞动力学与行星重构" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="1.1-原始天体碰撞动力学与行星重构">
+            1.1 原始天体碰撞动力学与行星重构
+        </a>
+        
+
+        <a href="#1.2-多卫星摄动系统：三月系统-次生星环与漫游彗星群" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="1.2-多卫星摄动系统：三月系统-次生星环与漫游彗星群">
+            1.2 多卫星摄动系统：三月系统、次生星环与漫游彗星群
+        </a>
+        
+
+        <a href="#1.3-宏观地理奇观与超限地质场强区" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="1.3-宏观地理奇观与超限地质场强区">
+            1.3 宏观地理奇观与超限地质场强区
+        </a>
+        
+
+        <a href="#二-地质年代学与文明四纪编年史" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-2 font-medium text-stone-800 dark:text-stone-200 text-xs border-l-2 border-transparent hover:border-amber-600 hover:text-amber-800 dark:hover:text-amber-300" data-target="二-地质年代学与文明四纪编年史">
+            二、 地质年代学与文明四纪编年史
+        </a>
+        
+
+        <a href="#2.1-第一纪：洪荒原生代-The-Primordial-Eon-旧伊甸" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="2.1-第一纪：洪荒原生代-The-Primordial-Eon-旧伊甸">
+            2.1 第一纪：洪荒原生代（The Primordial Eon / 旧伊甸）
+        </a>
+        
+
+        <a href="#2.2-第二纪：第一技术文明纪元-The-First-Technological-Era-新伊甸" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="2.2-第二纪：第一技术文明纪元-The-First-Technological-Era-新伊甸">
+            2.2 第二纪：第一技术文明纪元（The First Technological Era / 新伊甸）
+        </a>
+        
+
+        <a href="#2.3-破灭转折：三彗星撞击动力学-离散撤离与-天使计划" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="2.3-破灭转折：三彗星撞击动力学-离散撤离与-天使计划">
+            2.3 破灭转折：三彗星撞击动力学、离散撤离与【天使计划】
+        </a>
+        
+
+        <a href="#2.4-第三纪：地下掩体衰亡纪-The-Subterranean-Fall" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="2.4-第三纪：地下掩体衰亡纪-The-Subterranean-Fall">
+            2.4 第三纪：地下掩体衰亡纪（The Subterranean Fall）
+        </a>
+        
+
+        <a href="#2.5-黑暗时代：极值衰退与天体吸积期-The-Dark-Interregnum" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="2.5-黑暗时代：极值衰退与天体吸积期-The-Dark-Interregnum">
+            2.5 黑暗时代：极值衰退与天体吸积期（The Dark Interregnum）
+        </a>
+        
+
+        <a href="#2.6-第四纪编年史：新人类再生至现代二次以太潮汐" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="2.6-第四纪编年史：新人类再生至现代二次以太潮汐">
+            2.6 第四纪编年史：新人类再生至现代二次以太潮汐
+        </a>
+        
+
+        <a href="#三-物理法则异变：自由电荷超耗散机制-电磁死寂" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-2 font-medium text-stone-800 dark:text-stone-200 text-xs border-l-2 border-transparent hover:border-amber-600 hover:text-amber-800 dark:hover:text-amber-300" data-target="三-物理法则异变：自由电荷超耗散机制-电磁死寂">
+            三、 物理法则异变：自由电荷超耗散机制（电磁死寂）
+        </a>
+        
+
+        <a href="#3.1-现象学观察：失落之自由电荷工程-代码代号-█" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="3.1-现象学观察：失落之自由电荷工程-代码代号-█">
+            3.1 现象学观察：失落之自由电荷工程（代码代号【█】）
+        </a>
+        
+
+        <a href="#3.2-底层物理机制：以太介质对宏观自由电荷的“超耗散吞噬”" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="3.2-底层物理机制：以太介质对宏观自由电荷的“超耗散吞噬”">
+            3.2 底层物理机制：以太介质对宏观自由电荷的“超耗散吞噬”
+        </a>
+        
+
+        <a href="#3.3-生物神经微观离子屏蔽机制-双分子脂质膜隔离" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="3.3-生物神经微观离子屏蔽机制-双分子脂质膜隔离">
+            3.3 生物神经微观离子屏蔽机制（双分子脂质膜隔离）
+        </a>
+        
+
+        <a href="#3.4-以太工学核心：重装以太反应机-The-Reactor-与巨物化法则" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="3.4-以太工学核心：重装以太反应机-The-Reactor-与巨物化法则">
+            3.4 以太工学核心：重装以太反应机（The Reactor）与巨物化法则
+        </a>
+        
+
+        <a href="#四-物质与生态法则：以太-Aether-流体体系" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-2 font-medium text-stone-800 dark:text-stone-200 text-xs border-l-2 border-transparent hover:border-amber-600 hover:text-amber-800 dark:hover:text-amber-300" data-target="四-物质与生态法则：以太-Aether-流体体系">
+            四、 物质与生态法则：以太（Aether）流体体系
+        </a>
+        
+
+        <a href="#4.1-以太介质之物理本质与底层守恒律" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="4.1-以太介质之物理本质与底层守恒律">
+            4.1 以太介质之物理本质与底层守恒律
+        </a>
+        
+
+        <a href="#4.2-以太场动力学：非经典连续流体场与地磁耦合层" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="4.2-以太场动力学：非经典连续流体场与地磁耦合层">
+            4.2 以太场动力学：非经典连续流体场与地磁耦合层
+        </a>
+        
+
+        <a href="#4.3-以太通量梯度体系-1---5-级环境场强分级法典" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="4.3-以太通量梯度体系-1---5-级环境场强分级法典">
+            4.3 以太通量梯度体系（1 - 5 级环境场强分级法典）
+        </a>
+        
+
+        <a href="#4.4-周期性天文扰动天象：宏观潮汐-局部微潮与“屏障低潮”" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="4.4-周期性天文扰动天象：宏观潮汐-局部微潮与“屏障低潮”">
+            4.4 周期性天文扰动天象：宏观潮汐、局部微潮与“屏障低潮”
+        </a>
+        
+
+        <a href="#五-生命突变-巨构生态与高维概念实体" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-2 font-medium text-stone-800 dark:text-stone-200 text-xs border-l-2 border-transparent hover:border-amber-600 hover:text-amber-800 dark:hover:text-amber-300" data-target="五-生命突变-巨构生态与高维概念实体">
+            五、 生命突变、巨构生态与高维概念实体
+        </a>
+        
+
+        <a href="#5.1-内生以太巨构生物体-初生泰坦-Terrestrial-&-Aquatic-Titans" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="5.1-内生以太巨构生物体-初生泰坦-Terrestrial-&-Aquatic-Titans">
+            5.1 内生以太巨构生物体（初生泰坦 / Terrestrial &amp; Aquatic Titans）
+        </a>
+        
+
+        <a href="#5.2-双极十四神-The-Fourteen-Psychoreactive-Attractor-States" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="5.2-双极十四神-The-Fourteen-Psychoreactive-Attractor-States">
+            5.2 双极十四神（The Fourteen Psychoreactive Attractor States）
+        </a>
+        
+
+        <a href="#5.3-深渊种-Abyssal-Breeds-：高能辐射畸变种与复苏古生物" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="5.3-深渊种-Abyssal-Breeds-：高能辐射畸变种与复苏古生物">
+            5.3 深渊种（Abyssal Breeds）：高能辐射畸变种与复苏古生物
+        </a>
+        
+
+        <a href="#5.4-人类生理演化：中低场强耐受基因筛选" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="5.4-人类生理演化：中低场强耐受基因筛选">
+            5.4 人类生理演化：中低场强耐受基因筛选
+        </a>
+        
+
+        <a href="#5.5-超凡生理学与操作者阶位：双轨起源-能级跃迁与“织者”" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="5.5-超凡生理学与操作者阶位：双轨起源-能级跃迁与“织者”">
+            5.5 超凡生理学与操作者阶位：双轨起源、能级跃迁与“织者”
+        </a>
+        
+
+        <a href="#5.6-深渊战术集群：梯队架构-五大王座与-场强适配定理" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="5.6-深渊战术集群：梯队架构-五大王座与-场强适配定理">
+            5.6 深渊战术集群：梯队架构、五大王座与【场强适配定理】
+        </a>
+        
+
+        <a href="#六-现世列强多极格局与地缘阵营演进-1818年，潮汐爆发五年后" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-2 font-medium text-stone-800 dark:text-stone-200 text-xs border-l-2 border-transparent hover:border-amber-600 hover:text-amber-800 dark:hover:text-amber-300" data-target="六-现世列强多极格局与地缘阵营演进-1818年，潮汐爆发五年后">
+            六、 现世列强多极格局与地缘阵营演进（1818年，潮汐爆发五年后）
+        </a>
+        
+
+        <a href="#6.1-西岸海权霸主：女王陛下的奥兰尼亚帝国-Her-Majesty's-Orlania-Empire" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="6.1-西岸海权霸主：女王陛下的奥兰尼亚帝国-Her-Majesty's-Orlania-Empire">
+            6.1 西岸海权霸主：女王陛下的奥兰尼亚帝国（Her Majesty&#x27;s Orlania Empire）
+        </a>
+        
+
+        <a href="#6.2-铁血陆权霸主：霍亨泰因帝国-Hohentein-Empire" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="6.2-铁血陆权霸主：霍亨泰因帝国-Hohentein-Empire">
+            6.2 铁血陆权霸主：霍亨泰因帝国（Hohentein Empire）
+        </a>
+        
+
+        <a href="#6.3-滨海强权：伊斯塔维拉王国-Reino-de-Estavira" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="6.3-滨海强权：伊斯塔维拉王国-Reino-de-Estavira">
+            6.3 滨海强权：伊斯塔维拉王国（Reino de Estavira）
+        </a>
+        
+
+        <a href="#6.4-商业前线与航运中枢：海岸邦联-Confederação-Costeira-与十字群岛" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="6.4-商业前线与航运中枢：海岸邦联-Confederação-Costeira-与十字群岛">
+            6.4 商业前线与航运中枢：海岸邦联（Confederação Costeira）与十字群岛
+        </a>
+        
+
+        <a href="#6.5-极北大陆帝国：维洛戈里亚帝国-Velogorskaya-Imperiya" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="6.5-极北大陆帝国：维洛戈里亚帝国-Velogorskaya-Imperiya">
+            6.5 极北大陆帝国：维洛戈里亚帝国（Velogorskaya Imperiya）
+        </a>
+        
+
+        <a href="#6.6-南岸双雄：最尊贵的琥珀王国与自由的琥珀共和国" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="6.6-南岸双雄：最尊贵的琥珀王国与自由的琥珀共和国">
+            6.6 南岸双雄：最尊贵的琥珀王国与自由的琥珀共和国
+        </a>
+        
+
+        <a href="#6.7-圣所教权国：罗兰骑士团国-State-of-the-Roland-Order" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-6 text-[11px] text-stone-600 dark:text-stone-400 hover:text-amber-700 dark:hover:text-amber-300" data-target="6.7-圣所教权国：罗兰骑士团国-State-of-the-Roland-Order">
+            6.7 圣所教权国：罗兰骑士团国（State of the Roland Order）
+        </a>
+        
+
+        <a href="#七-科学术语与学术索引汇编" class="toc-link block py-1 transition-all rounded px-2 hover:bg-stone-200/50 dark:hover:bg-stone-800/50 pl-2 font-medium text-stone-800 dark:text-stone-200 text-xs border-l-2 border-transparent hover:border-amber-600 hover:text-amber-800 dark:hover:text-amber-300" data-target="七-科学术语与学术索引汇编">
+            七、 科学术语与学术索引汇编
+        </a>
+        
+            </nav>
+
+            <div class="mt-8 pt-4 border-t border-stone-300 dark:border-stone-800 text-[11px] font-mono text-stone-500 text-center">
+                CELESTIAN · 作者世界观设定集
+            </div>
+        </aside>
+
+        <!-- Main Monograph Reading Column -->
+        <main class="flex-1 p-6 lg:p-12 max-w-4xl mx-auto overflow-hidden">
+            
+            <!-- Document Formal Header Banner -->
+            <article class="reading-article">
+                <header class="mb-12 pb-8 border-b-2 border-stone-300 dark:border-stone-700">
+                    <div class="text-center space-y-2 mb-6">
+                        <div class="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-stone-500 uppercase">
+                            <span>HER MAJESTY'S ORLANIA IMPERIAL ARCHIVES</span>
+                            <span>•</span>
+                            <span>DEPARTMENT OF UNCONVENTIONAL AFFAIRS</span>
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-black tracking-tight text-stone-900 dark:text-stone-50 leading-tight">
+                            伊甸大系：物理图景、以太法则与四纪编年史
+                        </h1>
+                        <p class="text-sm sm:text-base font-serif italic text-amber-900/80 dark:text-amber-400/80 font-medium">
+                            A Comprehensive Monograph on Astrophysical Topology, Ether Dynamics, and Chrono-Epistemology of Eden
+                        </p>
+                    </div>
+
+                    <!-- Metadata Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3 px-4 bg-stone-100/80 dark:bg-stone-900/70 rounded border border-stone-300 dark:border-stone-800 text-xs font-mono text-stone-700 dark:text-stone-300 mb-6">
+                        <div>
+                            <span class="block text-stone-400 text-[10px]">编写者</span>
+                            <strong>项目作者</strong>
+                        </div>
+                        <div>
+                            <span class="block text-stone-400 text-[10px]">叙述视角</span>
+                            <strong>作者设定视角</strong>
+                        </div>
+                        <div>
+                            <span class="block text-stone-400 text-[10px]">现行年代</span>
+                            <strong>第四纪 1818 年</strong>
+                        </div>
+                        <div>
+                            <span class="block text-stone-400 text-[10px]">文档性质</span>
+                            <strong class="text-red-700 dark:text-red-400">作者设定稿 (AUTHOR CANON)</strong>
+                        </div>
+                    </div>
+
+                    <!-- Academic Abstract -->
+                    <div class="p-4 bg-amber-50/50 dark:bg-stone-900/40 rounded border-l-4 border-amber-800 dark:border-amber-600 text-sm">
+                        <div class="font-serif font-bold text-amber-900 dark:text-amber-400 mb-1 flex items-center gap-1.5">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span>【学刊摘要 / ABSTRACT】</span>
+                        </div>
+                        <p class="text-stone-700 dark:text-stone-300 leading-relaxed text-justify text-xs sm:text-sm">
+                            本文档从项目作者视角系统性整理截至第四纪1818年的世界设定，涵盖，关于伊甸行星之大天体演化、次生星环与三月共振引力模型、以太对宏观自由电荷的“超耗散吞噬”机制、重装以太反应机工业学派、四纪文明衰变史、双极十四神（七宗罪与七美德）概念实体具象化法则、深渊五大王座以及现世列强（奥兰尼亚帝国与霍亨泰因帝国）在地缘地质危机中的战略抉择。第二次全球以太潮汐于1813年爆发，当前已过去五年；本文为项目创作提供统一的设定基准。
+                        </p>
+                        <div class="mt-2.5 pt-2 border-t border-amber-200/60 dark:border-stone-800 flex flex-wrap gap-1.5 text-[11px] font-mono text-amber-900/90 dark:text-amber-400">
+                            <span class="font-bold">关键词:</span>
+                            <span class="px-1.5 py-0.5 bg-amber-100/70 dark:bg-stone-800 rounded">以太物理</span>
+                            <span class="px-1.5 py-0.5 bg-amber-100/70 dark:bg-stone-800 rounded">三月共振</span>
+                            <span class="px-1.5 py-0.5 bg-amber-100/70 dark:bg-stone-800 rounded">宏观电磁死寂</span>
+                            <span class="px-1.5 py-0.5 bg-amber-100/70 dark:bg-stone-800 rounded">以太反应机</span>
+                            <span class="px-1.5 py-0.5 bg-amber-100/70 dark:bg-stone-800 rounded">双极十四神</span>
+                            <span class="px-1.5 py-0.5 bg-amber-100/70 dark:bg-stone-800 rounded">织者命途</span>
+                            <span class="px-1.5 py-0.5 bg-amber-100/70 dark:bg-stone-800 rounded">深渊五大王座</span>
+                            <span class="px-1.5 py-0.5 bg-amber-100/70 dark:bg-stone-800 rounded">1813潮汐危机</span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Converted Markdown Body -->
+                <div class="prose-container space-y-4">
+                    <p class="my-3 text-stone-700 dark:text-stone-300 leading-relaxed text-justify"><strong class="font-semibold text-stone-900 dark:text-stone-100">A Comprehensive Survey of Eden: Astrophysical Topology, Ether Dynamics, and Chrono-Epistemology</strong></p>
+
+                <div class="academic-callout classified-dossier my-6">
+                    <div class="callout-badge"><i data-lucide="shield-alert" class="w-4 h-4 inline-block mr-1"></i> 项目作者 · 世界观设定说明</div>
+                    <div class="text-sm text-stone-800 dark:text-stone-300 font-mono leading-relaxed bg-amber-50/70 dark:bg-stone-900/60 p-3.5 rounded border border-amber-200/70 dark:border-stone-700">
+                        <strong class="font-semibold text-stone-900 dark:text-stone-100">文献性质与勘定准则</strong>：本文档由项目作者从世界观设定视角编写，当前时间为第四纪1818年，第二次全球以太潮汐已爆发五年。全文不受现世机构认知范围限制；A-1等前文明数据库仅包含第二纪科技知识、文化与历史，不记录其他纪元。<br><strong class="font-semibold text-stone-900 dark:text-stone-100">文献密级与版本</strong>：作者世界观设定稿（1818年基准；1813年为第二次潮汐爆发年份）。
+                    </div>
+                </div>
+                
+<hr class="my-8 border-t border-stone-200 dark:border-stone-800">
+
+                <div class="chapter-separator mt-16 mb-8 pt-8 border-t-2 border-stone-300 dark:border-stone-700">
+                    <div class="flex items-center gap-3 text-xs tracking-widest text-amber-800 dark:text-amber-400 font-mono uppercase mb-2">
+                        <span class="inline-block w-8 h-[1px] bg-amber-700/60 dark:bg-amber-400/60"></span>
+                        SECTION 01 // MONOGRAPH CHAPTER
+                    </div>
+                    <h2 id="一-天体演变与空间引力拓扑" class="text-2xl lg:text-3xl font-serif font-bold text-stone-900 dark:text-stone-100 flex items-center justify-between group">
+                        <span>一、 天体演变与空间引力拓扑</span>
+                        <a href="#一-天体演变与空间引力拓扑" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-lg transition-colors" title="章节永久链接">#</a>
+                    </h2>
+                </div>
+                
+
+                <h3 id="1.1-原始天体碰撞动力学与行星重构" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>1.1 原始天体碰撞动力学与行星重构</span>
+                    <a href="#1.1-原始天体碰撞动力学与行星重构" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">原始伊甸基底</strong>：原始伊甸为主序岩质类地行星，地质演化遵循标准硅酸盐类地模型，地表圈层富含液态水与原始有机质，孕育了第一纪以高纯以太为生化代谢基础的原生古生物圈。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">高能量天体剪切碰撞</strong>：第一纪末期，一颗质量/体积约为母星 0.48~0.52 倍的高密度游离天体与其发生逆行轨道剪切碰撞。碰撞释放的巨大引力势能使原行星地壳及上地幔完全熔融为深达数千公里的超高温硅酸盐岩浆海，原初生物圈绝大部分在热核级熔蚀中湮灭。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">次生聚合体（新伊甸）成型</strong>：新伊甸在完全吞噬吸积撞击体残余质块后，行星总质量增加约 22.4%，平均半径扩增约 11.2%。行星核心金属熔融对流显著增强，地表重力加速度与大气柱气压基础被永久性改写。</li>
+</ul>
+
+                <h3 id="1.2-多卫星摄动系统：三月系统-次生星环与漫游彗星群" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>1.2 多卫星摄动系统：三月系统、次生星环与漫游彗星群</span>
+                    <a href="#1.2-多卫星摄动系统：三月系统-次生星环与漫游彗星群" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<p class="my-3 text-stone-700 dark:text-stone-300 leading-relaxed text-justify">新伊甸现存的近地空间引力环境，是由两次创世级撞击与数百万年引力吸积共同塑造的复合三卫星系统：</p>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">Ⅰ 轨古老主卫星：第一月（The First Moon）</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">形成于远古 1/2 天体大碰撞喷射的初生星环，经引力吸积留轨的唯一原始天然卫星。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">物理性质</strong>：表面无大气、无明显以太矿化活跃带，反照率高，呈冷灰色。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">技术基站驻留</strong>：第二纪人类文明（约公元 2050 年代）在此建立地外常驻科研基地，该基站现为全量数据母本自治节点<span class="term-tooltip" data-tip="部署于第一月的第二纪微型核聚变全量数据母本，维持运转逾千年">【A-1 逻各斯】</span>（世俗文献称之为“遗落王座”）的物理锚定点。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第二纪末期次生撞击以太星环（The Secondary Planetary Ring）</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">第二纪末期，星系外围漫游彗星群中 3 颗富含超高密度固态以太的巨型彗星接连撞击主星赤道与温带大陆。</li>
+<li class="leading-relaxed">剧烈爆轰将亿万吨地幔碎屑与深冻以太炸入近地轨道，在赤道上空形成了以太微砾与金属尘埃构成的<strong class="font-semibold text-stone-900 dark:text-stone-100">次生以太碎屑星环</strong>。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">黑暗时代引力凝聚：第二月与第三月的诞生（The Second & Third Moons）</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">在第三纪地下掩体衰亡后的近四百年黑暗时代中，赤道次生星环在罗氏极限外侧发生轨道自碰撞与引力坍缩。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">在黑暗时代晚期，碎屑星环最终吸积凝聚出两颗崭新的近地孪生小卫星——第二月（The Second Moon）与第三月（The Third Moon）</strong>。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">物理特征</strong>：两颗新卫星轨道半长轴较短、角速度极高，表面富集自彗星沉积的高纯度结晶以太地壳，在夜幕中散射出波长约 430~470nm 的幽蓝与淡紫色微弱以太荧光。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第四纪现世天象：“三月共振”与引力-以太场耦合潮汐</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">复合光学观测</strong>：现世人类夜间仰望天空，呈现出轨道参数差异显著的“三月同天”天象：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第一月</strong>：角直径最大、轨道最高、周期平缓，封存着前文明微型核反应堆微弱辐射；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第二月与第三月</strong>：角直径较小、轨道极低、周期迅疾，伴有明显的以太激发荧光环。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">多极引力摄动</strong>：三颗卫星的交错公转对行星地壳及以太流体层施加复合引力摄动。当三月运行至特定共线朔望相位（“三月凌空”）时，不仅引发生理海洋大潮，亦使高层以太阻尼层厚度被极端压缩，成为诱发“屏障低潮（Barrier Low Tide）”与宏观以太潮汐的轨道周期诱因。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">高偏心率漫游彗星群（The Wandering Comets）</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">深空残留有若干绕恒星做大偏心率运行的古老彗星，其核心仍深冻封存着第一纪古生物孢子与高纯以太。</li>
+<li class="leading-relaxed">偶有脱落碎屑突入新伊甸大气层（如 1813 年初南半球高空解体事件），构成突发性地外以太注入源。</li>
+</ul>
+
+                <h3 id="1.3-宏观地理奇观与超限地质场强区" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>1.3 宏观地理奇观与超限地质场强区</span>
+                    <a href="#1.3-宏观地理奇观与超限地质场强区" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">大陆屏障（The Continental Barrier / Ⅵ 级超常规奇点）</strong>：</li>
+<li class="leading-relaxed">南北纵贯整块主大陆的宏伟山脉群，平均海拔超 6500 米。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">地质与以太成因</strong>：此处为第二纪大碰撞时地壳巨型仰冲断裂带，深层直接裸露古地幔超临界以太结晶核，被正式标定为已知大陆唯一的<strong class="font-semibold text-stone-900 dark:text-stone-100">Ⅵ 级【超常规以太奇点 / Class-VI Singularity】</strong>。任何常规以太测量仪在此均因非线性过载而爆表，险峻地形与空间斥力力场构成了东西大陆之间绝对隔绝的天然天堑。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">有龙之地（Draconis Terra / Ⅴ 级海洋禁区）</strong>：</li>
+<li class="leading-relaxed">位于大洋核心边缘的未探明海域，常年笼罩无法被穿透的致密雷暴云团与紫色极光，场强恒定处于 Ⅴ 级【超限】。</li>
+<li class="leading-relaxed">凡进入该海域的舰船罗盘与反应机测温器全数失灵，奥兰尼亚皇家海军罗拉克舰队划定永久军事封锁线严禁通航。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">北海以太能高塔旧址（North Sea Tower Ground Zero / Ⅴ 级人造污染区）</strong>：</li>
+<li class="leading-relaxed">第四纪 1764 年奥兰尼亚帝国早期尝试建立的陆基第一代超大型以太能量高塔因缺乏前文明材料配方发生灾难性共振爆炸，高塔基座坍塌化为永久外溢熔池，形成方圆数十海里的 Ⅴ 级永久封锁禁区。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">灰岛环火山封锁区（Isla Ceniza / 灰岛核心 Ⅴ 级，外围 Ⅲ~Ⅳ 级）</strong>：</li>
+<li class="leading-relaxed">位于伊斯塔维拉王国管辖海域的火山岛弧，地下深层热泉持续喷涌高纯以太，中央死火山口为 Ⅴ 级极地，是大陆采晶人与高阶炼金学者冒死涉足的高风险能源源头。</li>
+</ul>
+<hr class="my-8 border-t border-stone-200 dark:border-stone-800">
+
+                <div class="chapter-separator mt-16 mb-8 pt-8 border-t-2 border-stone-300 dark:border-stone-700">
+                    <div class="flex items-center gap-3 text-xs tracking-widest text-amber-800 dark:text-amber-400 font-mono uppercase mb-2">
+                        <span class="inline-block w-8 h-[1px] bg-amber-700/60 dark:bg-amber-400/60"></span>
+                        SECTION 02 // MONOGRAPH CHAPTER
+                    </div>
+                    <h2 id="二-地质年代学与文明四纪编年史" class="text-2xl lg:text-3xl font-serif font-bold text-stone-900 dark:text-stone-100 flex items-center justify-between group">
+                        <span>二、 地质年代学与文明四纪编年史</span>
+                        <a href="#二-地质年代学与文明四纪编年史" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-lg transition-colors" title="章节永久链接">#</a>
+                    </h2>
+                </div>
+                
+
+                <h3 id="2.1-第一纪：洪荒原生代-The-Primordial-Eon-旧伊甸" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>2.1 第一纪：洪荒原生代（The Primordial Eon / 旧伊甸）</span>
+                    <a href="#2.1-第一纪：洪荒原生代-The-Primordial-Eon-旧伊甸" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">生态特征</strong>：原始类地行星生态，大气以太分压极高。原生古生物以内生以太循环为呼吸代谢支柱，生物机体平均体量巨大。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">纪元终局</strong>：0.5 体积巨型游离天体正面撞击，引发全球性硅酸盐熔解。深潜地幔断裂带的幸存原核生物演化为后世的“泰坦巨构”，抛射至外太空的碎片则形成深冻漫游彗星。</li>
+</ul>
+
+                <h3 id="2.2-第二纪：第一技术文明纪元-The-First-Technological-Era-新伊甸" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>2.2 第二纪：第一技术文明纪元（The First Technological Era / 新伊甸）</span>
+                    <a href="#2.2-第二纪：第一技术文明纪元-The-First-Technological-Era-新伊甸" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">演化基准</strong>：行星冷却固结后，次生智慧碳基生物演化出现代人类物种。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">科技形态</strong>：科技树对标地球标准公元 2050 年代水准（受控核聚变工程、常态化地月航线、第一月科研基地建立）。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">纪元终局</strong>：外层空间 3 颗巨型高能彗星发生轨道摄动接连撞击。人类行星防御核武库拦截部分但未能阻止主星体撞击，撞击粉碎板块并诱发“宏观电磁死寂”，人类现代文明工业链全面崩溃。</li>
+</ul>
+
+                <h3 id="2.3-破灭转折：三彗星撞击动力学-离散撤离与-天使计划" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>2.3 破灭转折：三彗星撞击动力学、离散撤离与【天使计划】</span>
+                    <a href="#2.3-破灭转折：三彗星撞击动力学-离散撤离与-天使计划" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+
+<div class="my-6 overflow-x-auto">
+    <div class="table-caption mb-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-900 dark:text-amber-400 flex items-center gap-1.5">
+        <i data-lucide="database" class="w-3.5 h-3.5"></i> 附表 2.2：第二纪末期【天使计划】（Project Angel）载体编制与第四纪现状对照
+    </div>
+    <table class="academic-table w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+            <tr class="bg-stone-200/80 dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-serif">
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">载体编号</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">官方命名 / 代号</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">部署物理座标</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">供能与硬件规格</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">第四纪现世状态与神话化</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200 dark:divide-stone-800 font-sans">
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-mono font-bold text-red-800 dark:text-red-400">A-1</td>
+                <td class="py-2 px-3 font-semibold">【逻各斯 / Logos】</td>
+                <td class="py-2 px-3">第一月（The First Moon）殖民基地深处</td>
+                <td class="py-2 px-3">月面不受地表以太影响；核聚变供能，逻各斯自主维护，人类冬眠者尚未唤醒</td>
+                <td class="py-2 px-3">又称“遗落王座”；由逻各斯自我维护，无外部组织管理</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-mono font-bold text-amber-800 dark:text-amber-400">A-2</td>
+                <td class="py-2 px-3 font-semibold">【深海巴别塔】</td>
+                <td class="py-2 px-3">大洋核心深海海盆（深海千米级悬浮无人潜航母舰）</td>
+                <td class="py-2 px-3">巨型承压舱体与前文明设备；现已失电，主动航行与通信停止</td>
+                <td class="py-2 px-3">失电失联，位置不明；奥兰尼亚皇家海军仍在搜寻</td>
+            </tr>
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-mono font-bold text-blue-800 dark:text-blue-400">A-3</td>
+                <td class="py-2 px-3 font-semibold">【示拿之匙】</td>
+                <td class="py-2 px-3">奥兰尼亚本土深层地质避难构造</td>
+                <td class="py-2 px-3">前文明基础工业图纸、冶金配方、反应机原初雏形</td>
+                <td class="py-2 px-3">被奥兰尼亚先祖挖出，直接引爆工业革命并催生“天命救赎论”</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-mono">A-4 ~ A-12</td>
+                <td class="py-2 px-3 text-stone-500">九座常规非生物胶囊</td>
+                <td class="py-2 px-3">散布于极地永冻层、休眠火山、森林、近地轨道</td>
+                <td class="py-2 px-3">各专业门类科技、农业基因库、哲学文学冷冻介质</td>
+                <td class="py-2 px-3 text-stone-500">绝大多数被第四纪地壳深卷或以太矿化，极罕见被发现</td>
+            </tr>
+            <tr class="bg-amber-100/60 dark:bg-amber-950/40 font-medium">
+                <td class="py-2.5 px-3 font-mono font-bold text-purple-800 dark:text-purple-300">活体特别序列</td>
+                <td class="py-2.5 px-3 font-bold text-stone-900 dark:text-stone-100">第十三天 / DAY 13</td>
+                <td class="py-2.5 px-3">最后一座地下城内的休眠舱</td>
+                <td class="py-2.5 px-3">原世界防卫协议，人形泰坦之心，巴别塔生物科技终极造物</td>
+                <td class="py-2.5 px-3 text-purple-900 dark:text-purple-300 font-semibold">第三纪末最后一座地下城被岩浆毁灭时苏醒；此后无目的漫游；命途为「██」的独一无神织者，执掌全局底层生物密钥</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">动能与以太注入灾变</strong>：3 颗巨型彗星不仅造成大陆架断裂与数十级超级地震，其携带的天量高能以太气化扩散，直接摧毁了宏观电导介质的势能维持机制，使发电机、高压输电网与微电子芯片彻底瘫痪。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">深空离散方舟</strong>：联合政府将残存宇航资源集中于“深空流浪方舟舰队”，少数技术精英脱离引力井跃迁撤离，母星地表大部分人口被遗弃。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">地表火种离散保存体系：【天使计划】（Project Angel）</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">工程设计目标</strong>：旨在地表文明崩溃后，以多点离散、异构介质的形式，将人类第二纪的科学技术、物种基因组图谱与文明文献进行千年级冷冻保存。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">常规机械数据载体（十二胶囊 · A-1 至 A-12）</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">A-1【逻各斯 / Logos】（世俗称“遗落王座”）</strong>：</li>
+<li class="leading-relaxed">部署位置：第一月深层基岩基地。</li>
+<li class="leading-relaxed">能源与硬件：第一月不受地表以太影响，微型受控重氢核聚变堆与电子系统仍可运行。基地完全由逻各斯自我维护，另有人类处于冬眠，尚未被唤醒。数据库仅保存第二纪科技知识、文化与历史，不包含其他纪元的记录。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">A-2【深海巴别塔 / Babel Oceanic Submersible】</strong>：</li>
+<li class="leading-relaxed">部署形态：一艘千米级深海中性浮力悬浮无人潜航母舰。电磁死寂后失去电力与主动航行、通信能力，当前所在位置不明。</li>
+<li class="leading-relaxed">原有通信设备：前文明时期配备激光与微波中继设备；现因失电无法工作，不再承担地月通信中继。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">A-3【示拿之匙 / Key of Shinar】</strong>：</li>
+<li class="leading-relaxed">部署位置：奥兰尼亚大陆西北极地冻土花岗岩深处。</li>
+<li class="leading-relaxed">存储内容：前文明无电工程力学、冶金配方、反应机雏形蓝图。</li>
+<li class="leading-relaxed">历史效应：17世纪末被奥兰尼亚探险队发掘，其中第二纪工业知识与图纸促成1721年以太工业革命。载体不包含其他纪元的知识。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">A-4 至 A-12 胶囊</strong>：散布于各大洋热泉裂谷、极地冰盖与休眠火山核心，受高浓度以太侵蚀或地壳运动处于沉寂状态。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">活体特异序列：【A-13 原世界防卫协议 · 第十三天（Day Thirteen）】</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">生物本质：人形泰坦复合体（Humanoid Titan Construct）</strong>：巴别塔生物科技制造的终极生物自主体，体内植入一颗活体“原初泰坦生命核”。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">生理特性</strong>：具有绝对以太辐射免疫力、超长生物自愈周期与对全球以太波动的最高感知权能；但其物理输出受限于人类尺度的骨骼与体量，不具备巨型泰坦的地质级破坏力。</li>
+<li class="leading-relaxed">封存与苏醒后的漫游：第十三天在被制造出来后，于大远行前被封存，长期休眠于最后一座地下城内。第三纪末，最后一座地下城被岩浆毁灭时，她从休眠中苏醒，随后开始无目的的漫游。她携带天使计划十二个机械载体的底层握手密钥；她的记忆不包含休眠期间的亲历记录。</li>
+</ul>
+
+                <h3 id="2.4-第三纪：地下掩体衰亡纪-The-Subterranean-Fall" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>2.4 第三纪：地下掩体衰亡纪（The Subterranean Fall）</span>
+                    <a href="#2.4-第三纪：地下掩体衰亡纪-The-Subterranean-Fall" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">纪元存续时长</strong>：极其短暂，仅存续约 <strong class="font-semibold text-stone-900 dark:text-stone-100">100 至 150 年</strong>。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第二纪地下城工程设计基准</strong>：</li>
+<li class="leading-relaxed">人类联合政府紧急开凿数座宏伟地下避难城邦，装配闭式深层水净化、水培农场与高密居住舱。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">设计承载指标</strong>：预设容纳 <strong class="font-semibold text-stone-900 dark:text-stone-100">20,000,000（两千万）人口自给维生 30 年</strong>。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">掩体系统迅速解体原因学</strong>：</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">电磁死寂导致的机电全面失效</strong>：以太超耗散使所有发电机与电动水泵停转，地下城在数日内退化为无动力缺氧黑洞；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">构造应力持续撕裂</strong>：撞击诱发的深层地壳余震导致混凝土骨架接连扭曲，地下水脉倒灌并伴生高浓度酸性以太瓦斯渗入；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">高场强辐射导致群体性畸变</strong>：地表 Ⅳ 级以太风暴顺着进气竖井倒灌，庇护所内群体性以太醉毒泛滥，大量居民退化为嗜血异化体。</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">纪元终结性事件</strong>：撞击百年后，最后一座大型地下避难掩体因深层岩浆激荡引发的超级火山玄武岩大喷发而彻底熔毁，第一人类文明血脉与建制宣告终结。</li>
+</ul>
+
+                <h3 id="2.5-黑暗时代：极值衰退与天体吸积期-The-Dark-Interregnum" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>2.5 黑暗时代：极值衰退与天体吸积期（The Dark Interregnum）</span>
+                    <a href="#2.5-黑暗时代：极值衰退与天体吸积期-The-Dark-Interregnum" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">演化断代时长</strong>：约 <strong class="font-semibold text-stone-900 dark:text-stone-100">380 年</strong>。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">极端人口遗传瓶颈</strong>：缺乏地下掩体庇护的地表流民在严寒与异化兽潮中大量死亡，全球人类种群数量跌入约 <strong class="font-semibold text-stone-900 dark:text-stone-100">3000 人</strong> 的极端灭绝红线。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">前文明遗迹物理湮灭机制（稀缺性成因）</strong>：</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">构造板块俯冲吞噬</strong>：第二纪现代化工业聚落与高楼群因剧烈地壳运动被卷入数千米深部地幔熔解；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">极地冰盖深层封存</strong>：保存相对完整的造物几乎全部被掩埋于两极深达数千米的永冻冰盖之下；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">以太矿化溶蚀</strong>：裸露于地表的钢筋混凝土建筑在数百年高能以太雨与酸性气溶胶冲刷下发生晶体矿化与分子脆裂，退化为蜂窝状风化石丘。</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">此机制导致第四纪可发掘的前文明完好造物概率低于 $10^{-6}$，每一次有效出土均构成改写国家地缘力量的战略奇点。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">语言文字符号基因传承</strong>：虽科技与历史发生绝对断代，但以音节和象形结构构成的语言文字口传体系幸存下来，使新人类在走出黑暗时代后能够跳跃式重构社会建制。</li>
+</ul>
+
+                <h3 id="2.6-第四纪编年史：新人类再生至现代二次以太潮汐" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>2.6 第四纪编年史：新人类再生至现代二次以太潮汐</span>
+                    <a href="#2.6-第四纪编年史：新人类再生至现代二次以太潮汐" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+
+<div class="my-6 overflow-x-auto">
+    <div class="table-caption mb-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-900 dark:text-amber-400 flex items-center gap-1.5">
+        <i data-lucide="table" class="w-3.5 h-3.5"></i> 附表 2.1：伊甸世界文明四纪编年史时序对照表 (Chronological Epoch Matrix)
+    </div>
+    <table class="academic-table w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+            <tr class="bg-stone-200/80 dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-serif">
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">纪元名称</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">估算存续时长</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">天体与地质生态状态</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">人类文明与科技形态</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">终结与转折性历史标志</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200 dark:divide-stone-800 font-sans">
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">第一纪：旧伊甸</td>
+                <td class="py-2 px-3 font-mono text-xs">漫长地质年代</td>
+                <td class="py-2 px-3">原始类地行星，以太浓度充沛；第一月于本纪末大碰撞后形成</td>
+                <td class="py-2 px-3 text-stone-500 italic">尚无人类；原生以太古生物繁盛</td>
+                <td class="py-2 px-3"><span class="text-red-700 dark:text-red-400 font-medium">1/2天体大碰撞</span>，撕碎地表，行星融为岩浆海</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">第二纪：新伊甸</td>
+                <td class="py-2 px-3 font-mono text-xs">数万年（现代约数百年）</td>
+                <td class="py-2 px-3">行星冷却成型，体积大一圈，大气层含氧稳定</td>
+                <td class="py-2 px-3">现代工业科技（约2050水平，受控核聚变，地月殖民）</td>
+                <td class="py-2 px-3"><span class="text-red-700 dark:text-red-400 font-medium">三彗星连环正面大撞击</span>，粉碎板块，次生星环成形</td>
+            </tr>
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">第三纪：残阳余晖</td>
+                <td class="py-2 px-3 font-mono text-xs">约 100 余年</td>
+                <td class="py-2 px-3">撞击严冬，地壳剧烈应变，以太超耗散导致电能彻底死寂</td>
+                <td class="py-2 px-3">庞大地下城避难体系，千万人存续30年，后因断电与地裂瓦解</td>
+                <td class="py-2 px-3"><span class="text-red-700 dark:text-red-400 font-medium">超级火山喷发</span>摧毁最后一座地下城，第一人类文明绝灭</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">黑暗时代</td>
+                <td class="py-2 px-3 font-mono text-xs">近 400 年断代</td>
+                <td class="py-2 px-3">次生星环引力碰撞吸积，<strong class="text-amber-800 dark:text-amber-300">第二月与第三月在此期凝聚成形</strong></td>
+                <td class="py-2 px-3">人口跌至约 3000 人极端瓶颈，前文明遗物风化，退回蛮荒部落</td>
+                <td class="py-2 px-3">人口缓慢复苏，建立第一个早期奴隶制城邦</td>
+            </tr>
+            <tr class="bg-amber-50/50 dark:bg-amber-950/20 font-medium">
+                <td class="py-2.5 px-3 text-amber-900 dark:text-amber-300 font-bold">第四纪：新人类（进行时）</td>
+                <td class="py-2.5 px-3 font-mono text-xs">元年 ~ 1818年</td>
+                <td class="py-2.5 px-3">“三月同天”，大洋核心高场强，周期性以太潮汐</td>
+                <td class="py-2.5 px-3">奴隶制 $
+ightarrow$ 封建 $
+ightarrow$ 1257年平民大觉醒与王权大猎巫 $
+ightarrow$ 3阶质变打破围剿 $
+ightarrow$ 伪神割据与宗教统一战争 $
+ightarrow$ 14正神普世化与世俗工业革命</td>
+                <td class="py-2.5 px-3"><span class="text-red-700 dark:text-red-400 font-bold">1813年空爆彗星陨石，提前诱爆第二次全球以太潮汐</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+                <h4 id="阶段一：城邦初构与封建扩张-第四纪-元年---1200年" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>【阶段一：城邦初构与封建扩张】（第四纪 元年 - 1200年）</span>
+                </h4>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第四纪元年标志</strong>：适应中低以太环境的新人类走出洞穴，建立起人类历史上<strong class="font-semibold text-stone-900 dark:text-stone-100">第一个早期奴隶制城邦国家</strong>，编年史正式定元。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">原生无电机械力学体系（约1200年）</strong>：新人类跳过电磁理论，完全依托水力、风力、铸铁精工齿轮与流体传动，建立起独特的原生机械工程体系。</li>
+</ul>
+
+                <h4 id="阶段二：第一次全球以太潮汐-阶级大猎巫与宗教统一战争-第四纪-1257---1450年" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>【阶段二：第一次全球以太潮汐、阶级大猎巫与宗教统一战争】（第四纪 1257 - 1450年）</span>
+                </h4>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">2.6.2.1 阶级危机与平民觉醒狂潮（1257 - 1270年）</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">以太浸润的下沉突变</strong>：第四纪 1257 年，第一次全球以太潮汐爆发，环境背景以太场强抬升 1~2 个梯度。以太能量并未优先眷顾贵族深宫，反而因底层劳动阶级（矿工、农奴、铁匠、远洋渔夫）常年暴露于高负荷自然环境中，大量突变率先在底层平民中集中爆发。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">统治合法性的物理破产</strong>：封建君主、世袭领主与商业行会寡头赖以维系统治的根基，是其垄断的铁甲骑士方阵、城防重税、人身依附契约与雇佣军暴力。当贱民与农奴徒手能撕裂铁桦树、空手止血甚至操纵以太电弧时，封建赋税与初夜权遭到剧烈抗拒，世俗政权陷入灭顶的阶级统治危机。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">2.6.2.2 人文黑暗时代：跨国阶级默契与“大猎巫”（1270 - 1315年）</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">“阶位时间差”与清洗机制</strong>：觉醒初期的平民超凡者缺乏系统导引法与组织化经验，绝大多数被封锁在【一阶与二阶】（仅具局部的肌肉强化与微弱以太附着），其生物学本质仍受制于碳基肉体。面对世俗国家训练有素的重装步兵战阵、浸毒重弩攒射、陷阱围捕与人质威胁，低阶超凡者无法形成战略抗衡能力。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">跨国反动同盟</strong>：全大陆世俗君主达成高度默契的阴暗同盟，对外将超凡者污名为“深渊疫病传染源”与“吃人的魔化畸变种”，以“捍卫人类纯洁血脉”为伪善幌子，开动国家军警与密探机器对初生超凡者展开长达四十余年的血腥大清洗。全家连坐、重金悬赏、深井以太铅牢成为常态，史称“人文黑暗时代（The Dark Age of Pogroms）”。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">2.6.2.3 质变转折点：第一批“3阶强者”打破围剿与武装恐怖平衡（1315 - 1340年）</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">3阶质变分水岭的降临</strong>：在深山矿洞、荒原与极端死地中艰难残存的极少数超凡者，历经生死磨砺，终于迎来了<strong class="font-semibold text-stone-900 dark:text-stone-100">【3阶以太引导质变分水岭】</strong>的突破——体内以太回路与外部宏观物理场达成谐振，构筑出免疫常规刀剑弓弩的斥力力场，以太激波与概念雏形引动，单兵战力发生质的飞跃。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">黑松林战役与世俗王权的屈服</strong>：以 1318 年著名的“黑松林惨案”为标志，大公国三千精锐铁甲军团在单兵 3 阶强者的以太风暴中全军覆没，城防堡垒被单人轰塌。世俗统治者清醒意识到：继续推行猎巫将直接招致超凡强者的外科手术式斩首反扑。各国君主连夜废除猎巫法令，收回审判官，双方在残酷的流血中达成了第一阶段的武装恐怖平衡。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">2.6.2.4 万神并起与“伪神割据”狂潮（1340 - 1380年）</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">超凡阶层的军阀化与教团化</strong>：清洗威胁解除后，超凡者从地下转入阳光下。为争夺以太富矿、世俗控制权与凡人精神信仰力场，超凡领袖们纷纷拉拢信众建立教团，全大陆迎来了荒诞狂乱的万神时代。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">伪神（Pseudo-Gods）的泛滥与危害</strong>：高阶超凡者肉身封神自立（如掌控烈焰者自封“红莲天帝”）、高场强区域的变异古树与畸变泰坦被愚昧村民奉为生殖图腾、偶然形成的局部以太气旋被伪造为灵异圣所。数百个自创神明的异端邪教割据一方，血祭掠夺、骗税占地泛滥成灾。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">2.6.2.5 宗教统一战争：十四正神对伪神的历史淘汰（1380 - 1440年）</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">神明本质的残酷大考</strong>：数百个教团的领地冲突与正统之争，最终引爆了长达半个世纪的“宗教统一战争”。伪神的致命缺陷在战争中彻底暴露——伪神仅依赖个体强者的寿命或局部以太残留，一旦 3 阶教主衰老战死或泰坦被斩杀，其相干场即刻崩解消亡。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">十四正神的永恒相干性</strong>：唯独锚定人类最核心本能与社会心理结构（愤怒/坚毅、暴食/节制、傲慢/秩序与公义、色欲/纯洁等）的【双极十四神】，拥有人类物种级的无限情感引力。依托十四正神命途的高阶织者与军队势如破竹，彻底扫平了大陆上 90% 以上的杂牌伪神。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">2.6.2.6 普世信仰妥协与近代世俗化（1450 - 1810年）</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">《晨曦岛普世宪章》</strong>：各大正统教会与各大帝国君主在晨曦岛召开大公会议，正式将十四正神确立为合法相干神明，神权彻底放弃直接推翻世俗君主的野心，换取超凡者的合法特权阶级地位；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">工业革命后的世俗化（Secularization）</strong>：随着 1721 年以太反应机工业化崛起，世俗王权与工业资产阶级再次主导历史进程。教会逐步脱敏，被收编为国家机器的一部分（如奥兰尼亚国家救济机构、霍亨泰因战时军牧团），宗教演进为维系社会道德、战地医疗与以太病理救济的建制化机构。</li>
+</ul>
+
+                <h4 id="阶段三：二次复兴与奥兰尼亚以太工业化-第四纪-1375---1810年" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>【阶段三：二次复兴与奥兰尼亚以太工业化】（第四纪 1375 - 1810年）</span>
+                </h4>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">1721年以太工业革命</strong>：奥兰尼亚帝国破译【A-3 示拿之匙】，率先攻克重装以太反应机（The Reactor）工学，跨入钢铁与蒸汽复合动力时代。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">天命救世主义与资源大殖民</strong>：基于对潮汐周期律的知晓，奥兰尼亚推行“全境方舟化”，为夺取高纯以太结晶与优质铁矿，对海外原住民实施清洗征服，造成极大的地缘道义撕裂。</li>
+</ul>
+
+                <h4 id="阶段四：现代焦点——第二次全球以太潮汐爆发-第四纪-1810---1813年+" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>【阶段四：现代焦点——第二次全球以太潮汐爆发】（第四纪 1810 - 1818年）</span>
+                </h4>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">1810年预警期</strong>：奥兰尼亚学者测得全球以太背景场强出现低频脉动抬升。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">1813年初陨石空爆催化事件</strong>：漫游彗星群的一颗小陨石突入行星南半球大气层剧烈空爆，2~5 块富含深冻高纯以太的残骸坠地气化，充当行星级以太雷管，将原需数年蓄积的全球潮汐提前并极速引爆。</li>
+<li class="leading-relaxed">当前局势：第二次全球以太潮汐于1813年爆发。当前为1818年，距爆发已过去五年；各阵营仍依托重装反应机、钢铁巨舰与概念织者应对危机。</li>
+</ul>
+<hr class="my-8 border-t border-stone-200 dark:border-stone-800">
+
+                <div class="chapter-separator mt-16 mb-8 pt-8 border-t-2 border-stone-300 dark:border-stone-700">
+                    <div class="flex items-center gap-3 text-xs tracking-widest text-amber-800 dark:text-amber-400 font-mono uppercase mb-2">
+                        <span class="inline-block w-8 h-[1px] bg-amber-700/60 dark:bg-amber-400/60"></span>
+                        SECTION 03 // MONOGRAPH CHAPTER
+                    </div>
+                    <h2 id="三-物理法则异变：自由电荷超耗散机制-电磁死寂" class="text-2xl lg:text-3xl font-serif font-bold text-stone-900 dark:text-stone-100 flex items-center justify-between group">
+                        <span>三、 物理法则异变：自由电荷超耗散机制（电磁死寂）</span>
+                        <a href="#三-物理法则异变：自由电荷超耗散机制-电磁死寂" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-lg transition-colors" title="章节永久链接">#</a>
+                    </h2>
+                </div>
+                
+
+                <h3 id="3.1-现象学观察：失落之自由电荷工程-代码代号-█" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>3.1 现象学观察：失落之自由电荷工程（代码代号【█】）</span>
+                    <a href="#3.1-现象学观察：失落之自由电荷工程-代码代号-█" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">古代卷宗记录</strong>：前文明曾普遍利用被称为【█】（即自由电荷定向迁移）的物理能量点亮照明、运算数据并传输长程信息。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">实证断绝</strong>：第三纪早期掩体工程师的物理实验证实，导体两端无法维持稳态电动势，蓄电池瞬间自放电归零，闭合线圈切割磁感线无定向电流输出（电压计示数为 0V）。第四纪新人类社会已彻底丧失“电”的概念，视其为古代神话中的超自然代称。</li>
+</ul>
+
+                <h3 id="3.2-底层物理机制：以太介质对宏观自由电荷的“超耗散吞噬”" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>3.2 底层物理机制：以太介质对宏观自由电荷的“超耗散吞噬”</span>
+                    <a href="#3.2-底层物理机制：以太介质对宏观自由电荷的“超耗散吞噬”" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<p class="my-3 text-stone-700 dark:text-stone-300 leading-relaxed text-justify">根据帝国皇家科学院现行物理模型，以太介质对经典电磁学体系施加了底层的热力学解耦限制：</p>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">载流子简并耗散效应（Carrier Degenerate Dissipation）</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">弥散在介质环境中的以太粒子对非束缚自由电子呈现极高的共振吸收截面。</li>
+<li class="leading-relaxed">当导体内部受外电场驱使建立电荷偏聚（即微观电势差）时，周围以太场瞬间发生极化逆相干，在飞秒（$10^{-15}	ext{s}$）级别将宏观定向动能转化为无序的微观高频以太振动波，使宏观电荷定向流动无法形成。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">法拉第感应动能向以太冷光的辐射转换</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">切割磁力线过程中的机械功并未消失，而是因强电磁-以太耦合，感应能量被以太场全额吸收并以特定波长的微弱冷荧光（散逸性光子）形式向外辐射，阻断了动生电动势的积累。</li>
+</ul>
+
+                <h3 id="3.3-生物神经微观离子屏蔽机制-双分子脂质膜隔离" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>3.3 生物神经微观离子屏蔽机制（双分子脂质膜隔离）</span>
+                    <a href="#3.3-生物神经微观离子屏蔽机制-双分子脂质膜隔离" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">跨膜纳米级绝缘</strong>：生物体神经动作电位的传导依赖于神经细胞膜内外钠、钾、钙离子的瞬态跨膜转运，属于纳米级脂质环境下的电化学势能震荡，不存在宏观自由金属电子流动。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">分子屏障特性</strong>：磷脂双分子层与细胞表面水合壳层形成了天然的以太阻尼屏障，屏蔽了以太介质对微观离子流的超耗散效应，使得碳基生命的神经中枢与反射弧功能得以完整维系。</li>
+</ul>
+
+                <h3 id="3.4-以太工学核心：重装以太反应机-The-Reactor-与巨物化法则" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>3.4 以太工学核心：重装以太反应机（The Reactor）与巨物化法则</span>
+                    <a href="#3.4-以太工学核心：重装以太反应机-The-Reactor-与巨物化法则" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+
+                <h4 id="3.4.1-胶囊技术破译与现代工程妥协-2~3吨自重成因" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>3.4.1 胶囊技术破译与现代工程妥协（2~3吨自重成因）</span>
+                </h4>
+                
+
+<div class="my-6 overflow-x-auto">
+    <div class="table-caption mb-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-900 dark:text-amber-400 flex items-center gap-1.5">
+        <i data-lucide="gauge" class="w-3.5 h-3.5"></i> 附表 3.1：以太工学核心 · 反应机（The Reactor）四级工程规格与重装装备谱系
+    </div>
+    <table class="academic-table w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+            <tr class="bg-stone-200/80 dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-serif">
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">工程级别</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">设备自重</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">燃料消耗级</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">冷却与阻尼体系</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">典型战略装配平台</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200 dark:divide-stone-800 font-sans">
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">Ⅰ 型（要塞要塞级）</td>
+                <td class="py-2 px-3 font-mono">100 ~ 300 吨</td>
+                <td class="py-2 px-3">整块深红/亮金高纯结晶</td>
+                <td class="py-2 px-3">深层循环水热阻尼井、重型铅油复合套筒</td>
+                <td class="py-2 px-3">帝国边界永久陆基钢铁要塞、帝国皇家母港以太防御巨幕</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">Ⅱ 型（舰载主战级）</td>
+                <td class="py-2 px-3 font-mono">50 ~ 120 吨</td>
+                <td class="py-2 px-3">高纯度标准以太锭</td>
+                <td class="py-2 px-3">双循环冷凝海水换热器、多管蒸汽主轮机</td>
+                <td class="py-2 px-3">奥兰尼亚皇家万吨铁甲舰（穿越大洋核心死地的生存命脉）</td>
+            </tr>
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">Ⅲ 型（列车巡弋级）</td>
+                <td class="py-2 px-3 font-mono">15 ~ 40 吨</td>
+                <td class="py-2 px-3">工业级低纯原晶/解质块</td>
+                <td class="py-2 px-3">强制迎风强冷风冷排、双联重型飞轮储能器</td>
+                <td class="py-2 px-3">大陆军重装铁甲轨道列车（霍亨泰因东进战略的突击动脉）</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">Ⅳ 型（突击机甲级）</td>
+                <td class="py-2 px-3 font-mono">5 ~ 15 吨</td>
+                <td class="py-2 px-3">精细研磨以太压缩弹夹</td>
+                <td class="py-2 px-3">高压液压减震油箱、高频短时蒸汽减压阀</td>
+                <td class="py-2 px-3">陆战多足蒸汽机甲、重装突击破阵战车、攻城掘进机</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">技术断层与材料妥协</strong>：奥兰尼亚皇家工程学会破译【A-3 胶囊】时发现，前文明原版反应机依赖纳米微晶陶瓷与超导离子气隙实现小型化；但在宏观电磁死寂的第四纪，现代冶金学无法制造半导体传感器与电磁微泵，<strong class="font-semibold text-stone-900 dark:text-stone-100">工程师只能采用重型铸钢套筒、高厚度铅锑防辐射层与机械离心飞轮进行物理稳压</strong>。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">临界质量下限</strong>：为确保以太受控裂解不发生连锁自持爆炸，阻尼套筒与流体减压阀组的自重<strong class="font-semibold text-stone-900 dark:text-stone-100">不可低于 2~3 吨</strong>。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">载具底盘适配</strong>：2~3 吨的动力引擎包直接决定了陆军机动装甲平台必须是数十吨级的正规重型履带坦克；而更大吨位的反应机则直接驱动数百吨级的陆地装甲列车与数千吨级的远洋战列舰。</li>
+</ul>
+
+                <h4 id="3.4.2-终端转化法则-绝对不可分流" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>3.4.2 终端转化法则（绝对不可分流）</span>
+                </h4>
+                
+
+<div class="my-6 overflow-x-auto">
+    <div class="table-caption mb-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-900 dark:text-amber-400 flex items-center gap-1.5">
+        <i data-lucide="gauge" class="w-3.5 h-3.5"></i> 附表 3.1：以太工学核心 · 反应机（The Reactor）四级工程规格与重装装备谱系
+    </div>
+    <table class="academic-table w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+            <tr class="bg-stone-200/80 dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-serif">
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">工程级别</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">设备自重</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">燃料消耗级</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">冷却与阻尼体系</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">典型战略装配平台</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200 dark:divide-stone-800 font-sans">
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">Ⅰ 型（要塞要塞级）</td>
+                <td class="py-2 px-3 font-mono">100 ~ 300 吨</td>
+                <td class="py-2 px-3">整块深红/亮金高纯结晶</td>
+                <td class="py-2 px-3">深层循环水热阻尼井、重型铅油复合套筒</td>
+                <td class="py-2 px-3">帝国边界永久陆基钢铁要塞、帝国皇家母港以太防御巨幕</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">Ⅱ 型（舰载主战级）</td>
+                <td class="py-2 px-3 font-mono">50 ~ 120 吨</td>
+                <td class="py-2 px-3">高纯度标准以太锭</td>
+                <td class="py-2 px-3">双循环冷凝海水换热器、多管蒸汽主轮机</td>
+                <td class="py-2 px-3">奥兰尼亚皇家万吨铁甲舰（穿越大洋核心死地的生存命脉）</td>
+            </tr>
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">Ⅲ 型（列车巡弋级）</td>
+                <td class="py-2 px-3 font-mono">15 ~ 40 吨</td>
+                <td class="py-2 px-3">工业级低纯原晶/解质块</td>
+                <td class="py-2 px-3">强制迎风强冷风冷排、双联重型飞轮储能器</td>
+                <td class="py-2 px-3">大陆军重装铁甲轨道列车（霍亨泰因东进战略的突击动脉）</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">Ⅳ 型（突击机甲级）</td>
+                <td class="py-2 px-3 font-mono">5 ~ 15 吨</td>
+                <td class="py-2 px-3">精细研磨以太压缩弹夹</td>
+                <td class="py-2 px-3">高压液压减震油箱、高频短时蒸汽减压阀</td>
+                <td class="py-2 px-3">陆战多足蒸汽机甲、重装突击破阵战车、攻城掘进机</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<p class="my-3 text-stone-700 dark:text-stone-300 leading-relaxed text-justify">以太势能具有极高的非定域耗散性，无法通过长程管线进行微弱稳压分流。<strong class="font-semibold text-stone-900 dark:text-stone-100">任何以太做功必须在使用终端当场安设反应机直接转换为机械轴输出或过热高压蒸汽</strong>。这决定了民间城市无法铺设微型以太管线，平民照明取暖仍依赖煤气管网、煤炭及机械钟表，仅国家级枢纽才能矗立起重型反应机驱动的“以太弧光巨灯”。</p>
+
+                <h4 id="3.4.3-反应机燃料体系" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>3.4.3 反应机燃料体系</span>
+                </h4>
+                
+
+<div class="my-6 overflow-x-auto">
+    <div class="table-caption mb-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-900 dark:text-amber-400 flex items-center gap-1.5">
+        <i data-lucide="gauge" class="w-3.5 h-3.5"></i> 附表 3.1：以太工学核心 · 反应机（The Reactor）四级工程规格与重装装备谱系
+    </div>
+    <table class="academic-table w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+            <tr class="bg-stone-200/80 dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-serif">
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">工程级别</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">设备自重</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">燃料消耗级</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">冷却与阻尼体系</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">典型战略装配平台</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200 dark:divide-stone-800 font-sans">
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">Ⅰ 型（要塞要塞级）</td>
+                <td class="py-2 px-3 font-mono">100 ~ 300 吨</td>
+                <td class="py-2 px-3">整块深红/亮金高纯结晶</td>
+                <td class="py-2 px-3">深层循环水热阻尼井、重型铅油复合套筒</td>
+                <td class="py-2 px-3">帝国边界永久陆基钢铁要塞、帝国皇家母港以太防御巨幕</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">Ⅱ 型（舰载主战级）</td>
+                <td class="py-2 px-3 font-mono">50 ~ 120 吨</td>
+                <td class="py-2 px-3">高纯度标准以太锭</td>
+                <td class="py-2 px-3">双循环冷凝海水换热器、多管蒸汽主轮机</td>
+                <td class="py-2 px-3">奥兰尼亚皇家万吨铁甲舰（穿越大洋核心死地的生存命脉）</td>
+            </tr>
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">Ⅲ 型（列车巡弋级）</td>
+                <td class="py-2 px-3 font-mono">15 ~ 40 吨</td>
+                <td class="py-2 px-3">工业级低纯原晶/解质块</td>
+                <td class="py-2 px-3">强制迎风强冷风冷排、双联重型飞轮储能器</td>
+                <td class="py-2 px-3">大陆军重装铁甲轨道列车（霍亨泰因东进战略的突击动脉）</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">Ⅳ 型（突击机甲级）</td>
+                <td class="py-2 px-3 font-mono">5 ~ 15 吨</td>
+                <td class="py-2 px-3">精细研磨以太压缩弹夹</td>
+                <td class="py-2 px-3">高压液压减震油箱、高频短时蒸汽减压阀</td>
+                <td class="py-2 px-3">陆战多足蒸汽机甲、重装突击破阵战车、攻城掘进机</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">天然沉降晶矿（原晶）</strong>：在地质断裂深处受地幔高压沉降生成的天然固态以太结晶，杂质与挥发性较高；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">人工工业合成高纯晶锭</strong>：由维斯廷工学与帝国精炼厂标准生产的高纯度均质结晶燃料，反应曲线平缓，为军事装备标准配给品。</li>
+</ol>
+<hr class="my-8 border-t border-stone-200 dark:border-stone-800">
+
+                <div class="chapter-separator mt-16 mb-8 pt-8 border-t-2 border-stone-300 dark:border-stone-700">
+                    <div class="flex items-center gap-3 text-xs tracking-widest text-amber-800 dark:text-amber-400 font-mono uppercase mb-2">
+                        <span class="inline-block w-8 h-[1px] bg-amber-700/60 dark:bg-amber-400/60"></span>
+                        SECTION 04 // MONOGRAPH CHAPTER
+                    </div>
+                    <h2 id="四-物质与生态法则：以太-Aether-流体体系" class="text-2xl lg:text-3xl font-serif font-bold text-stone-900 dark:text-stone-100 flex items-center justify-between group">
+                        <span>四、 物质与生态法则：以太（Aether）流体体系</span>
+                        <a href="#四-物质与生态法则：以太-Aether-流体体系" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-lg transition-colors" title="章节永久链接">#</a>
+                    </h2>
+                </div>
+                
+
+                <h3 id="4.1-以太介质之物理本质与底层守恒律" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>4.1 以太介质之物理本质与底层守恒律</span>
+                    <a href="#4.1-以太介质之物理本质与底层守恒律" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<p class="my-3 text-stone-700 dark:text-stone-300 leading-relaxed text-justify">以太被现代物理学界统称为“第五基本介质”，遵循两大底层定律：</p>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">以太总通量守恒定律</strong>：在封闭的行星圈层系统中，游离态（气相环境场）、结合态（矿脉晶体）与活性态（生物代谢回路）的以太质量-能量总和恒定不变；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">以太熵增与耗散回归律</strong>：高浓度有序以太倾向于自发向低场强环境均匀扩散，驱动着行星级以太循环的更迭。</li>
+</ol>
+
+                <h3 id="4.2-以太场动力学：非经典连续流体场与地磁耦合层" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>4.2 以太场动力学：非经典连续流体场与地磁耦合层</span>
+                    <a href="#4.2-以太场动力学：非经典连续流体场与地磁耦合层" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">非经典连续流体特性</strong>：以太场既呈现介质质量的流体动力学响应（受地转偏向力影响形成全球以太气旋与深层大洋洋流），又具备非局域性的高维势能传递能力。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">高层地磁耦合保护层</strong>：行星地核磁场与近地外层以太场发生多极耦合，构成偏转恒星风与深空宇宙射线的行星级保护屏障。</li>
+</ul>
+
+                <h3 id="4.3-以太通量梯度体系-1---5-级环境场强分级法典" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>4.3 以太通量梯度体系（1 - 5 级环境场强分级法典）</span>
+                    <a href="#4.3-以太通量梯度体系-1---5-级环境场强分级法典" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<div class="table-container my-6 overflow-x-auto"><table class="academic-table w-full text-left text-sm border-collapse">
+<thead><tr class="border-b-2 border-stone-300 dark:border-stone-700 bg-stone-100/70 dark:bg-stone-800/80">
+<th class="py-2.5 px-3 font-semibold text-stone-900 dark:text-stone-100">场强等级</th>
+<th class="py-2.5 px-3 font-semibold text-stone-900 dark:text-stone-100">官方学术评定</th>
+<th class="py-2.5 px-3 font-semibold text-stone-900 dark:text-stone-100">物理与生态指标</th>
+<th class="py-2.5 px-3 font-semibold text-stone-900 dark:text-stone-100">人类工程与文明生存阈值</th>
+</tr></thead><tbody>
+<tr class="bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300"><strong class="font-semibold text-stone-900 dark:text-stone-100">Ⅰ 级</strong></td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300"><strong class="font-semibold text-stone-900 dark:text-stone-100">【安全基准】 (0.0~0.2 AE/m³)</strong></td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300">以太分子极度稀薄，经典氮氧气体主导。原生以太生物在此由于体内代谢衰竭而迅速窒息死亡。</td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300">人类核心农耕谷地、沿海低地聚落。凡人生理状态舒适，但无法进行以太工学导能。</td>
+</tr>
+<tr class="bg-stone-50/50 dark:bg-stone-800/40 border-b border-stone-200 dark:border-stone-800">
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300"><strong class="font-semibold text-stone-900 dark:text-stone-100">Ⅱ 级</strong></td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300"><strong class="font-semibold text-stone-900 dark:text-stone-100">【常态生息】 (0.2~0.8 AE/m³)</strong></td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300">存在低频游离以太流动，无生态病理毒性。绝大多数第四纪驯化动植物耐受良好。</td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300">人类主要工业城邦、要塞都市。工匠可稳定运行微型机械式以太稳压回路。</td>
+</tr>
+<tr class="bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300"><strong class="font-semibold text-stone-900 dark:text-stone-100">Ⅲ 级</strong></td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300"><strong class="font-semibold text-stone-900 dark:text-stone-100">【临界扰动】 (0.8~2.5 AE/m³)</strong></td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300"><strong class="font-semibold text-stone-900 dark:text-stone-100">以太原生生物与深渊种生存临界死线</strong>。暗室环境下可见微弱的绿色/蓝色以太辉光扰动。</td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300">边境拓殖要塞、采矿前哨。常人长期暴露可诱发轻度以太醉毒反应，为初阶超凡者常规作战区。</td>
+</tr>
+<tr class="bg-stone-50/50 dark:bg-stone-800/40 border-b border-stone-200 dark:border-stone-800">
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300"><strong class="font-semibold text-stone-900 dark:text-stone-100">Ⅳ 级</strong></td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300"><strong class="font-semibold text-stone-900 dark:text-stone-100">【高能饱和】 (2.5~8.0 AE/m³)</strong></td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300">以太浓雾笼罩，为高阶深渊物种生态区。<strong class="font-semibold text-stone-900 dark:text-stone-100">泰坦常态被动辐射场强约为 Ⅳ 级；大洋中心海域（Ocean Core）常年处于此区间</strong>。</td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300">凡人未防护暴露必发生严重基因突变与神经畸变；为皇家铁甲舰队巡航区与高纯晶矿采掘极地。</td>
+</tr>
+<tr class="bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300"><strong class="font-semibold text-stone-900 dark:text-stone-100">Ⅴ 级</strong></td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300"><strong class="font-semibold text-stone-900 dark:text-stone-100">【超临界禁区】 (>8.0 AE/m³)</strong></td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300">气相以太接近超临界或液化相变，测量仪器示数超限饱和。如灰岛火山核心、深海极渊断裂。</td>
+<td class="py-2 px-3 text-stone-700 dark:text-stone-300"><strong class="font-semibold text-stone-900 dark:text-stone-100">凡人肉身进入绝对必死之死地</strong>。各国法定的永久封锁禁区，唯有巅峰超凡者与深渊王座可涉足。</td>
+</tr>
+</tbody></table></div>
+<p class="my-3 text-stone-700 dark:text-stone-300 leading-relaxed text-justify">*(注：大陆屏障极险山脉深处，曾记录到反常的“Ⅵ级【██】”超常规场强奇点)*</p>
+
+                <h3 id="4.4-周期性天文扰动天象：宏观潮汐-局部微潮与“屏障低潮”" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>4.4 周期性天文扰动天象：宏观潮汐、局部微潮与“屏障低潮”</span>
+                    <a href="#4.4-周期性天文扰动天象：宏观潮汐-局部微潮与“屏障低潮”" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">“屏障低潮”（Barrier Low Tide）</strong>：三颗卫星公转产生的多极引力矢量在地表不断形成差分拉扯。当月相处于特定对立或重合角时，高层以太-地磁耦合层厚度瞬时骤减，深空以太通量垂直倾泻入低空，使地面局域场强突变性抬升。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">常态局部微潮汐（Local Micro-Tides）</strong>：地形凹陷（环形山、断裂峡谷）受局部地应力释放引发的短期场强微幅波动（维持数小时至数天），属第四纪常规天气现象。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">全球性宏观以太潮汐（Global Macro-Tides）</strong>：数百年来一次的行星级能量大爆发。全球以太场强整体抬高 1~2 个级别，原本安全的 Ⅰ~Ⅱ 级平原瞬间被推向 Ⅲ~Ⅳ 级，引发全域性深渊物种入侵。</li>
+</ol>
+<hr class="my-8 border-t border-stone-200 dark:border-stone-800">
+
+                <div class="chapter-separator mt-16 mb-8 pt-8 border-t-2 border-stone-300 dark:border-stone-700">
+                    <div class="flex items-center gap-3 text-xs tracking-widest text-amber-800 dark:text-amber-400 font-mono uppercase mb-2">
+                        <span class="inline-block w-8 h-[1px] bg-amber-700/60 dark:bg-amber-400/60"></span>
+                        SECTION 05 // MONOGRAPH CHAPTER
+                    </div>
+                    <h2 id="五-生命突变-巨构生态与高维概念实体" class="text-2xl lg:text-3xl font-serif font-bold text-stone-900 dark:text-stone-100 flex items-center justify-between group">
+                        <span>五、 生命突变、巨构生态与高维概念实体</span>
+                        <a href="#五-生命突变-巨构生态与高维概念实体" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-lg transition-colors" title="章节永久链接">#</a>
+                    </h2>
+                </div>
+                
+
+                <h3 id="5.1-内生以太巨构生物体-初生泰坦-Terrestrial-&-Aquatic-Titans" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>5.1 内生以太巨构生物体（初生泰坦 / Terrestrial & Aquatic Titans）</span>
+                    <a href="#5.1-内生以太巨构生物体-初生泰坦-Terrestrial-&-Aquatic-Titans" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">演化谱系</strong>：起源于第一纪大碰撞时潜入地核上地幔深处的原生古生物孢子，经数千万年高压原初以太能量浸润形成的由碳基生物演化而来的巨构生命。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">单一体属性</strong>：<strong class="font-semibold text-stone-900 dark:text-stone-100">泰坦不属于可繁殖的物种群落，每一尊均为不可复制的独立巨构单一体</strong>。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">生态辐射信标</strong>：本体周身常态维持 <strong class="font-semibold text-stone-900 dark:text-stone-100">Ⅳ 级【高能饱和】</strong> 的以太辐射外溢。当陆生山脉级泰坦或水生深海巨兽巡游至低场强区时，其携带的移动以太力场将直接摧毁当地的生态平衡。</li>
+</ul>
+
+                <h3 id="5.2-双极十四神-The-Fourteen-Psychoreactive-Attractor-States" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>5.2 双极十四神（The Fourteen Psychoreactive Attractor States）</span>
+                    <a href="#5.2-双极十四神-The-Fourteen-Psychoreactive-Attractor-States" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+
+                <h4 id="5.2.1-实体物理本质：心智以太相干凝聚态-非物质实体-与真伪神辩证" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>5.2.1 实体物理本质：心智以太相干凝聚态（非物质实体）与真伪神辩证</span>
+                </h4>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">非物质性</strong>：概念神明与碳基生物演化的泰坦截然不同，属于纯粹的高维意识形态精神拓扑体。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">介质心智感应性（Psychoreactivity）</strong>：以太介质具备与高度组织化脑神经电位及群体无意识发生共振耦联的物理属性。第四纪 1257 年第一次潮汐爆发后，全人类强烈的求生恐惧、复仇杀意与秩序渴求与暴涨的以太形成非线性强相干，坍缩凝结出 <strong class="font-semibold text-stone-900 dark:text-stone-100">十四位概念神明</strong>。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">伪神（Pseudo-Gods）与十四正神的相干本质辩证</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">伪神的阶级局限性</strong>：在宗教统一战争（1380 - 1440）中活跃的数百个伪神，本质上属于<strong class="font-semibold text-stone-900 dark:text-stone-100">个体阶级利益的自封偶像或低维寄生变异体</strong>（如 3 阶军阀自封天帝、畸变泰坦古树或局部以太气旋）。其相干场严重依附于个体生物肉体的存续或狭窄地域，个体死亡后相干力场即刻消解归零。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">十四正神（Canonical Attractors）的历史不可摧毁性</strong>：十四正神并非独立于人类的实体，而是人类物种在漫长进化与社会阶级演化中积淀的七大生存矛盾（愤怒/坚毅、暴食/节制、傲慢/公理、色欲/纯洁、贪婪/慷慨、怠惰/勤勉、嫉妒/仁爱）在以太场中投射出的<strong class="font-semibold text-stone-900 dark:text-stone-100">永恒几何吸引子</strong>。无论个体教主或凡世信徒如何凋亡，只要人类社会继续存在阶级冲突、战争、饥荒与对美的渴望，十四正神的高维引力就永恒稳固。宗教统一战争的本质，是用客观宇宙心智法则对脆弱主观封建偶像的全面历史淘汰。</li>
+</ul>
+
+                <h4 id="5.2.2-拓扑体系：七宗罪与七美德对偶相干完整矩阵-七大对偶轴" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>5.2.2 拓扑体系：七宗罪与七美德对偶相干完整矩阵（七大对偶轴）</span>
+                </h4>
+                
+
+<div class="my-6 overflow-x-auto">
+    <div class="table-caption mb-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-900 dark:text-amber-400 flex items-center gap-1.5">
+        <i data-lucide="scale" class="w-3.5 h-3.5"></i> 附表 5.1：双极十四神（七宗罪与七美德）概念对偶相干完整矩阵（七大对偶轴）
+    </div>
+    <table class="academic-table w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+            <tr class="bg-stone-200/80 dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-serif">
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">对偶轴</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">原罪序列（负面极端极值）</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">美德序列（正面极端极值）</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">先行显化神明档案</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">现世核心织者与势力</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200 dark:divide-stone-800 font-sans">
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-mono text-center font-bold">轴 01</td>
+                <td class="py-2 px-3"><strong class="text-red-800 dark:text-red-400">愤怒 (Wrath)</strong><br><span class="text-[11px] text-stone-500">杀戮、复仇、战火扩增</span></td>
+                <td class="py-2 px-3"><strong class="text-sky-800 dark:text-sky-400">坚毅/宽恕 (Fortitude)</strong><br><span class="text-[11px] text-stone-500">绝境坚守、化解世仇</span></td>
+                <td class="py-2 px-3 font-semibold">【万军之尊·天命颁主】康斯坦丁</td>
+                <td class="py-2 px-3"><strong>希尔维娅 · 冯 · 艾森巴赫</strong><br><span class="text-xs text-stone-500">「征服」的织者 / 瑞德皇家王冠骑士团</span></td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-mono text-center font-bold">轴 02</td>
+                <td class="py-2 px-3"><strong class="text-red-800 dark:text-red-400">暴食 (Gluttony)</strong><br><span class="text-[11px] text-stone-500">恶性增殖、无尽吞噬</span></td>
+                <td class="py-2 px-3"><strong class="text-sky-800 dark:text-sky-400">节制/循环 (Temperance)</strong><br><span class="text-[11px] text-stone-500">身心平衡、潮汐律动</span></td>
+                <td class="py-2 px-3 font-semibold">【不死的圣树·生命源泉】繁茂/丰饶<br>【深海巡音·万潮之引】佩拉吉亚</td>
+                <td class="py-2 px-3"><strong>尤菲米娅 · 圣 · 克莱尔</strong>（记忆）<br><strong>汐安娜</strong>（潮汐与深海残响）</td>
+            </tr>
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-mono text-center font-bold">轴 03</td>
+                <td class="py-2 px-3"><strong class="text-red-800 dark:text-red-400">傲慢 (Pride)</strong><br><span class="text-[11px] text-stone-500">绝对极权、技术狂妄</span></td>
+                <td class="py-2 px-3"><strong class="text-sky-800 dark:text-sky-400">秩序/公义 (Order/Justice)</strong><br><span class="text-[11px] text-stone-500">客观法典、公理铁幕</span></td>
+                <td class="py-2 px-3 font-semibold">【公正之铁幕·执律司典】席薇蒂亚</td>
+                <td class="py-2 px-3"><strong>伊洛薇恩 · 梅尔维尔 · 斯图亚特</strong><br><span class="text-xs text-stone-500">「秩序与公义」织者 / 非常规事务署</span></td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-mono text-center font-bold">轴 04</td>
+                <td class="py-2 px-3"><strong class="text-red-800 dark:text-red-400">色欲 (Lust)</strong><br><span class="text-[11px] text-stone-500">肉体欢愉、狂乱畸繁</span></td>
+                <td class="py-2 px-3"><strong class="text-sky-800 dark:text-sky-400">纯洁/无瑕 (Chastity)</strong><br><span class="text-[11px] text-stone-500">绝尘定格、抗拒衰竭</span></td>
+                <td class="py-2 px-3 font-semibold">【永驻之镜·绝尘无瑕】阿格莱亚</td>
+                <td class="py-2 px-3"><strong>伊莎贝拉 · 洛丽华 · 爱芮丝</strong><br><span class="text-xs text-stone-500">「无瑕」织者 / 纯美鸢尾花公主</span></td>
+            </tr>
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-mono text-center font-bold">轴 05</td>
+                <td class="py-2 px-3"><strong class="text-stone-700 dark:text-stone-300">贪婪 (Greed)</strong><br><span class="text-[11px] text-stone-500">资本垄断、资源鲸吞</span></td>
+                <td class="py-2 px-3"><strong class="text-stone-700 dark:text-stone-300">慷慨 (Charity)</strong><br><span class="text-[11px] text-stone-500">无私献纳、资源共享</span></td>
+                <td class="py-2 px-3 text-stone-400 italic">假说实体：【黄金锁钥】 / 【白银冠冕】</td>
+                <td class="py-2 px-3 text-stone-400 italic">待定（商业行会与救济修道院）</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-mono text-center font-bold">轴 06</td>
+                <td class="py-2 px-3"><strong class="text-stone-700 dark:text-stone-300">怠惰 (Sloth)</strong><br><span class="text-[11px] text-stone-500">精神致幻、绝对麻木</span></td>
+                <td class="py-2 px-3"><strong class="text-stone-700 dark:text-stone-300">勤勉 (Diligence)</strong><br><span class="text-[11px] text-stone-500">机械深耕、工业不辍</span></td>
+                <td class="py-2 px-3 text-stone-400 italic">假说实体：【沉眠之壑】 / 【万机铸手】</td>
+                <td class="py-2 px-3 text-stone-400 italic">待定（以太醉梦教团与重工工匠）</td>
+            </tr>
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-mono text-center font-bold">轴 07</td>
+                <td class="py-2 px-3"><strong class="text-stone-700 dark:text-stone-300">嫉妒 (Envy)</strong><br><span class="text-[11px] text-stone-500">零和博弈、间谍阴谋</span></td>
+                <td class="py-2 px-3"><strong class="text-stone-700 dark:text-stone-300">仁爱 (Kindness)</strong><br><span class="text-[11px] text-stone-500">博爱众生、无差别宽恕</span></td>
+                <td class="py-2 px-3 text-stone-400 italic">假说实体：【千面影渊】 / 【微光织茧】</td>
+                <td class="py-2 px-3 text-stone-400 italic">待定（帝国密谍网与博爱救世修会）</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<p class="my-3 text-stone-700 dark:text-stone-300 leading-relaxed text-justify">十四位实体分别映射人类心理与社会哲学结构的极值对偶相，构成完整的相干拓扑矩阵：</p>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第一轴【冲突与守护】</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">负面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">愤怒（Wrath）</strong> —— 杀戮、复仇、战火扩增。先行显化：<strong class="font-semibold text-stone-900 dark:text-stone-100">【万军之尊 · 天命颁主】康斯坦丁</strong>（织者：希尔维娅）。</li>
+<li class="leading-relaxed">正面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">坚毅/宽恕（Fortitude/Patience）</strong> —— 绝境坚守、化解世仇、不屈忍耐。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第二轴【增殖与律动】</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">负面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">暴食（Gluttony）</strong> —— 恶性增殖、无尽吞噬、同腐畸变。先行显化：<strong class="font-semibold text-stone-900 dark:text-stone-100">【不死的圣树 · 生命源泉】繁茂 / 丰饶</strong>（织者：尤菲米娅）。</li>
+<li class="leading-relaxed">正面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">节制/循环（Temperance/Cycles）</strong> —— 周期律动、溯梦归宿、万物流转。先行显化：<strong class="font-semibold text-stone-900 dark:text-stone-100">【深海巡音 · 万潮之引】佩拉吉亚</strong>（织者：汐安娜）。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第三轴【阶序与公理】</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">负面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">傲慢（Pride）</strong> —— 绝对统治、技术狂妄、无情阶序。</li>
+<li class="leading-relaxed">正面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">秩序/公义（Order/Justice）</strong> —— 客观法典、规则修补、契约铁幕。先行显化：<strong class="font-semibold text-stone-900 dark:text-stone-100">【公正之铁幕 · 执律司典】席薇蒂亚</strong>（织者：伊洛薇恩）。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第四轴【繁衍与绝尘】</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">负面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">色欲（Lust）</strong> —— 盲目狂乱繁衍、肉体欢愉、基因扭曲扩增。</li>
+<li class="leading-relaxed">正面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">纯洁/无瑕（Chastity/Flawlessness）</strong> —— 绝尘定格、抗拒衰变、时间晶化。先行显化：<strong class="font-semibold text-stone-900 dark:text-stone-100">【永驻之镜 · 绝尘无瑕】阿格莱亚</strong>（织者：伊莎贝拉）。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第五轴【占有与奉献】</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">负面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">贪婪（Greed）</strong> —— 资本垄断、资源鲸吞、遗物掠夺。假说实体：【黄金锁钥】。</li>
+<li class="leading-relaxed">正面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">慷慨（Charity）</strong> —— 无私献纳、资源公有、庇护弱小。假说实体：【白银冠冕】。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第六轴【沉沦与进取】</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">负面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">怠惰（Sloth）</strong> —— 精神致幻、绝对麻木、深海醉梦。假说实体：【沉眠之壑】。</li>
+<li class="leading-relaxed">正面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">勤勉（Diligence）</strong> —— 工业深耕、机械筑城、理性进取。假说实体：【万机铸手】。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第七轴【博弈与慈悲】</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">负面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">嫉妒（Envy）</strong> —— 零和博弈、间谍阴谋、阶级仇恨。假说实体：【千面影渊】。</li>
+<li class="leading-relaxed">正面极值：<strong class="font-semibold text-stone-900 dark:text-stone-100">仁爱（Kindness）</strong> —— 博爱众生、疗愈创伤、无差别宽恕。假说实体：【微光织茧】。</li>
+</ul>
+
+                <h4 id="5.2.3-环境相干性：负面意识形态在以太环境中的谐振优势" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>5.2.3 环境相干性：负面意识形态在以太环境中的谐振优势</span>
+                </h4>
+                
+<p class="my-3 text-stone-700 dark:text-stone-300 leading-relaxed text-justify">在物理实测中，人类处于狂怒、杀意或恐惧等极端负面应激状态时，大脑神经系统释放的脉冲振幅烈度极高，能够瞬间与活跃的以太形成超强谐振；而美德特质（克制、宽恕）所激发的神经波动较为内敛温和，在狂暴的高能以太环境中显现出较高的相干阻尼，导致负面神在现世环境中展现出更迅猛的活性。</p>
+
+                <h4 id="5.2.4-内部认知侵蚀：高阶同化机制-以“愤怒”命途为例" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>5.2.4 内部认知侵蚀：高阶同化机制（以“愤怒”命途为例）</span>
+                </h4>
+                
+<p class="my-3 text-stone-700 dark:text-stone-300 leading-relaxed text-justify">神明的真正战略威胁存在于人类社会的大后方核心层。当执政君主或战略指挥官的意志偏向极端战争动员时，其神经系统将与“愤怒”概念产生跨空间锚定。当事人感官敏锐、精力充沛，坚信自身为历史决断者，实质已被以太介质深度侵蚀；当侵蚀突破临界点时，其大脑皮层彻底以太化，沦为无理性的杀戮具象体，从内部瓦解帝国治理网络。为此，帝国设立了专职的审查机关（如奥兰尼亚理智监察院）。</p>
+
+                <h4 id="5.2.5-现世已知五大概念实体测绘档案-先行显化态" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>5.2.5 现世已知五大概念实体测绘档案（先行显化态）</span>
+                </h4>
+                
+
+                    <div class="god-entry-header mt-8 mb-4 p-3 bg-stone-100/80 dark:bg-stone-800/60 rounded-md border-l-4 border-amber-600 dark:border-amber-500">
+                        <div class="text-xs uppercase tracking-widest text-amber-700 dark:text-amber-400 font-mono mb-1">DEITY DOSSIER // 概念神明档案</div>
+                        <h5 id="1.-万军之尊-天命颁主-康斯坦丁-Constantine" class="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">1. 【万军之尊 · 天命颁主】康斯坦丁（Constantine）</h5>
+                    </div>
+                    
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">概念锚定</strong>：<strong class="font-semibold text-stone-900 dark:text-stone-100">愤怒（Wrath）</strong> / 征服与纷争命途（对应织者：希尔维娅 · 冯 · 艾森巴赫）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">物理权柄</strong>：<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">毁灭</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">征服</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">恐惧</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">血战</code></li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">圣言与形而上学箴言</strong>：</li>
+</ul>
+
+                <div class="academic-callout sacred-epigram my-6">
+                    <div class="callout-badge"><i data-lucide="sparkles" class="w-4 h-4 inline-block mr-1"></i> 概念实体圣言与形而上学箴言</div>
+                    <blockquote class="italic text-slate-800 dark:text-stone-200 font-serif leading-relaxed pl-4 border-l-2 border-amber-500/60 my-2">
+                        “因为战争不止，祂便不止。<br>因为血不流干，祂便不饥。<br>因为恐惧不散，祂便不眠。<br>祂赐下的不是胜利，是<strong class="font-semibold text-stone-900 dark:text-stone-100">下一场战争的理由</strong>。”
+                    </blockquote>
+                </div>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">现世表征与同化代价</strong>：好战的军国主义者易步入其命途。其神力所催生的胜利往往播撒更深重的毁灭种子，织者最终易沦为嗜战的无血杀戮傀儡。</li>
+</ul>
+
+                    <div class="god-entry-header mt-8 mb-4 p-3 bg-stone-100/80 dark:bg-stone-800/60 rounded-md border-l-4 border-amber-600 dark:border-amber-500">
+                        <div class="text-xs uppercase tracking-widest text-amber-700 dark:text-amber-400 font-mono mb-1">DEITY DOSSIER // 概念神明档案</div>
+                        <h5 id="2.-不死的圣树-生命源泉-繁茂-丰饶-Abundance" class="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">2. 【不死的圣树 · 生命源泉】繁茂 / 丰饶（Abundance）</h5>
+                    </div>
+                    
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">概念锚定</strong>：<strong class="font-semibold text-stone-900 dark:text-stone-100">暴食与畸变增殖（Gluttony / Proliferation）</strong> / 繁衍与同腐命途（对应织者：尤菲米娅 · 圣 · 克莱尔）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">物理权柄</strong>：<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">丰饶</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">诞生</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">记忆</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">同腐</code></li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">圣言与形而上学箴言</strong>：</li>
+</ul>
+
+                <div class="academic-callout sacred-epigram my-6">
+                    <div class="callout-badge"><i data-lucide="sparkles" class="w-4 h-4 inline-block mr-1"></i> 概念实体圣言与形而上学箴言</div>
+                    <blockquote class="italic text-slate-800 dark:text-stone-200 font-serif leading-relaxed pl-4 border-l-2 border-amber-500/60 my-2">
+                        “祂没有诞生。没有第一声啼哭，没有破土时的那一抹嫩绿。那些都是信徒们后来编造的温暖故事，为了让自己的祈祷有个柔软的去处。<br>在世界还未被称作风与土的年代，在虚空还未学会如何颤抖的时候，祂的起始，是向所见一切的扩增。<br>没有目的，没有终点，只是不断地、不断地、不断地……<strong class="font-semibold text-stone-900 dark:text-stone-100">多一个</strong>。<br>祂<strong class="font-semibold text-stone-900 dark:text-stone-100">不承认死亡</strong>。细胞会分裂，组织会增生，肿瘤会转移，但没有任何东西会真正消失。这就是祂的‘不死’。”
+                    </blockquote>
+                </div>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">现世表征与同化代价</strong>：追求长生与组织再生的终点，过度谐振导致机体细胞不可逆恶性增殖与肉体同腐畸变。</li>
+</ul>
+
+                    <div class="god-entry-header mt-8 mb-4 p-3 bg-stone-100/80 dark:bg-stone-800/60 rounded-md border-l-4 border-amber-600 dark:border-amber-500">
+                        <div class="text-xs uppercase tracking-widest text-amber-700 dark:text-amber-400 font-mono mb-1">DEITY DOSSIER // 概念神明档案</div>
+                        <h5 id="3.-公正之铁幕-执律司典-席薇蒂亚-Silvidia" class="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">3. 【公正之铁幕 · 执律司典】席薇蒂亚（Silvidia）</h5>
+                    </div>
+                    
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">概念锚定</strong>：<strong class="font-semibold text-stone-900 dark:text-stone-100">秩序与客观司典（Order / Justice）</strong> / 律法与司典命途（对应织者：伊洛薇恩 · 梅尔维尔 · 斯图亚特）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">物理权柄</strong>：<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">秩序</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">正义</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">公平</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">律法</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">统治</code></li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">现世世俗载体</strong>：法典评议会、最高法院、律师协会</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">圣言与形而上学箴言</strong>：</li>
+</ul>
+
+                <div class="academic-callout sacred-epigram my-6">
+                    <div class="callout-badge"><i data-lucide="sparkles" class="w-4 h-4 inline-block mr-1"></i> 概念实体圣言与形而上学箴言</div>
+                    <blockquote class="italic text-slate-800 dark:text-stone-200 font-serif leading-relaxed pl-4 border-l-2 border-amber-500/60 my-2">
+                        “无始，无终的正义。无言，无辜的罪恶。<br>一切源自众生对秩序的渴望，使初始的规则从虚无中凝聚、苏醒、成形。<br>祂带来审判诸罪邪恶的权力，带走所有的不公。<br>只是……<strong class="font-semibold text-stone-900 dark:text-stone-100">祂说的正义，就一定是正义吗？</strong>”
+                    </blockquote>
+                </div>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">现世表征与同化代价</strong>：守序城邦的司法图腾。深陷其命途者，同理心与人性温情逐渐剥离，最终蜕化为毫无怜悯、冷酷执行概念法条的非人铁幕。</li>
+</ul>
+
+                    <div class="god-entry-header mt-8 mb-4 p-3 bg-stone-100/80 dark:bg-stone-800/60 rounded-md border-l-4 border-amber-600 dark:border-amber-500">
+                        <div class="text-xs uppercase tracking-widest text-amber-700 dark:text-amber-400 font-mono mb-1">DEITY DOSSIER // 概念神明档案</div>
+                        <h5 id="4.-深海巡音-万潮之引-佩拉吉亚-Pelagia" class="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">4. 【深海巡音 · 万潮之引】佩拉吉亚（Pelagia）</h5>
+                    </div>
+                    
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">概念锚定</strong>：<strong class="font-semibold text-stone-900 dark:text-stone-100">节制与潮汐流转（Temperance / Cycles）</strong> / 溯梦与潮涌命途（对应织者：汐安娜）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">物理权柄</strong>：<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">潮汐</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">循环</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">溯梦</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">淹没</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">归宿</code></li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">现世表征群体</strong>：大洋深水水手、听潮隐士</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">圣言与形而上学箴言</strong>：</li>
+</ul>
+
+                <div class="academic-callout sacred-epigram my-6">
+                    <div class="callout-badge"><i data-lucide="sparkles" class="w-4 h-4 inline-block mr-1"></i> 概念实体圣言与形而上学箴言</div>
+                    <blockquote class="italic text-slate-800 dark:text-stone-200 font-serif leading-relaxed pl-4 border-l-2 border-amber-500/60 my-2">
+                        “浪潮涌来，不是为了淹没大地，而是为了寻找失落的骨骸。<br>浪潮退去，不是为了归于虚无，而是为了带走凡人的足迹。<br>祂没有起点，因为海水从未干涸；祂不设终点，因为潮声永在远方。<br>祂在每一个涨落之间低语着那个名字——<br>不是为了让你回头，而是告诉你：<strong class="font-semibold text-stone-900 dark:text-stone-100">凡海水流经之处，皆是归途。</strong>”
+                    </blockquote>
+                </div>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">现世表征与同化代价</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">织者权能</strong>：可调控环境以太场强的振荡频率，唤起高能以太潮涌或制造以太衰减真空，更能溯游以太波读取深海古老残响。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">同化代价</strong>：记忆被浪潮抚平剥落，情感趋于绝对空灵，肉体最终发生纯净以太流质化，永恒沉入大洋极渊。</li>
+</ul>
+
+                    <div class="god-entry-header mt-8 mb-4 p-3 bg-stone-100/80 dark:bg-stone-800/60 rounded-md border-l-4 border-amber-600 dark:border-amber-500">
+                        <div class="text-xs uppercase tracking-widest text-amber-700 dark:text-amber-400 font-mono mb-1">DEITY DOSSIER // 概念神明档案</div>
+                        <h5 id="5.-永驻之镜-绝尘无瑕-阿格莱亚-Aglaia" class="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">5. 【永驻之镜 · 绝尘无瑕】阿格莱亚（Aglaia）</h5>
+                    </div>
+                    
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">概念锚定</strong>：<strong class="font-semibold text-stone-900 dark:text-stone-100">纯洁与极致审美（Chastity / Flawlessness）</strong> / 绝尘与定格命途（对应织者：伊莎贝拉 · 洛丽华 · 爱芮丝）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">物理权柄</strong>：<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">无瑕</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">纯美</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">定格</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">涤净</code>、<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">抗拒凋零</code></li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">现世表征群体</strong>：奥兰尼亚宫廷贵族、顶级艺术家、绝尘礼拜所</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">圣言与形而上学箴言</strong>：</li>
+</ul>
+
+                <div class="academic-callout sacred-epigram my-6">
+                    <div class="callout-badge"><i data-lucide="sparkles" class="w-4 h-4 inline-block mr-1"></i> 概念实体圣言与形而上学箴言</div>
+                    <blockquote class="italic text-slate-800 dark:text-stone-200 font-serif leading-relaxed pl-4 border-l-2 border-amber-500/60 my-2">
+                        “世界满目疮痍，因为时间是最大的窃贼。<br>祂剥夺鲜花的颜色，在无瑕的美玉上凿刻裂纹，让高尚的心灵染上尘埃。<br>凡人祈求永恒，却又屈从于衰亡。<br>惟有‘极致的美’，能在音符落下的刹那，令神明屏息。<br>祂不容许任何污浊，不原谅一丝残缺——<br><strong class="font-semibold text-stone-900 dark:text-stone-100">若这世界注定走向溃烂，那就将最完美的一刻，永远凝固于水晶之中。</strong>”
+                    </blockquote>
+                </div>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">现世表征与同化代价</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">织者权能</strong>：在领域内强制暂停伤口恶化、材料疲劳与辐射污染，甚至微观重塑裂纹。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">同化代价</strong>：发展出极端病态的心智洁癖，无法容忍现实妥协。机体逐渐发生不可逆的“以太琉璃化”，血液凝固为透亮纯晶，最终成为失去体温与生机的永恒水晶雕塑。</li>
+</ul>
+
+                <h3 id="5.3-深渊种-Abyssal-Breeds-：高能辐射畸变种与复苏古生物" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>5.3 深渊种（Abyssal Breeds）：高能辐射畸变种与复苏古生物</span>
+                    <a href="#5.3-深渊种-Abyssal-Breeds-：高能辐射畸变种与复苏古生物" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">组成谱系</strong>：</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">第一纪复苏古兽</strong>：随彗星撞击碎片及两极融化冰川复苏的远古生物群落；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">次生辐射异化种</strong>：在 Ⅲ 级以上场强长期冲刷下，基因结构发生恶性突变的次生野生生物。</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">入侵规律</strong>：平时受场强适配限制蛰伏于高场强区，潮汐期间随场强抬升大举跨过死线入侵人类城邦。</li>
+</ul>
+
+                <h3 id="5.4-人类生理演化：中低场强耐受基因筛选" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>5.4 人类生理演化：中低场强耐受基因筛选</span>
+                    <a href="#5.4-人类生理演化：中低场强耐受基因筛选" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<p class="my-3 text-stone-700 dark:text-stone-300 leading-relaxed text-justify">地表幸存人类历经第四纪一千多年的淘汰，体细胞中以太受体结构发生突变，对 Ⅰ~Ⅱ 级场强具备完全生理适应，为重构农业与工业体系提供了生理基底。</p>
+
+                <h3 id="5.5-超凡生理学与操作者阶位：双轨起源-能级跃迁与“织者”" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>5.5 超凡生理学与操作者阶位：双轨起源、能级跃迁与“织者”</span>
+                    <a href="#5.5-超凡生理学与操作者阶位：双轨起源-能级跃迁与“织者”" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+
+                <h4 id="5.5.1-超凡双轨起源与魔药学机制" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>5.5.1 超凡双轨起源与魔药学机制</span>
+                </h4>
+                
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">先天适格者</strong>：基因突变具备天然高效的以太离子膜转运蛋白，耐受极值高，异化率低；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">药理适格者（魔药超凡者）</strong>：通过口服中高场强动植物组织提取物（以太魔药），人工搭建体内以太代谢网络，为帝国陆海军批量装备的核心路径。维斯廷大学的超凡魔药学奠定了各军团规范化生产超凡军士的工业体系。</li>
+</ol>
+
+                <h4 id="5.5.2-三阶以太引导质变分水岭与阶级政治意义" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>5.5.2 三阶以太引导质变分水岭与阶级政治意义</span>
+                </h4>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">一至二阶（肉体受制级 / 猎巫时期的被剥削阶层）</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">生理局限</strong>：局限于肌纤维密实度、局部神经传导加速及体表角质化等微观强化，无法主动调动外部游离以太。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">阶级意义</strong>：其物理本质依然为常规碳基生物，面对密集冷兵器军阵、重弩攒射、神经毒剂与人数压制处于绝对劣势。这是中世纪世俗统治阶级得以发动近半个世纪“大猎巫”、对初生平民超凡者施加血腥阶级清洗的物质前提。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">三阶（宏观斥力场与战术破壁级 / 阶级议价权的建立）</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">物理质变</strong>：体内以太拓扑回路与外部游离以太场达成宏观共振。关键标志为构筑“抗弹斥力屏障”、以太激波外放与概念雏形引动。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">阶级意义</strong>：常规冷兵器集群与凡人士兵在 3 阶强者面前彻底失去威慑力，能以单兵力量瘫痪封建城堡与正规军团。这是终结“大猎巫”、迫使世俗王权撕毁清洗令并坐上谈判桌达成阶级妥协的历史转折分水岭。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">四至五阶（战略威慑级）</strong>：</li>
+<li class="leading-relaxed">可长时期深入 Ⅳ~Ⅴ 级极端死地，具备单兵摧毁集团军先锋或重甲巡洋舰的战略威慑价值。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">织者（概念命途与现实规则编织级）</strong>：</li>
+<li class="leading-relaxed">跨越物理能量搬运，以人类至高意志与高维神明概念直接相干，能够在现实物理世界中编织概念级的规则约束。</li>
+</ul>
+
+                <h4 id="5.5.3-病理逆转：以太魔物化-Aberrant-Degradation" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>5.5.3 病理逆转：以太魔物化（Aberrant Degradation）</span>
+                </h4>
+                
+<p class="my-3 text-stone-700 dark:text-stone-300 leading-relaxed text-justify">任何超凡者承载通量均有上限，超能透支或误入高阶场强区将引发急性以太醉毒，随后表皮骨化鳞片化，大脑理性中枢坏死，退化为无理性的杀戮魔物。</p>
+
+                <h4 id="5.5.4-终极意志跃迁：神的瞥见与高维织者-The-Weavers" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>5.5.4 终极意志跃迁：神的瞥见与高维织者（The Weavers）</span>
+                </h4>
+                
+<p class="my-3 text-stone-700 dark:text-stone-300 leading-relaxed text-justify">当超凡者的精神信念、执念或哲学认知突破临界阈值时，与高维概念实体发生相干注视（“瞥见”），获准踏入其神性“命途”。普通超凡者仅是外界能量的“搬运工”，而织者以意志为经纬，能够在现实物理世界中编织概念级的规则约束。</p>
+
+                <h4 id="5.5.5-现世六大核心织者实证档案与地缘轨迹" class="text-base font-serif font-bold text-amber-900 dark:text-amber-400 mt-6 mb-3 flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-amber-600/70"></span>
+                    <span>5.5.5 现世六大核心织者实证档案与地缘轨迹</span>
+                </h4>
+                
+
+                    <div class="weaver-entry-header mt-8 mb-4 p-3 bg-stone-100/80 dark:bg-stone-800/60 rounded-md border-l-4 border-sky-600 dark:border-sky-500">
+                        <div class="text-xs uppercase tracking-widest text-sky-800 dark:text-sky-400 font-mono mb-1">WEAVER DOSSIER // 现世核心织者实证档案</div>
+                        <h5 id="1.-伊洛薇恩-梅尔维尔-斯图亚特-Elowen-Melville-Stuart" class="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">1. 伊洛薇恩 · 梅尔维尔 · 斯图亚特（Elowen Melville Stuart）</h5>
+                    </div>
+                    
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">代号与头衔</strong>：吾之所言即为正义 / 「秩序」与「公义」的织者</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">组织归属</strong>：「第三意见」律师事务所 / 奥兰尼亚非常规事务署（司法特别顾问）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">概念锚定神明</strong>：【公正之铁幕 · 执律司典】席薇蒂亚</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">实证测绘记录</strong>：出身奥兰尼亚法学世家斯图亚特家族。在司法审判中突破人类情绪偏见，以铁律为唯一天平，其织者领域能当场强制令领域内物理开火与暴力攻击“违宪失效”。因不体谅贵族阶层声誉与政府机密事务，成为帝国司法建制中既被倚重又被敬畏的无情修补者。</li>
+</ul>
+
+                    <div class="weaver-entry-header mt-8 mb-4 p-3 bg-stone-100/80 dark:bg-stone-800/60 rounded-md border-l-4 border-sky-600 dark:border-sky-500">
+                        <div class="text-xs uppercase tracking-widest text-sky-800 dark:text-sky-400 font-mono mb-1">WEAVER DOSSIER // 现世核心织者实证档案</div>
+                        <h5 id="2.-希尔维娅-冯-艾森巴赫-Silvia-von-Eisenbach" class="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">2. 希尔维娅 · 冯 · 艾森巴赫（Silvia von Eisenbach）</h5>
+                    </div>
+                    
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">代号与头衔</strong>：不凋的蓝翎 / 「征服」的织者</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">组织归属</strong>：瑞德皇家王冠骑士团（Raid Royal Crown Knights）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">概念锚定神明</strong>：【万军之尊 · 天命颁主】康斯坦丁（纷争与征服神谕）</li>
+<li class="leading-relaxed">实证测绘记录：希尔维娅是霍亨泰因帝国人，隶属瑞德皇家王冠骑士团。获赐康斯坦丁的「征服」权柄，以剑锋拓展家族疆界，为帝国作战；其织者战技令随行骑士免疫恐惧与创痛，将战意化为破甲剑芒。</li>
+</ul>
+
+                    <div class="weaver-entry-header mt-8 mb-4 p-3 bg-stone-100/80 dark:bg-stone-800/60 rounded-md border-l-4 border-sky-600 dark:border-sky-500">
+                        <div class="text-xs uppercase tracking-widest text-sky-800 dark:text-sky-400 font-mono mb-1">WEAVER DOSSIER // 现世核心织者实证档案</div>
+                        <h5 id="3.-尤菲米娅-圣-克莱尔-Euphemia-St.-Claire" class="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">3. 尤菲米娅 · 圣 · 克莱尔（Euphemia St. Claire）</h5>
+                    </div>
+                    
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">代号与头衔</strong>：咏唱繁花颂歌 / 「记忆」的织者</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">组织归属</strong>：「不凋花庭」（The Undying Blossom Garden）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">概念锚定神明</strong>：【不死的圣树 · 生命源泉】繁茂 / 丰饶（Abundance）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">实证测绘记录</strong>：外表呈现二十岁出头的温和少女形态，常年守望不凋花庭。信徒与修士无人知晓其何时到来，“她好像一直都在”。其织者权柄并非寻常肉体催生，而是调动丰饶神权中深层的<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">记忆</code>与<code class="px-1.5 py-0.5 text-xs font-mono bg-stone-200/70 dark:bg-stone-800 text-stone-800 dark:text-amber-300 rounded border border-stone-300 dark:border-stone-700">同腐</code>概念——通过温柔地模糊、平复凡人遭受以太侵蚀时的惨烈记忆，阻断以太醉毒演变为魔物化的心理诱因。其常言“毕竟记忆……都会模糊”，是背负着漫长年代记忆侵蚀的悲悯守望者。</li>
+</ul>
+
+                    <div class="weaver-entry-header mt-8 mb-4 p-3 bg-stone-100/80 dark:bg-stone-800/60 rounded-md border-l-4 border-sky-600 dark:border-sky-500">
+                        <div class="text-xs uppercase tracking-widest text-sky-800 dark:text-sky-400 font-mono mb-1">WEAVER DOSSIER // 现世核心织者实证档案</div>
+                        <h5 id="4.-汐安娜-Xiana" class="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">4. 汐安娜（Xiana）</h5>
+                    </div>
+                    
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">代号与头衔</strong>：溯梦的潮音 / 「潮汐」的织者</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">组织归属</strong>：无所属（独立游历态）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">概念锚定神明</strong>：【深海巡音 · 万潮之引】佩拉吉亚（Pelagia）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">实证测绘记录</strong>：苏醒于奥兰尼亚远洋海岸的湿润沙滩，丧失全部过往记忆。唯独对以太浪潮具备极高共鸣。每逢行星以太涨潮，耳畔呼唤其真名的深海潮声便愈发清晰。其本能感知与奥兰尼亚帝国苦苦追寻的【A-2 深海巴别塔】潜航器存在强同频相干，是引领凡世力量穿透大洋核心 Ⅳ~Ⅴ 级死地、接触前文明深海遗产的活体潮汐信标。</li>
+</ul>
+
+                    <div class="weaver-entry-header mt-8 mb-4 p-3 bg-stone-100/80 dark:bg-stone-800/60 rounded-md border-l-4 border-sky-600 dark:border-sky-500">
+                        <div class="text-xs uppercase tracking-widest text-sky-800 dark:text-sky-400 font-mono mb-1">WEAVER DOSSIER // 现世核心织者实证档案</div>
+                        <h5 id="5.-第十三天-DAY-13" class="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">5. 第十三天（DAY 13）</h5>
+                    </div>
+                    
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">代号与头衔</strong>：原世界防卫协议 / 「██」的织者（独一无神序列）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">组织归属</strong>：巴别塔生物科技有限公司 / 示拿地防卫军（原编制）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">概念锚定</strong>：无神明约束（内置原初泰坦生命核之“人形泰坦”）</li>
+<li class="leading-relaxed">实证测绘记录：前文明第二纪制造的人造活体特别序列，体内植入原初泰坦生命核。她于大远行前被封存，在最后一座地下城内长期休眠。第三纪末，地下城被岩浆毁灭时，她从休眠中苏醒，随后开始无目的的漫游，携带天使计划十二个机械载体的底层生物密钥。</li>
+</ul>
+
+                    <div class="weaver-entry-header mt-8 mb-4 p-3 bg-stone-100/80 dark:bg-stone-800/60 rounded-md border-l-4 border-sky-600 dark:border-sky-500">
+                        <div class="text-xs uppercase tracking-widest text-sky-800 dark:text-sky-400 font-mono mb-1">WEAVER DOSSIER // 现世核心织者实证档案</div>
+                        <h5 id="6.-伊莎贝拉-洛丽华-爱芮丝-Isabella-Loliwa-Iris" class="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">6. 伊莎贝拉 · 洛丽华 · 爱芮丝（Isabella Loliwa Iris）</h5>
+                    </div>
+                    
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">代号与头衔</strong>：纯美的鸢尾花公主 / 「无瑕」的织者</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">组织归属</strong>：「不休旋舞」剧场 / 奥兰尼亚非常规事务署</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">概念锚定神明</strong>：【永驻之镜 · 绝尘无瑕】阿格莱亚（Aglaia）</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">实证测绘记录</strong>：奥兰尼亚帝国梅尔维尔-爱芮丝皇室分支公主。因厌弃宫廷虚伪与岁月凋零，穿上舞鞋进入剧场成为帝国首席舞者。踏上阿格莱亚的「无瑕」命途后，其芭蕾舞步展开的绝尘领域能在宏观上强行抗拒熵增——致命创口在旋转中被冻结不恶化，以太污染在触及裙摆的瞬间沉淀为无害透明结晶。但其代偿为肉体不可逆的“以太琉璃化”，每次曲终那句轻声的*“请再奏一次”*，是她以舞步延缓自身彻底凝固为水晶雕像的绝美抗争。</li>
+</ul>
+
+                <h3 id="5.6-深渊战术集群：梯队架构-五大王座与-场强适配定理" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>5.6 深渊战术集群：梯队架构、五大王座与<span class="term-tooltip" data-tip="高以太生物/实体离开原生高场强区将遭受剧烈能级塌缩与生理剥夺的自然法则">【场强适配定理】</span></span>
+                    <a href="#5.6-深渊战术集群：梯队架构-五大王座与-场强适配定理" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">集群三级梯队</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">基层前锋</strong>：无智慧深渊野兽群，依托数量饱和冲击防御工事；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">精锐破阵体</strong>：由人类超凡者堕落异化而成的魔物，保有单兵战斗本能与外骨骼装甲；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">合成指挥官（觉智堕落者）</strong>：异化过程中极少数保留生前语言、智商与记忆的高阶个体，通晓人类工业防御战术与后勤轨道节点，能组织复杂的侧翼协同战役。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">顶阶实体：深渊五大王座（The Five Abyssal Thrones）</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed">战力顶点由<strong class="font-semibold text-stone-900 dark:text-stone-100">三位男性、两位女性</strong>共五尊超位堕落者统帅构成。其个体能量规模跃迁至比肩原初泰坦的毁灭能级。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">观测空白</strong>：长年蛰伏于 Ⅴ 级【超限】死地深渊（大洋极渊、地幔裂谷），探查飞艇与前出侦察兵均未有生还，其真实外貌与生理构造在 1818 年仍属文明认知的绝密空白。</li>
+</ul>
+<ol class="list-decimal list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">战略铁律：<span class="term-tooltip" data-tip="高以太生物/实体离开原生高场强区将遭受剧烈能级塌缩与生理剥夺的自然法则">【场强适配定理】</span>（Field Concordance Theorem）</strong>：</li>
+</ol>
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">物理表述：高能级以太生命体必须在与其机体代谢能级相匹配的环境场强中维持内稳态</strong>。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">前线降临限制</strong>：五大王座机体对应 Ⅴ 级场强。若其直接进入人类 Ⅰ~Ⅱ 级低场强平原，体内高压以太将不可控喷涌散逸，遭遇致命的以太减压衰竭。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">潮汐的战略本质</strong>：以太潮汐通过抬升全球基础场强水位，将人类前线推高至 Ⅳ~Ⅴ 级，方能使五大王座本体安全降临前线，构成了 1813 年最致命的灭顶天堑。</li>
+</ul>
+<hr class="my-8 border-t border-stone-200 dark:border-stone-800">
+
+                <div class="chapter-separator mt-16 mb-8 pt-8 border-t-2 border-stone-300 dark:border-stone-700">
+                    <div class="flex items-center gap-3 text-xs tracking-widest text-amber-800 dark:text-amber-400 font-mono uppercase mb-2">
+                        <span class="inline-block w-8 h-[1px] bg-amber-700/60 dark:bg-amber-400/60"></span>
+                        SECTION 06 // MONOGRAPH CHAPTER
+                    </div>
+                    <h2 id="六-现世列强多极格局与地缘阵营演进-1818年，潮汐爆发五年后" class="text-2xl lg:text-3xl font-serif font-bold text-stone-900 dark:text-stone-100 flex items-center justify-between group">
+                        <span>六、 现世列强多极格局与地缘阵营演进（1818年，潮汐爆发五年后）</span>
+                        <a href="#六-现世列强多极格局与地缘阵营演进-1818年，潮汐爆发五年后" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-lg transition-colors" title="章节永久链接">#</a>
+                    </h2>
+                </div>
+                
+
+                <h3 id="6.1-西岸海权霸主：女王陛下的奥兰尼亚帝国-Her-Majesty's-Orlania-Empire" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>6.1 西岸海权霸主：女王陛下的奥兰尼亚帝国（Her Majesty's Orlania Empire）</span>
+                    <a href="#6.1-西岸海权霸主：女王陛下的奥兰尼亚帝国-Her-Majesty's-Orlania-Empire" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+
+<div class="my-6 overflow-x-auto">
+    <div class="table-caption mb-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-900 dark:text-amber-400 flex items-center gap-1.5">
+        <i data-lucide="globe" class="w-3.5 h-3.5"></i> 附表 6.1：第四纪 1818 年现世列强与地缘阵营多极战略格局总表 (Multipolar Geopolitical Matrix)
+    </div>
+    <table class="academic-table w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+            <tr class="bg-stone-200/80 dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-serif">
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">地缘阵营 / 国家实体</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">战略地理空间</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">权力架构与统治形态</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">核心以太工学/军事支柱</th>
+                <th class="py-2.5 px-3 border border-stone-300 dark:border-stone-700">1818年战略动向</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-stone-200 dark:divide-stone-800 font-sans">
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">奥兰尼亚帝国<br><span class="text-xs text-stone-500 font-normal">Her Majesty’s Orlania Empire</span></td>
+                <td class="py-2 px-3">主大陆西海岸及跨洋殖民地（北英普顿、克莱曼尼、维斯廷、普罗维登提亚）</td>
+                <td class="py-2 px-3">君主立宪集权与内阁统治，奉行“天命救赎论”</td>
+                <td class="py-2 px-3">前文明 A-3 遗产、万吨级重装铁甲舰队、百吨级舰载反应机与斥力护盾</td>
+                <td class="py-2 px-3 font-medium text-amber-800 dark:text-amber-400">搜寻失电失联的【A-2 深海巴别塔】，其现址不明</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">霍亨泰因帝国<br><span class="text-xs text-stone-500 font-normal">Hohentein Empire</span></td>
+                <td class="py-2 px-3">大陆腹地内陆平原与矿业山脉，地缘出海口长期受封锁</td>
+                <td class="py-2 px-3">皇帝独裁，最高帝国军事委员会架空议会实行军管总体战</td>
+                <td class="py-2 px-3">大陆军履带重装战车集群、以太铁甲轨道重炮营、康斯坦丁愤怒命途织者</td>
+                <td class="py-2 px-3 font-medium text-red-700 dark:text-red-400">发动“东进闪击战略”，誓要扫平东海岸所有国家夺取深水出海口</td>
+            </tr>
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">伊斯塔维拉王国<br><span class="text-xs text-stone-500 font-normal">Reino de Estavira</span></td>
+                <td class="py-2 px-3">东俄提斯洋沿岸与灰岛火山群岛</td>
+                <td class="py-2 px-3">传统封建海洋君主国，滨海国家集团盟首</td>
+                <td class="py-2 px-3">垄断灰岛火山高纯结晶矿脉开采权，拥有精锐深海帆甲巡洋舰队</td>
+                <td class="py-2 px-3 text-stone-600 dark:text-stone-400">强化灰岛火山防线，暗中防范奥兰尼亚与霍亨泰因的海洋扩张</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">海岸邦联<br><span class="text-xs text-stone-500 font-normal">Confederação Costeira</span></td>
+                <td class="py-2 px-3">东部沿海商业城市群与十字群岛咽喉水道</td>
+                <td class="py-2 px-3">商贸行会执政官评议会，寡头商业共和体制</td>
+                <td class="py-2 px-3">庞大民间商船队、港口重炮防御塔、十字群岛要塞灯塔群</td>
+                <td class="py-2 px-3 font-medium text-red-600 dark:text-red-300">首当其冲直面霍亨泰因装甲军团闪击，生死存亡之际紧急组建防卫同盟</td>
+            </tr>
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">维洛戈里亚帝国<br><span class="text-xs text-stone-500 font-normal">Velogorskaya Imperiya</span></td>
+                <td class="py-2 px-3">大陆极北辽阔苔原、针叶林带与北岬航道</td>
+                <td class="py-2 px-3">沙皇君主制，贵族领主与东正教团共同治理</td>
+                <td class="py-2 px-3">超厚铸铁耐寒重型装甲车、永久性冻土以太地堑要塞群</td>
+                <td class="py-2 px-3 text-stone-600 dark:text-stone-400">紧闭北方航道要塞，对极地冰盖深处异动与南方战局保持高度警戒</td>
+            </tr>
+            <tr class="bg-stone-50/70 dark:bg-stone-800/40">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">琥珀王国 / 琥珀共和国<br><span class="text-xs text-stone-500 font-normal">Regno & Repubblica di Ambra</span></td>
+                <td class="py-2 px-3">大陆南端琥珀半岛南北分治</td>
+                <td class="py-2 px-3">北方为平民自由共和国，南方为世袭传统王国，共同结成南岸同盟</td>
+                <td class="py-2 px-3">海峡岸防巨炮堡垒要塞、高品质琥珀有机树脂与葡萄酒商贸网络</td>
+                <td class="py-2 px-3 text-stone-600 dark:text-stone-400">联手封锁霍亨泰因的南方出海口，坚决遏制其向南突围</td>
+            </tr>
+            <tr class="bg-white dark:bg-stone-900/60">
+                <td class="py-2 px-3 font-semibold text-stone-900 dark:text-stone-100">罗兰骑士团国<br><span class="text-xs text-stone-500 font-normal">State of the Roland Order</span></td>
+                <td class="py-2 px-3">无烬海晨曦岛与周边修道院领地</td>
+                <td class="py-2 px-3">圣殿骑士大团长世袭管理，超然于世俗列强争霸的中立教权国</td>
+                <td class="py-2 px-3">守护「不凋花庭」圣所、修道院战地医疗所、海上朝圣护航武装武装帆船</td>
+                <td class="py-2 px-3 text-stone-600 dark:text-stone-400">开启全域圣地避难所，收容因以太潮汐流离失所之各国平民与病患</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">权力中枢与地缘</strong>：位于主大陆西海岸，下辖本土、维斯廷自治领、海外殖民地与特许领，为全球第一重工与海权强国。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">意识形态：天命救赎论（Imperial Providentialism）</strong>：皇室确凿知晓以太潮汐的周期灭世律，坚信唯有奥兰尼亚的钢铁武装能成为文明诺亚方舟，合理化对内军管动员与对外资源殖民。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">海外领地版图</strong>：</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">北英普顿直辖殖民地（Crown Colony of North Ingleton）</strong>：极夜航道枢纽与战略铁矿产区，拓殖公司实施军政高压管辖；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">克莱曼尼特许领地（Chartered Colony of Clemeny）</strong>：圣塔洛斯公司统辖，以太矿井直插内陆，强征矿奴铺设高危以太铁路；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">维斯廷自治领（Bro-Vestin）</strong>：保留传统语言与航海习惯，为帝国超凡魔药学与工学理论主要策源地；</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">普罗维登提亚联合拓殖区（Providentia Zone）</strong>：与伊斯塔维拉王国联合代管，毗邻白崖高场强区。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">核心绝密战略：深海打捞 A-2 潜航母舰</strong>：</li>
+<li class="leading-relaxed">皇室已知前文明A-2深海巴别塔的存在，仍在搜寻这艘失电失联的无人潜航母舰。其位置不明，不能作为现役地月通信中继，也不能据此接管A-1逻各斯。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">重装铁甲舰队（Ironclad Fleet）</strong>：搭载大型舰载反应机向船体泵送以太斥力力场，穿透大洋核心 Ⅳ 级死地，维系跨洋殖民航道绝对海权。</li>
+</ul>
+
+                <h3 id="6.2-铁血陆权霸主：霍亨泰因帝国-Hohentein-Empire" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>6.2 铁血陆权霸主：霍亨泰因帝国（Hohentein Empire）</span>
+                    <a href="#6.2-铁血陆权霸主：霍亨泰因帝国-Hohentein-Empire" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">权力中枢与改制</strong>：大陆腹地传统陆权帝国。皇帝在 18 世纪末通过外交密道从奥兰尼亚刺探到 1813 年以太潮汐灭世情报，恐慌于内陆地缘缺乏战略纵深，遂建立<strong class="font-semibold text-stone-900 dark:text-stone-100">最高帝国军事委员会（Imperial Supreme Military Council）</strong>架空民选议会，实现国家总体战独裁。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">地缘窒息与东进破局（The Eastward March）</strong>：南方出海口长期被异国关税封锁，帝国决议以数百万铁血步兵与反应机装甲战车向东闪击，计划击垮东海岸所有商贸城邦与小国，强行夺取东大洋深水出海口与采晶基地。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">万军之尊狂热共鸣</strong>：军官团深度信奉康斯坦丁（愤怒/征服命途），涌现出将流血战意转化为破坏性杀戮领域的织者部队。</li>
+</ul>
+
+                <h3 id="6.3-滨海强权：伊斯塔维拉王国-Reino-de-Estavira" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>6.3 滨海强权：伊斯塔维拉王国（Reino de Estavira）</span>
+                    <a href="#6.3-滨海强权：伊斯塔维拉王国-Reino-de-Estavira" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">地缘定位</strong>：东俄提斯洋的传统海洋霸主，滨海国家集团盟首，与奥兰尼亚长期处于远洋制海权争霸状态。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">战略纵深与封锁线</strong>：掌控包括灰岛（Isla Ceniza）在内的重要火山岛弧，在灰岛设立环火山以太封锁区，垄断天然优质以太晶矿；在新大陆与奥兰尼亚联合设立昂格莱德矿业管理委员会，暗中角逐海外利益。</li>
+</ul>
+
+                <h3 id="6.4-商业前线与航运中枢：海岸邦联-Confederação-Costeira-与十字群岛" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>6.4 商业前线与航运中枢：海岸邦联（Confederação Costeira）与十字群岛</span>
+                    <a href="#6.4-商业前线与航运中枢：海岸邦联-Confederação-Costeira-与十字群岛" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">地缘构型</strong>：由东海岸一系列富庶港口城市、商贸行会与海上同盟构成的商业邦联。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">十字群岛（The Cross Isles）</strong>：因岛屿十字形分布得名，为旧大陆近海第一航运枢纽，灯塔港埠林立。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">现代战火风暴眼</strong>：该区域扼守霍亨泰因渴望的东出海口，正是霍亨泰因帝国“东进战略”首轮重炮与装甲洪流直接碾压征服的生死第一线。</li>
+</ul>
+
+                <h3 id="6.5-极北大陆帝国：维洛戈里亚帝国-Velogorskaya-Imperiya" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>6.5 极北大陆帝国：维洛戈里亚帝国（Velogorskaya Imperiya）</span>
+                    <a href="#6.5-极北大陆帝国：维洛戈里亚帝国-Velogorskaya-Imperiya" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">文化与地缘</strong>：雄踞北方寒带与苔原的庞大陆权国家。疆域深远，探险家曾发现奥斯奇里洛夫斯基岛等极地岛屿。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">战略姿态</strong>：常年适应低温冻土作业，在北方以太暴风带构筑起独树一帜的重装耐寒要塞体系，对霍亨泰因与奥兰尼亚的扩张保持高度战略戒备。</li>
+</ul>
+
+                <h3 id="6.6-南岸双雄：最尊贵的琥珀王国与自由的琥珀共和国" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>6.6 南岸双雄：最尊贵的琥珀王国与自由的琥珀共和国</span>
+                    <a href="#6.6-南岸双雄：最尊贵的琥珀王国与自由的琥珀共和国" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">历史分裂与地缘</strong>：位于大陆南端琥珀半岛，因盛产优质琥珀、葡萄酒与深海珍珠享誉大陆。后因政治理念分歧分裂为北方的“自由的琥珀共和国”与南方的“最尊贵的琥珀王国”。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">地缘作用</strong>：双方虽政治对立，但共同组成南岸防卫同盟，凭借坚固的沿海炮台与要塞扼守霍亨泰因帝国梦寐以求的南方出海口咽喉。</li>
+</ul>
+
+                <h3 id="6.7-圣所教权国：罗兰骑士团国-State-of-the-Roland-Order" class="text-xl font-serif font-bold text-stone-800 dark:text-stone-200 mt-10 mb-4 pb-2 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between group">
+                    <span>6.7 圣所教权国：罗兰骑士团国（State of the Roland Order）</span>
+                    <a href="#6.7-圣所教权国：罗兰骑士团国-State-of-the-Roland-Order" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-sm transition-colors" title="节段永久链接">§</a>
+                </h3>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">地理位置</strong>：坐落于无烬海晨曦岛之上。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">立国渊源</strong>：最初由护航海上朝圣者的圣殿骑士团建制演变而来，后获大陆列国赐封领地立国。修道院、神圣卫所与「不凋花庭」圣地在此共存，是第四纪大陆超然于世俗争霸的宗教救济与中立神圣避难所。</li>
+</ul>
+<hr class="my-8 border-t border-stone-200 dark:border-stone-800">
+
+                <div class="chapter-separator mt-16 mb-8 pt-8 border-t-2 border-stone-300 dark:border-stone-700">
+                    <div class="flex items-center gap-3 text-xs tracking-widest text-amber-800 dark:text-amber-400 font-mono uppercase mb-2">
+                        <span class="inline-block w-8 h-[1px] bg-amber-700/60 dark:bg-amber-400/60"></span>
+                        SECTION 07 // MONOGRAPH CHAPTER
+                    </div>
+                    <h2 id="七-科学术语与学术索引汇编" class="text-2xl lg:text-3xl font-serif font-bold text-stone-900 dark:text-stone-100 flex items-center justify-between group">
+                        <span>七、 科学术语与学术索引汇编</span>
+                        <a href="#七-科学术语与学术索引汇编" class="text-stone-300 dark:text-stone-600 group-hover:text-amber-600 dark:group-hover:text-amber-400 text-lg transition-colors" title="章节永久链接">#</a>
+                    </h2>
+                </div>
+                
+<ul class="list-disc list-outside pl-6 space-y-1.5 my-3 text-stone-700 dark:text-stone-300">
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">伊甸（Eden）</strong>：行星本体代称。经历第一纪（洪荒原生代）、第二纪（第一技术文明纪）、第三纪（地下掩体衰亡纪）、黑暗时代（极值衰退期），现处于第四纪（新人类文明纪元）。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">宏观电磁死寂（Macro-Charge Hyper-Dissipation Effect）</strong>：以太介质对宏观自由电子定向流动产生的极速中和耗散现象，导致宏观发电机与电池在物理底层失效。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">微观离子屏蔽（Micro-Scale Ion Shielding）</strong>：生物细胞膜与磷脂双分子层对以太介质形成的纳米级绝缘保护，确保生物神经跨膜电位信号正常转运。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">重装以太反应机（The Aether Reactor）</strong>：第四纪基于以太链式受控裂解的宏观能量转换机械。因现代材料妥协具备最小 2~3 吨自重门槛、不可长程电缆分流、必须终端就地转化做功之工程特性。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">以太通量密度梯度（Aether Flux Density Gradient, Level Ⅰ~Ⅴ）</strong>：衡量地表局部空间游离以太活性的 1 至 5 级标准学术阶梯体系。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">大陆屏障（The Continental Barrier / Class-VI Singularity）</strong>：已知大陆上规模最大的天然 Ⅵ 级超常规以太奇点山脉群，纵贯南北，割断东西大陆地貌。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">大洋核心（The Oceanic Abyss / High-Intensity Ocean Core）</strong>：各大洋广袤腹地深海常年处于 Ⅳ 级【高能饱和】乃至局部 Ⅴ 级【超临界禁区】的死亡水域，为水生巨兽与深渊种乐土。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">三月系统（The Tri-Lunar System）</strong>：由古老Ⅰ轨主卫星（第一月）与黑暗时代次生星环吸积诞生的年轻孪生卫星（第二月、第三月）构成的三卫星复合摄动系统。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">屏障低潮（Barrier Low Tide）</strong>：三卫星引力矢量在特定相位对冲拉扯，导致高空以太-地磁耦合层瞬时稀薄脆弱、地表高能以太辐射骤升的天文现象。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">宏观以太潮汐（Global Macro-Ether Tides）</strong>：数百年来一次的全球以太通量水位跃升现象（上升 1~2 个场强级别），第四纪第一次爆发于 1257 年，第二次于 1813 年全面降临。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">1813年高空空爆事件（The 1813 Airburst Event）</strong>：1813 年初深空彗星小陨石突入南半球大气层剧烈空爆气化，注入极高纯度深冻以太，充当行星级雷管提前诱发第二次全球大潮汐。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">内生以太巨构生物体（初生泰坦 / Titans）</strong>：第一纪幸存生命演化而成的独一单一体超巨型生物，本体常态释放 Ⅳ 级以太辐射，渐生灵智。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">高维心智以太相干凝聚态（双极十四神 / Fourteen Psychoreactive Attractor States）</strong>：以太介质受人类集体意识非线性相干坍缩形成的 14 个精神极值概念实体，划分为七宗罪与七美德对偶轴。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">命途（Path）与高维织者（The Weavers）</strong>：超凡者意志达到极限引动高维概念实体相干（“瞥见”），以个人意志为经纬在局部现实编织概念级物理/逻辑法则的操作者阶层，代价为不可逆的认知同质化。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">深渊五大王座（The Five Abyssal Thrones）</strong>：深渊战术阵营的能量顶点，由三位男性、两位女性共五尊跃迁至泰坦级能量规模的超位堕落者构成，长年蛰伏于 Ⅴ 级超限死地。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">场强适配定理（Field Concordance Theorem）</strong>：高能级以太生物必须在与其机体代谢相匹配的高场强环境中维持内稳态，离开极域将遭受致命的以太减压衰竭，限制了王座在低场强前线的直接出现。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">天使计划（Project Angel）</strong>：第二纪联合政府建立的由十二个机械载体与一个活体特别序列构成的文明延续体系。</li>
+<li class="leading-relaxed">A-1【逻各斯 / Logos】（遗落王座）：第一月自治基地，不受地表以太影响，仍有电力；逻各斯自我维护，基地人类尚在冬眠。保存第二纪科技知识、文化与历史。</li>
+<li class="leading-relaxed">A-2【深海巴别塔 / Babel Oceanic Submersible】：千米级深海悬浮无人潜航母舰，现已失电失联，位置不明。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">A-3【示拿之匙 / Key of Shinar】</strong>：奥兰尼亚本土发掘的数据胶囊，促成了非电工业革命与天命救世主义国策。</li>
+<li class="leading-relaxed">A-13【第十三天 / DAY 13】：人形泰坦活体特别序列，曾被封存于最后一座地下城，第三纪末地下城被岩浆毁灭时苏醒，此后开始无目的的漫游。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">奥兰尼亚皇家铁甲舰队（Royal Ironclad Fleet）</strong>：搭载大型舰载反应机、泵送以太斥力绝缘力场的全封闭重装战舰集群，为穿越大洋核心死地、维系全球殖民生命线与深海打捞 A-2 的武装支柱。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">最高帝国军事委员会（Imperial Supreme Military Council）</strong>：霍亨泰因皇帝成立的超宪法战时最高集权机构，架空议会推行全国工业军管与东进破局总力战。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">海岸邦联（Confederação Costeira）</strong>：东海岸商业城市联盟，扼守十字群岛与出海口要冲，霍亨泰因东进战略的直接冲击前线。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">伊斯塔维拉王国（Reino de Estavira）</strong>：东俄提斯洋老牌滨海强权，掌控灰岛火山以太封锁区。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">维洛戈里亚帝国（Velogorskaya Imperiya）</strong>：极北苔原与冻土大陆强国，擅长极地耐寒重装以太工事防御。</li>
+<li class="leading-relaxed"><strong class="font-semibold text-stone-900 dark:text-stone-100">罗兰骑士团国（State of the Roland Order）</strong>：位于无烬海晨曦岛的中立宗教国家，守望不凋花庭与海上朝圣防线。</li>
+</ul>
+                </div>
+
+                <!-- Academic References / Appendix -->
+                <footer class="mt-16 pt-8 border-t-2 border-stone-300 dark:border-stone-700 text-xs font-mono text-stone-600 dark:text-stone-400">
+                    <div class="flex items-center gap-2 mb-3 text-stone-800 dark:text-stone-200 font-bold">
+                        <i data-lucide="book-marked" class="w-4 h-4"></i>
+                        <span>世界内文献设定（虚构档案，并非本文作者来源）</span>
+                    </div>
+                    <ol class="list-decimal list-inside space-y-1.5 leading-relaxed text-[11px]">
+                        <li>奥兰尼亚皇家自然科学学会档案卷宗《天球摄动与次生以太碎屑环测绘录》，第 48 册，第四纪 1789 年。</li>
+                        <li>奥兰尼亚帝国非常规事务署机密报告《微观离子膜对以太超耗散之阻尼效应探析》，特批绝密件 EDN-BIO-04，1802 年。</li>
+                        <li>霍亨泰因帝国参谋总本部《东进闪击纲领与大陆军以太重反应机装甲突进论》，秘密翻印本，1811 年。</li>
+                        <li>圣公会与律师评议会法学总汇《论席薇蒂亚法典与神性正义之边界》，翡兰珀印书馆，1795 年。</li>
+                        <li>大洋调查特别远征队《深海巴别塔遗迹历史航迹考证与失联位置调查》，皇家海军司令部内阁备忘录，1812 年。</li>
+                        <li>伊斯塔维拉皇家北方贸易公司《昂格莱德矿业白崖角以太高压带联合巡航通报》，1808 年。</li>
+                        <li>海岸邦联最高执政官联合公署《关于霍亨泰因重装装甲部队东进集结之紧急防御令》，1812 年。</li>
+                    </ol>
+                    <div class="mt-6 text-center text-[10px] text-stone-400">
+                        CELESTIAN WORLD ARCHIVE · EDEN MONOGRAPH · ALL RIGHTS RESERVED
+                    </div>
+                </footer>
+            </article>
+
+        </main>
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button id="btn-back-to-top" class="fixed bottom-6 right-6 p-2.5 rounded-full bg-stone-800 text-white dark:bg-stone-200 dark:text-stone-900 shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:scale-110 z-40" title="回到文首">
+        <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+
+    <script>
+        // Init Lucide icons
+        lucide.createIcons();
+
+        // Reading Progress & Scrollspy
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+
+            // Back to top visibility
+            const btt = document.getElementById('btn-back-to-top');
+            if (winScroll > 300) {
+                btt.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                btt.classList.add('opacity-0', 'pointer-events-none');
+            }
+
+            // Active section highlighting
+            updateActiveToc();
+        });
+
+        document.getElementById('btn-back-to-top').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // TOC active highlight
+        const headings = Array.from(document.querySelectorAll('h2[id], h3[id]'));
+        const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+        
+        function updateActiveToc() {
+            const fromTop = window.scrollY + 100;
+            let current = '';
+            for (let i = 0; i < headings.length; i++) {
+                if (headings[i].offsetTop <= fromTop) {
+                    current = headings[i].id;
+                } else {
+                    break;
+                }
+            }
+            tocLinks.forEach(link => {
+                if (link.getAttribute('data-target') === current) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // TOC search filter
+        const searchInput = document.getElementById('toc-search');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase().trim();
+                tocLinks.forEach(link => {
+                    const text = link.innerText.toLowerCase();
+                    if (!term || text.includes(term)) {
+                        link.style.display = 'block';
+                    } else {
+                        link.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // Font Family Toggle (Serif vs Sans)
+        const fontBtn = document.getElementById('btn-toggle-font');
+        fontBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('font-sans-mode');
+        });
+
+        // Font Size Toggle
+        let sizeLevel = 0; // 0 = normal, 1 = large, 2 = larger
+        const sizeBtn = document.getElementById('btn-toggle-size');
+        sizeBtn.addEventListener('click', () => {
+            sizeLevel = (sizeLevel + 1) % 3;
+            const article = document.querySelector('.reading-article');
+            if (sizeLevel === 0) {
+                article.style.fontSize = '';
+            } else if (sizeLevel === 1) {
+                article.style.fontSize = '1.08rem';
+            } else {
+                article.style.fontSize = '1.18rem';
+            }
+        });
+
+        // Dark / Light Theme Toggle
+        const themeBtn = document.getElementById('btn-toggle-theme');
+        themeBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            themeBtn.innerHTML = isDark ? '<i data-lucide="sun" class="w-3.5 h-3.5 inline"></i>' : '<i data-lucide="moon" class="w-3.5 h-3.5 inline"></i>';
+            lucide.createIcons();
+        });
+
+        // Mobile Sidebar Drawer Toggle
+        const mobileSidebarBtn = document.getElementById('btn-toggle-sidebar');
+        const sidebar = document.getElementById('sidebar');
+        if (mobileSidebarBtn && sidebar) {
+            mobileSidebarBtn.addEventListener('click', () => {
+                sidebar.classList.toggle('hidden');
+                if (!sidebar.classList.contains('hidden')) {
+                    sidebar.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
+    </script>
+</body>
+</html>

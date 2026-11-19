@@ -1,0 +1,20 @@
+{
+  "check": "b67e7c4b00f4",
+  "temperature": 0,
+  "oldRivers": 471,
+  "newRivers": 387,
+  "terrainUnchanged": true,
+  "base": {
+    "seed": 253264,
+    "generator": 57,
+    "check": "b67e7c4b316f",
+    "sourceSavedAt": "2026-11-08T17:38:25.306Z",
+    "center": -147.04,
+    "cells": 34086,
+    "rivers": 471,
+    "sourceWidth": 2048,
+    "sourceHeight": 1024,
+    "sketchStrokes": 336
+  },
+  "mode": "fixed-terrain climate and runoff rebuild; original wet brushes retained"
+}

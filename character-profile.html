@@ -2,52 +2,65 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <!-- shared-font-preload:start -->
-  <link rel="preload" href="/fonts/v1/song-critical-d63e1a85af8bcdb4.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
-  <link rel="stylesheet" href="/src/fonts/index.css">
-  <!-- shared-font-preload:end -->
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>众生录 · 人物档案</title>
-  <link rel="stylesheet" href="/src/page-actions.css">
+  <meta name="theme-color" content="#f1eee5">
+  <title>众生录 · 门扉构成</title>
+  <link rel="preload" href="/fonts/v1/song-critical-d63e1a85af8bcdb4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/fonts/index.css">
 </head>
-<body>
-<main class="profile" aria-label="众生录角色档案">
-  <a class="page-action page-action--close" href="/encyclopedia" aria-label="关闭并返回百科" title="关闭并返回百科"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
-  <div class="world profile-galaxy" id="profile-galaxy" aria-hidden="true"></div>
-  <div class="roster-astrolabe" aria-hidden="true"></div>
-  <nav class="roster" aria-label="选择角色"></nav>
-  <section class="identity" aria-label="角色身份">
-    <div class="identity-portrait" aria-hidden="true"><img id="identity-portrait" alt="" hidden decoding="async"></div>
-    <div class="identity-signature">
-      <svg class="identity-orbit" viewBox="0 0 320 230" fill="none" aria-hidden="true"><circle cx="160" cy="104" r="90" stroke="currentColor" opacity=".2"/><circle cx="160" cy="104" r="79" stroke="currentColor" stroke-dasharray="1 9" opacity=".45"/><path d="M90 35A98 98 0 0 1 230 173M64 122A98 98 0 0 1 126 11" stroke="currentColor" opacity=".5"/><path d="M160 3L163 12L172 15L163 18L160 27L157 18L148 15L157 12Z" fill="currentColor" opacity=".8"/><circle cx="74" cy="149" r="2" fill="currentColor"/><circle cx="247" cy="63" r="2" fill="currentColor"/></svg>
-      <span id="identity-number" hidden>I</span>
-      <div class="name-row"><h1 id="name"></h1></div>
-      <div class="profession"><strong id="profession"></strong></div>
+<body class="threshold-page">
+<a class="page-action page-action--close threshold-close" href="/encyclopedia/" aria-label="返回主页" title="返回主页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></a>
+<main class="threshold" data-reading="false" aria-label="众生录人物档案">
+  <header class="threshold-brand"><a href="/encyclopedia/">CELESTIAN</a><span>无光的伊甸园</span></header>
+  <div class="threshold-section"><span>PERSONAE</span><span>众生录</span></div>
+
+  <div class="threshold-world">
+    <canvas class="threshold-canvas" aria-hidden="true"></canvas>
+    <div class="threshold-shadow" aria-hidden="true"><img alt="" id="threshold-shadow" /></div>
+    <div class="threshold-identity">
+      <span class="threshold-overline">PERSONA <i>/</i> <b id="threshold-roman">I</b></span>
+      <h1 id="threshold-name">伊洛薇恩</h1>
+      <p id="threshold-title">吾之所言即为正义</p>
+      <span class="threshold-vertical" aria-hidden="true">A LIFE BEYOND THE FRAME</span>
     </div>
-    <small class="serial" aria-hidden="true">CELESTIAN · PERSONAE</small>
-  </section>
-  <div class="portrait-area"><img class="portrait" id="portrait" alt="" hidden></div>
-  <aside class="dossier-panel" aria-labelledby="dossier-title">
-    <header class="dossier-heading">
-      <div><p class="dossier-eyebrow">CELESTIAN · ARCHIVE</p><h2 id="dossier-title">人物档案</h2><span class="dossier-subtitle">权柄的织者</span></div>
-      <div class="dossier-emblem"><span class="emblem-corner" aria-hidden="true"></span><img id="emblem" alt="角色徽章" hidden></div>
+    <nav class="threshold-doors" aria-label="门廊中的角色"></nav>
+    <div class="threshold-figure portrait-area">
+      <img class="portrait" id="threshold-portrait" alt="" hidden fetchpriority="high" />
+    </div>
+    <span class="threshold-portal-number" aria-hidden="true">I</span>
+  </div>
+
+  <aside class="threshold-dossier" aria-labelledby="threshold-dossier-title">
+    <header class="threshold-dossier-heading">
+      <div><span class="threshold-overline">CELESTIAN · ARCHIVE</span><h2 id="threshold-dossier-title">人物档案</h2><p class="threshold-role" id="threshold-role"></p></div>
+      <div class="threshold-seal" aria-hidden="true">
+        <svg class="threshold-seal-lines" viewBox="0 0 100 100" fill="none">
+          <path class="seal-diamond" d="M50 5 95 50 50 95 5 50Z" />
+          <path class="seal-inner" d="M50 14 86 50 50 86 14 50Z" />
+          <path class="seal-rules" d="M10 9h80M10 91h80M50 0v7M50 93v7" />
+          <path class="seal-points" d="m50 2 2 3-2 3-2-3ZM3 50l2-2 2 2-2 2Zm90 0 2-2 2 2-2 2ZM50 92l2 3-2 3-2-3Z" />
+        </svg>
+        <img id="threshold-emblem" alt="" />
+      </div>
     </header>
-    <dl class="dossier-facts" id="facts"></dl>
-    <div class="story-heading"><h3 id="story-heading">人物故事</h3><span aria-hidden="true">BIOGRAPHY</span><i aria-hidden="true">◇</i></div>
-    <div class="story-scroll" id="story" role="region" aria-labelledby="story-heading" tabindex="0">
-      <p class="dossier-loading" role="status">正在展开档案…</p>
+    <dl class="threshold-facts" id="facts"></dl>
+    <div class="threshold-story-heading"><h3 id="threshold-story-title">人物故事</h3><span>BIOGRAPHY</span></div>
+    <div class="threshold-story" id="story" role="region" aria-labelledby="threshold-story-title" tabindex="0"><p role="status">正在展开档案…</p></div>
+    <div class="threshold-reading-footer">
+      <button type="button" id="threshold-read" aria-expanded="false" aria-controls="story"><span>展阅全文</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg></button>
+      <span id="threshold-reading-hint">向下阅读 ↓</span>
     </div>
-    <footer class="dossier-footer">
-      <span class="reading-hint" id="reading-hint">滚动阅读 <span aria-hidden="true">↓</span></span>
-      <nav class="archive-switch" aria-label="切换人物档案">
-        <button id="previous-character" aria-label="上一位角色"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5L7 12L14 19" stroke="currentColor" stroke-width="1.2"/></svg></button>
-        <span class="archive-count"><strong id="archive-index">01</strong><span>/</span><span id="archive-total">05</span></span>
-        <button id="next-character" aria-label="下一位角色"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 5L17 12L10 19" stroke="currentColor" stroke-width="1.2"/></svg></button>
-      </nav>
-    </footer>
   </aside>
+
+  <nav class="threshold-index" aria-label="切换人物档案">
+    <span class="threshold-index-label">人物索引</span>
+    <button id="threshold-previous" type="button" aria-label="上一位角色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7" /></svg></button>
+    <div class="threshold-index-items"></div>
+    <button id="threshold-next" type="button" aria-label="下一位角色"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7" /></svg></button>
+  </nav>
+  <span class="threshold-live" role="status" aria-live="polite"></span>
+  <div class="threshold-paper" aria-hidden="true"></div>
 </main>
-<script type="module" src="/src/character-profile.js"></script>
+<script type="module" src="/src/studies/character-threshold-study.js"></script>
 </body>
 </html>

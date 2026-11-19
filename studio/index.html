@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>开发者中心 · CELESTIAN CREATOR STUDIOS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #1e293b;
+    }
+    .font-serif-sc { font-family: 'Noto Serif SC', serif; }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Platinum Gold Card Styling */
+    .white-gold-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    .white-gold-card:hover {
+      border-color: #d4b58e;
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -8px rgba(212, 181, 142, 0.25), 0 4px 16px -2px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4b58e 0%, #c2a27b 100%);
+      color: #ffffff;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(212, 181, 142, 0.35);
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #dfc39e 0%, #b8966d 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(212, 181, 142, 0.45);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header (Classic White-Gold) -->
+  <header class="h-16 bg-white/95 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 px-6 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-3.5">
+      <div class="w-9 h-9 rounded-xl bg-[#d4b58e]/15 border border-[#d4b58e]/35 flex items-center justify-center text-[#9a7442] shadow-sm">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-cinzel font-bold text-base tracking-wider text-gray-900">CELESTIAN</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-[#d4b58e]/15 text-[#9a7442] border border-[#d4b58e]/30 font-mono font-bold">
+            v2.4 STUDIO
+          </span>
+        </div>
+        <p class="text-[11px] text-gray-400 font-serif-sc">全新白金创作者工作台 · 适配最新版本资源与架构</p>
+      </div>
+    </div>
+
+    <!-- Quick Navigation Links -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a href="/studio/character.html" class="text-xs font-serif-sc font-medium text-gray-700 hover:text-[#9a7442] px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-all flex items-center gap-1.5">
+        <i data-lucide="user-plus" class="w-4 h-4 text-[#d4b58e]"></i> 人物工作台
+      </a>
+      <a href="/studio/map.html" class="text-xs font-serif-sc font-medium text-gray-700 hover:text-[#9a7442] px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-all flex items-center gap-1.5">
+        <i data-lucide="map-pin" class="w-4 h-4 text-[#d4b58e]"></i> 地图工坊
+      </a>
+      <div class="h-4 w-px bg-gray-200 mx-1"></div>
+      <a href="/mapplus" class="text-xs font-serif-sc text-gray-500 hover:text-gray-800 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-all flex items-center gap-1.5" title="打开最新正式地图">
+        <i data-lucide="map" class="w-4 h-4 text-sky-600"></i> 正式地图
+      </a>
+      <a href="/character-profile.html" class="text-xs font-serif-sc text-gray-500 hover:text-gray-800 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-all flex items-center gap-1.5" title="打开最新众生录门扉档案">
+        <i data-lucide="door-open" class="w-4 h-4 text-amber-600"></i> 正式众生录
+      </a>
+      <a href="/encyclopedia/" class="text-xs font-serif-sc btn-gold font-bold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm">
+        <i data-lucide="globe" class="w-4 h-4"></i> 正式页面
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Hero & Portals -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-10 space-y-10">
+
+    <!-- Hero Intro -->
+    <div class="text-center space-y-3.5 py-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#d4b58e]/15 border border-[#d4b58e]/30 text-[#9a7442] text-xs font-mono font-semibold uppercase tracking-widest">
+        <span>✦</span> No-Code Worldbuilding Suite · Latest Version <span>✦</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-black font-serif-sc tracking-wide text-gray-900">
+        新世代创作者中心
+      </h1>
+      <p class="text-sm md:text-base text-gray-500 font-serif-sc max-w-2xl mx-auto leading-relaxed">
+        适配新版底图（新埃斯特拉五 · 自然山脊与水文高精复合层）与新版众生录门扉架构。以所见即所得的极简白金排版，轻松编排人物生平档案，测绘大陆 111 座城市、27 国疆域 SVG 与自然奇观。
+      </p>
+    </div>
+
+    <!-- Live Statistics Badges (Loaded from Latest Datasets) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="bg-white border border-gray-200/90 rounded-2xl p-4 flex items-center gap-3.5 shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-600 shrink-0">
+          <i data-lucide="users" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-2xl font-bold font-mono text-gray-900" id="stat-characters">6</div>
+          <div class="text-xs text-gray-500 font-serif-sc">最新核心角色</div>
+        </div>
+      </div>
+      <div class="bg-white border border-gray-200/90 rounded-2xl p-4 flex items-center gap-3.5 shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-600 shrink-0">
+          <i data-lucide="map-pin" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-2xl font-bold font-mono text-gray-900" id="stat-cities">111</div>
+          <div class="text-xs text-gray-500 font-serif-sc">新世界大陆测绘城市</div>
+        </div>
+      </div>
+      <div class="bg-white border border-gray-200/90 rounded-2xl p-4 flex items-center gap-3.5 shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/25 flex items-center justify-center text-purple-600 shrink-0">
+          <i data-lucide="flag" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-2xl font-bold font-mono text-gray-900" id="stat-countries">27</div>
+          <div class="text-xs text-gray-500 font-serif-sc">主权国家与疆域 SVG</div>
+        </div>
+      </div>
+      <div class="bg-white border border-gray-200/90 rounded-2xl p-4 flex items-center gap-3.5 shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-600 shrink-0">
+          <i data-lucide="mountain-snow" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-2xl font-bold font-mono text-gray-900" id="stat-wonders">6</div>
+          <div class="text-xs text-gray-500 font-serif-sc">已标定自然奇观</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Two Studios Showcase (Dedicated & Focused) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <!-- Studio 1: Character Studio -->
+      <div class="white-gold-card rounded-2xl p-8 relative overflow-hidden flex flex-col justify-between group">
+        <div class="absolute top-0 right-0 w-36 h-36 bg-[#d4b58e]/10 rounded-bl-full -mr-8 -mt-8 pointer-events-none group-hover:scale-110 transition-transform"></div>
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-14 h-14 rounded-2xl bg-[#d4b58e]/15 border border-[#d4b58e]/35 flex items-center justify-center text-[#9a7442] shadow-sm">
+              <i data-lucide="user-check" class="w-7 h-7"></i>
+            </div>
+            <span class="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-[#d4b58e]/15 text-[#9a7442] border border-[#d4b58e]/30">
+              PORTAL 01 · 众生录
+            </span>
+          </div>
+
+          <h2 class="text-2xl font-bold font-serif-sc text-gray-900 mb-2 group-hover:text-[#9a7442] transition-colors flex items-center gap-2">
+            众生录 · 人物创作者工作台
+          </h2>
+          <p class="text-sm text-gray-600 font-serif-sc leading-relaxed mb-6">
+            面向世界观编剧与角色设计师的无代码工作台。填表式录入人物属性、名号、传记故事与名言，拖拽上传图片自动高质量转压缩为 WebP 格式，实时双向所见即所得预览现代门扉立绘与羊皮纸机密档案。
+          </p>
+
+          <!-- Core Feature Bullets -->
+          <div class="space-y-2.5 mb-7 text-xs text-gray-600 font-serif-sc">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+              <span><strong>填表新建与编辑</strong>：一键新建角色，填表录入姓名、势力、名号、属性键值与传记</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+              <span><strong>内置图片智能压缩</strong>：拖拽任意超大图片，浏览器自动无损压制为 WebP 节省 85%+</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+              <span><strong>门扉档案实时双预览</strong>：即时联动现代门扉立绘拱券、徽记徽章与正文羊皮纸档案</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+              <span><strong>自动保存与配置导出</strong>：本地实时草稿防护，支持一键导出 characters.json</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-5 border-t border-gray-100 flex items-center gap-3">
+          <a href="/studio/character.html" class="flex-1 py-3 px-4 btn-gold rounded-xl text-center text-sm font-serif-sc font-bold flex items-center justify-center gap-2">
+            进入人物工作台 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="/studio/character.html?action=new" class="py-3 px-4 bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-300 rounded-xl text-sm font-serif-sc font-semibold transition-all flex items-center gap-1.5" title="快速新建一个新角色">
+            <i data-lucide="plus" class="w-4 h-4 text-[#9a7442]"></i> 新建人物
+          </a>
+        </div>
+      </div>
+
+      <!-- Studio 2: Map Studio -->
+      <div class="white-gold-card rounded-2xl p-8 relative overflow-hidden flex flex-col justify-between group">
+        <div class="absolute top-0 right-0 w-36 h-36 bg-sky-500/10 rounded-bl-full -mr-8 -mt-8 pointer-events-none group-hover:scale-110 transition-transform"></div>
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-600 shadow-sm">
+              <i data-lucide="map" class="w-7 h-7"></i>
+            </div>
+            <span class="text-[11px] font-mono font-bold px-3 py-1 rounded-full bg-sky-500/10 text-sky-700 border border-sky-500/20">
+              PORTAL 02 · 海陆图志
+            </span>
+          </div>
+
+          <h2 class="text-2xl font-bold font-serif-sc text-gray-900 mb-2 group-hover:text-sky-700 transition-colors flex items-center gap-2">
+            海陆图志 · 地图工坊与测绘中心
+          </h2>
+          <p class="text-sm text-gray-600 font-serif-sc leading-relaxed mb-6">
+            基于新埃斯特拉（五）最新高精底图（natural-ridge-v2），在全景地图画布上傻瓜化标定 111 座城市位置、自由拖拽调整坐标。可视化修改 27 国疆域多边形 SVG、调配代表颜色，管理自然奇观与大洋山脉文字注记。
+          </p>
+
+          <!-- Core Feature Bullets -->
+          <div class="space-y-2.5 mb-7 text-xs text-gray-600 font-serif-sc">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 shrink-0"></i>
+              <span><strong>点选地图新建城市</strong>：点击地图任意处即时定点，弹窗录入城市名、外文名与世界观传记</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 shrink-0"></i>
+              <span><strong>图钉自由拖拽移动</strong>：直接在地图按住城市图钉拖动，松手自动更新经纬坐标</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 shrink-0"></i>
+              <span><strong>GPT 原版 SVG 矢量疆域测绘</strong>：节点连线、几何多边形自动闭合拓扑、29国拖拽分配与 SVG 导出</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 shrink-0"></i>
+              <span><strong>水陆文字精准注记</strong>：27 处大洋、海峡与山脉字号滑块、无级旋转与墨色质感调节</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-5 border-t border-gray-100 flex items-center gap-3">
+          <a href="/studio/map.html" class="flex-1 py-3 px-4 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-center text-sm font-serif-sc transition-all shadow-sm flex items-center justify-center gap-2">
+            进入地图工坊 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="/political-study.html" class="py-3 px-4 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-xl text-sm font-serif-sc font-bold transition-all flex items-center gap-1.5" title="进入 GPT 原版 SVG 矢量节点连线与疆域闭合测绘台">
+            <i data-lucide="vector" class="w-4 h-4 text-[#9a7442]"></i> SVG 疆域测绘台
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Quick Utilities & Export Footnote (Clean White-Gold) -->
+    <div class="border border-gray-200 bg-white rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-serif-sc shadow-sm">
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+        </div>
+        <span>所有编辑操作均优先保存在浏览器本地安全草稿区（LocalStorage），支持随时一键导出为工程文件。</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="downloadFullBackup()" class="px-3.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-300 font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-[#9a7442]"></i> 一键下载全站设定备份
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-gray-200 bg-white py-6 text-center text-xs text-gray-400 font-mono">
+    &copy; 2026 CELESTIAN STUDIO. All Creative Modules Live with Latest Datasets.
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Load actual dynamic counts from latest compiled data
+    async function loadStats() {
+      try {
+        const charRes = await fetch('/character-profile/characters.json');
+        if (charRes.ok) {
+          const chars = await charRes.json();
+          document.getElementById('stat-characters').textContent = chars.length;
+        }
+      } catch (e) {}
+
+      try {
+        const mapRes = await fetch('/studio/data/map-data-latest.json');
+        if (mapRes.ok) {
+          const data = await mapRes.json();
+          document.getElementById('stat-cities').textContent = (data.cities || []).length;
+          document.getElementById('stat-countries').textContent = (data.countries || []).length;
+          document.getElementById('stat-wonders').textContent = (data.landmarks || []).length;
+        }
+      } catch (e) {}
+    }
+    loadStats();
+
+    function downloadFullBackup() {
+      const backup = {
+        exportedAt: new Date().toISOString(),
+        version: 'v2.4-studio-latest',
+        storage: { ...localStorage }
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `celestian-studio-full-backup-${Date.now()}.json`;
+      a.click();
+    }
+  </script>
+</body>
+</html>

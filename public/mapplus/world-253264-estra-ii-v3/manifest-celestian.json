@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "title": "埃斯特拉（二）",
+  "seed": 253264,
+  "width": 21600,
+  "height": 10800,
+  "minZoom": 0,
+  "maxZoom": 6,
+  "imageUrl": "/mapplus/world-253264-estra-ii-v3/map.webp",
+  "projection": "equirect",
+  "latitudeBounds": [
+    -90,
+    90
+  ],
+  "sourceCentralMeridian": -162.43,
+  "style": "celestian-handdrawn",
+  "renderWidth": 4096,
+  "renderHeight": 2048,
+  "coordinateSystemSha256": "84e030735e79fb4c35bc6cf78a335caa2e1d7a601328b257bc38450b6c36812a",
+  "imageSha256": "4e8571824daa07e3fde1b470b4b2398bad28b93f8a602e3d48ebc58c5b9777e5",
+  "archiveSha256": "348d2e5b9e7f511c83f8733cf89b9998ffd1784b4ab167260abe049528149b9f",
+  "worldCheck": "479be4f07f77",
+  "generator": 57,
+  "worldId": "wmw7yd9qqof3jc",
+  "sourceSavedAt": "2026-11-08T14:56:33.346Z",
+  "source": "Civ Atlas",
+  "sourceUrl": "https://github.com/guaner-334/civ-atlas",
+  "mountainsUrl": "/mapplus/world-253264-estra-ii-v3/mountains.svg",
+  "textureUrl": "/mapplus/world-253264-estra-ii-v3/texture.webp",
+  "mountainCount": 503
+}

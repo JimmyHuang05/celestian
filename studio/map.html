@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海陆图志 · 地图测绘与地理工坊 | CELESTIAN STUDIO</title>
+  
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Leaflet Map CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Authoritative Map Atlas Fonts (CelestianAtlasZh & CelestianAtlasEn) -->
+  <link rel="stylesheet" href="/src/fonts/atlas.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8f9fa;
+      color: #1e293b;
+      overflow: hidden;
+    }
+    .font-serif-sc { font-family: 'Noto Serif SC', serif; }
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    #map-container {
+      width: 100%;
+      height: 100%;
+      background-color: #e6dfce;
+    }
+    .leaflet-container {
+      background: #e6dfce !important;
+      font-family: 'Noto Serif SC', serif;
+    }
+
+    /* --- Compact Decluttered Map Markers (Solves Pin Crowding) --- */
+    .poi-gem-marker {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #9a7442;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22), 0 0 6px rgba(212, 181, 142, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .poi-gem-marker .gem-core {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9a7442;
+      transition: transform 0.2s;
+    }
+    .poi-gem-marker:hover, .poi-gem-marker.is-active {
+      transform: scale(1.4);
+      border-color: #845e2c;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3), 0 0 12px rgba(212, 181, 142, 0.8);
+      z-index: 1000 !important;
+    }
+    .poi-gem-marker.is-wonder {
+      border-color: #0284c7;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
+    }
+    .poi-gem-marker.is-wonder .gem-core {
+      background: #0284c7;
+    }
+
+    /* Full Pill Marker */
+    .poi-pill-marker {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #9a7442;
+      border-radius: 9999px;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2.5px 8px 2.5px 6px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15), 0 0 8px rgba(212, 181, 142, 0.3);
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 700;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .poi-pill-marker:hover, .poi-pill-marker.is-active {
+      transform: scale(1.15) translateY(-2px);
+      border-color: #845e2c;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25), 0 0 14px rgba(212, 181, 142, 0.6);
+      z-index: 1000 !important;
+    }
+    .poi-pill-marker.is-wonder {
+      border-color: #0284c7;
+      color: #0369a1;
+      background: #f0f9ff;
+    }
+
+    /* Water & Land Text Markers (Matching Frontend SVG & TextPath Standards) */
+    .text-placement-anchor {
+      background: none !important;
+      border: 0 !important;
+      pointer-events: none !important;
+    }
+    .map-bilingual-label {
+      display: block;
+      position: absolute;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      text-align: center;
+      color: #5c4827;
+      font-family: CelestianAtlasZh, 'Noto Serif SC', serif;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-shadow: 0 1px 2px #f4e5c5, 0 -1px 2px #f4e5c5;
+      line-height: 1.3;
+      cursor: grab;
+      pointer-events: auto;
+      user-select: none;
+      transition: color 0.15s ease, filter 0.15s ease;
+    }
+    .map-bilingual-label:hover, .map-bilingual-label.is-active {
+      color: #9a7442 !important;
+      text-shadow: 0 0 12px rgba(212, 181, 142, 0.9), 0 0 4px #ffffff !important;
+      filter: drop-shadow(0 0 8px rgba(212, 181, 142, 0.8));
+      z-index: 1000 !important;
+    }
+    .map-bilingual-label__title {
+      display: block;
+      font-family: CelestianAtlasZh, 'Noto Serif SC', serif;
+    }
+    .map-bilingual-label__foreign {
+      display: block;
+      font-family: CelestianAtlasEn, 'Cinzel', serif;
+      font-size: 0.42em;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      line-height: 1.4;
+      margin-top: 0.2em;
+    }
+
+    /* Slide-in Drawers */
+    .drawer {
+      transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .drawer-closed {
+      transform: translateX(100%);
+    }
+
+    .sidebar-panel {
+      transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), width 0.28s;
+    }
+    .sidebar-closed {
+      transform: translateX(-100%);
+    }
+
+    .input-field {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      width: 100%;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #d4b58e;
+      box-shadow: 0 0 0 3px rgba(212, 181, 142, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4b58e 0%, #c2a27b 100%);
+      color: #ffffff;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(212, 181, 142, 0.35);
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #dfc39e 0%, #b8966d 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(212, 181, 142, 0.45);
+    }
+
+    .crosshair-cursor {
+      cursor: crosshair !important;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+  </style>
+</head>
+<body class="h-screen flex flex-col antialiased select-none">
+
+  <!-- 1. Top Unified Header (White-Gold Platinum) -->
+  <header class="h-16 bg-white/95 backdrop-blur-md border-b border-gray-200 px-5 flex items-center justify-between shrink-0 z-30 shadow-sm">
+    <!-- Left: Brand & Return -->
+    <div class="flex items-center gap-3.5">
+      <a href="/studio/" class="w-9 h-9 rounded-xl bg-[#d4b58e]/15 border border-[#d4b58e]/35 flex items-center justify-center text-[#9a7442] hover:bg-[#d4b58e] hover:text-white transition-all shadow-sm" title="返回开发者中心门户">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+      </a>
+      <div class="flex items-center gap-2">
+        <h1 class="font-serif-sc font-bold text-base text-gray-900 flex items-center gap-2">
+          <i data-lucide="compass" class="w-5 h-5 text-[#9a7442]"></i> 海陆图志 · 地图工坊
+        </h1>
+        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#d4b58e]/15 text-[#845e2c] border border-[#d4b58e]/30 font-mono font-bold">
+          新埃斯特拉五 · 测绘中枢
+        </span>
+      </div>
+    </div>
+
+    <!-- Center: 3 Simplified Foolproof Mode Tabs (Places & Wonders Unified!) -->
+    <div class="flex items-center bg-gray-100/90 border border-gray-200 p-1 rounded-xl gap-1">
+      <button id="nav-btn-poi" onclick="switchMode('poi')" class="px-4 py-1.5 rounded-lg text-xs font-serif-sc font-bold bg-[#d4b58e] text-white transition-all flex items-center gap-1.5 shadow-sm">
+        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> 地点与奇观 <span id="badge-poi-count" class="text-[10px] bg-white/20 px-1.5 py-0.2 rounded-full font-mono">117</span>
+      </button>
+      <button id="nav-btn-text" onclick="switchMode('text')" class="px-4 py-1.5 rounded-lg text-xs font-serif-sc font-medium text-gray-600 hover:text-gray-900 hover:bg-white/60 transition-all flex items-center gap-1.5">
+        <i data-lucide="type" class="w-3.5 h-3.5"></i> 水陆文字注记 <span id="badge-text-count" class="text-[10px] bg-gray-200 px-1.5 py-0.2 rounded-full font-mono">27</span>
+      </button>
+      <button id="nav-btn-country" onclick="switchMode('country')" class="px-4 py-1.5 rounded-lg text-xs font-serif-sc font-medium text-gray-600 hover:text-gray-900 hover:bg-white/60 transition-all flex items-center gap-1.5">
+        <i data-lucide="vector" class="w-3.5 h-3.5"></i> SVG 疆域编辑 (GPT原版) <span id="badge-country-count" class="text-[10px] bg-gray-200 px-1.5 py-0.2 rounded-full font-mono">62区</span>
+      </button>
+    </div>
+
+    <!-- Right: Map Density & Export Actions -->
+    <div class="flex items-center gap-3">
+      <!-- Pin Density Selector (Solves the crowded overlap screenshot!) -->
+      <div id="density-tools-group" class="hidden lg:flex items-center bg-gray-100 p-0.5 rounded-lg border border-gray-200 text-[11px] font-serif-sc">
+        <button id="density-compact" onclick="setMarkerDensity('compact')" class="px-2.5 py-1 rounded-md font-bold bg-white text-gray-800 shadow-sm" title="紧凑图标，鼠标悬浮显示详情，彻底解决地名重叠">
+          💎 紧凑防遮挡
+        </button>
+        <button id="density-full" onclick="setMarkerDensity('full')" class="px-2.5 py-1 rounded-md text-gray-500 hover:text-gray-800" title="展开全称气泡">
+          🏷️ 全称气泡
+        </button>
+        <button id="density-key" onclick="setMarkerDensity('key')" class="px-2.5 py-1 rounded-md text-gray-500 hover:text-gray-800" title="仅显示首都与奇观">
+          👑 仅重点地标
+        </button>
+      </div>
+
+      <!-- Header Country SVG Editor Tools -->
+      <div id="header-country-actions" class="hidden flex items-center gap-2">
+        <span class="text-xs font-serif-sc text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-lg">
+          📐 GPT 原版 SVG 矢量编辑 · 节点连线 / 拓扑闭合 / 29国拖拽分配
+        </span>
+        <a href="/political-study.html" target="_blank" class="px-3 py-1.5 btn-gold font-bold rounded-lg text-xs font-serif-sc flex items-center gap-1.5 shadow-sm" title="在新窗口打开全屏独立 SVG 测绘台">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i> 全屏独立测绘台
+        </a>
+      </div>
+
+      <!-- Header Text Placement Actions -->
+      <div id="header-text-actions" class="hidden flex items-center gap-2">
+        <span class="text-xs font-serif-sc text-amber-900 bg-amber-50/90 border border-amber-200/90 px-3 py-1 rounded-lg flex items-center gap-1.5">
+          <i data-lucide="spline" class="w-3.5 h-3.5 text-amber-700"></i>
+          双语曲面弧度排版 · 27处权威海陆注记已对齐
+        </span>
+        <a href="/mapplus/migrate?tab=text" target="_blank" class="px-3 py-1.5 btn-gold font-bold rounded-lg text-xs font-serif-sc flex items-center gap-1.5 shadow-sm" title="在新窗口打开 GPT 文字迁移工作台">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i> GPT 迁移工坊
+        </a>
+      </div>
+
+      <div class="h-4 w-px bg-gray-200 hidden sm:block"></div>
+
+      <!-- Action Button -->
+      <button id="btn-header-add" onclick="triggerAddTarget()" class="px-3.5 py-1.5 btn-gold font-bold rounded-lg text-xs font-serif-sc flex items-center gap-1.5 shadow-sm">
+        <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> <span id="header-add-label">新建地点/奇观</span>
+      </button>
+
+      <button onclick="exportMapData()" class="px-3 py-1.5 bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-200 font-bold rounded-lg text-xs font-serif-sc flex items-center gap-1 transition-colors">
+        <i data-lucide="download" class="w-3.5 h-3.5"></i> 导出配置
+      </button>
+
+      <a href="/mapplus/" target="_blank" class="hidden xl:flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 text-gray-600 border border-gray-200 text-xs font-serif-sc" title="在新标签页预览正式地图">
+        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. Main Workspace Layout: Left Sidebar + Center Map + Right Inspector Drawer -->
+  <div class="flex-1 relative flex overflow-hidden">
+
+    <!-- LEFT SIDEBAR: Unified Item Catalog & Search -->
+    <aside id="sidebar-panel" class="sidebar-panel w-80 bg-white border-r border-gray-200 flex flex-col shrink-0 z-20 shadow-md">
+      <!-- Search & Filters -->
+      <div class="p-3.5 border-b border-gray-100 space-y-2.5 bg-gray-50/60">
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-2.5"></i>
+          <input type="text" id="sidebar-search" oninput="handleSearch(this.value)" placeholder="搜索地点、奇观、国家或文字..." class="input-field pl-8 py-1.5 text-xs bg-white">
+        </div>
+
+        <!-- Mode-specific Quick Sub-filters -->
+        <div id="subfilters-container" class="flex items-center gap-1 text-[11px] font-serif-sc overflow-x-auto pb-0.5">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Item List Container -->
+      <div id="sidebar-list" class="flex-1 overflow-y-auto p-2.5 space-y-1.5 font-serif-sc text-xs">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Sidebar Footer Status -->
+      <div class="p-3 border-t border-gray-100 bg-gray-50 text-[11px] font-serif-sc text-gray-500 flex items-center justify-between">
+        <span id="sidebar-status-count">共 117 处地点与奇观</span>
+        <button onclick="fitAllBounds()" class="hover:text-gray-900 text-[#9a7442] font-bold flex items-center gap-1">
+          <i data-lucide="maximize-2" class="w-3 h-3"></i> 查看全图
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAP WORKSPACE (POI & Text Mode) -->
+    <main id="poi-main" class="flex-1 relative overflow-hidden flex flex-col">
+      <div id="map-container"></div>
+
+      <!-- Top Floating Hint Bar (Foolproof operation guide) -->
+      <div class="absolute top-4 left-6 z-[400] flex items-center gap-2 pointer-events-none">
+        <div id="floating-tip" class="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-gray-200/80 shadow-lg text-xs font-serif-sc text-gray-700 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#d4b58e] animate-ping"></span>
+          <span id="tip-text">点击左侧列表或地图上的标记进行编辑；在地图上直接拖拽标记即可重新定位。</span>
+        </div>
+        <button id="btn-cancel-placement" onclick="cancelPlacement()" class="hidden pointer-events-auto px-3 py-1 rounded-full bg-red-500 hover:bg-red-600 text-white text-xs font-serif-sc font-bold shadow-md transition-all">
+          取消放置
+        </button>
+      </div>
+
+      <!-- Bottom Floating Status Bar (Coordinates & Map Controls) -->
+      <div class="absolute bottom-4 left-6 z-[400] flex items-center gap-3">
+        <div class="px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-md border border-gray-200 shadow-md text-xs font-mono text-gray-600 flex items-center gap-3">
+          <span id="coords-text">坐标: X 5400, Y 2600</span>
+          <div class="h-3 w-px bg-gray-200"></div>
+          <span id="zoom-text">缩放: -1.0</span>
+        </div>
+
+        <div class="flex items-center bg-white/95 backdrop-blur-md rounded-xl border border-gray-200 shadow-md p-1 gap-1">
+          <button onclick="map.zoomIn()" class="w-7 h-7 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-700 font-bold" title="放大">＋</button>
+          <button onclick="map.zoomOut()" class="w-7 h-7 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-700 font-bold" title="缩小">−</button>
+          <button onclick="fitAllBounds()" class="w-7 h-7 rounded-lg hover:bg-gray-100 flex items-center justify-center text-gray-700" title="全图居中">
+            <i data-lucide="focus" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3. GPT NATIVE TERRITORY PAINTER EMBED (Country Mode) -->
+    <div id="paint-embed-container" class="hidden flex-1 relative w-full h-full bg-[#1b1c1d]">
+      <iframe id="paint-iframe" class="w-full h-full border-0"></iframe>
+    </div>
+
+    <!-- RIGHT SLIDE-IN INSPECTOR DRAWER -->
+    <aside id="inspector-drawer" class="drawer drawer-closed absolute top-0 right-0 w-[420px] h-full bg-white border-l border-gray-200 shadow-2xl z-[1000] flex flex-col">
+      <!-- Drawer Header -->
+      <div class="h-14 border-b border-gray-100 px-5 flex items-center justify-between shrink-0 bg-gray-50/80">
+        <div class="flex items-center gap-2.5">
+          <span id="drawer-dot" class="w-2.5 h-2.5 rounded-full bg-[#d4b58e]"></span>
+          <h2 id="drawer-title" class="text-sm font-bold font-serif-sc text-gray-900">详情属性编辑</h2>
+        </div>
+        <button onclick="closeInspector()" class="text-gray-400 hover:text-gray-800 p-1.5 rounded-lg hover:bg-gray-200 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body (Form Fields) -->
+      <div id="drawer-body" class="flex-1 overflow-y-auto p-5 space-y-4 font-serif-sc text-xs text-gray-700">
+        <!-- Rendered based on selected item -->
+      </div>
+
+      <!-- Drawer Footer Actions -->
+      <div class="p-4 border-t border-gray-100 bg-gray-50 flex items-center justify-between gap-3 shrink-0">
+        <button id="drawer-btn-delete" class="px-3.5 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-serif-sc font-bold flex items-center gap-1.5 transition-colors">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 删除此项
+        </button>
+        <button onclick="saveInspectorChanges()" class="px-5 py-2 rounded-lg btn-gold font-bold text-xs font-serif-sc flex items-center gap-1.5 shadow-sm transition-all">
+          <i data-lucide="check" class="w-4 h-4"></i> 保存并生效
+        </button>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    // --- Modern Map Coordinate Contract (10800 x 5400 - Equirectangular 2:1) ---
+    const MAP_TRUE_WIDTH = 10800;
+    const MAP_TRUE_HEIGHT = 5400;
+    const MAP_BOUNDS = [[0, 0], [MAP_TRUE_HEIGHT, MAP_TRUE_WIDTH]];
+
+    // --- State ---
+    let map = null;
+    let currentMode = 'poi'; // 'poi' | 'text' | 'country'
+    let markerDensity = 'compact'; // 'compact' | 'full' | 'key'
+    let activeSubFilter = 'all';
+    let searchQuery = '';
+    let isPlacing = false;
+
+    // Unified Master Datasets
+    let pois = []; // Unified Cities + Landmarks
+    let textMarkers = [];
+    let countries = [];
+
+    // Layers
+    let countryLayerGroup = null;
+    let poiLayerGroup = null;
+    let textLayerGroup = null;
+
+    let selectedItem = null;
+    let selectedKind = null; // 'poi' | 'text' | 'country'
+
+    const COUNTRY_COLORS = {
+      '奥兰尼亚帝国': '#cb986c',
+      '布列托尼亚公国': '#b39b75',
+      '琥珀王国': '#eab308',
+      '琥珀共和国': '#38bdf8',
+      '海岸邦联': '#10b981',
+      '赫尔铎王国': '#8993a4',
+      '瓦莱西亚同盟': '#8b9672',
+      '锡里亚共和国': '#918975',
+      '霍亨泰因帝国': '#8b877a',
+      '伊斯法尔崇高国': '#9f8b66',
+      '萨瓦尔迪亚公国': '#8993a4',
+      '奥克塔尼亚公国': '#72947e',
+      '香佩安自由市': '#9b855e',
+      '提洛斯城邦': '#a18d60',
+      '伊奥尼亚同盟': '#688f9d',
+      '法罗斯自治领': '#8a809f',
+      '新大陆殖民地': '#e06c75',
+      '北英普顿殖民领': '#d19a66',
+      '克莱曼尼特别区': '#98c379',
+      '维斯廷自治领': '#56b6c2',
+      '沃龙佐边疆区': '#61afef',
+      '东方大汗国': '#c678dd',
+      '罗德里亚联邦': '#e5c07b',
+      '西海自由港联': '#4fa6ed',
+      '极北探险特区': '#73d13d',
+      '南洋群岛诸邦': '#ff7a45',
+      '内陆中立领': '#b37feb'
+    };
+
+    // --- Init ---
+    async function init() {
+      initMap();
+      await loadMasterDataset();
+      renderAllLayers();
+      switchMode('poi');
+      lucide.createIcons();
+    }
+
+    function initMap() {
+      map = L.map('map-container', {
+        crs: L.CRS.Simple,
+        minZoom: -3,
+        maxZoom: 2,
+        zoomSnap: 0.25,
+        attributionControl: false
+      });
+
+      // Latest high-precision basemap
+      const basemapUrl = '/mapplus/natural-ridge-v2/parchment-hydrology.webp?v=4';
+      L.imageOverlay(basemapUrl, MAP_BOUNDS, { opacity: 1 }).addTo(map);
+
+      map.fitBounds(MAP_BOUNDS);
+      map.setMaxBounds([[-1000, -1000], [MAP_TRUE_HEIGHT + 1000, MAP_TRUE_WIDTH + 1000]]);
+
+      countryLayerGroup = L.layerGroup().addTo(map);
+      poiLayerGroup = L.layerGroup().addTo(map);
+      textLayerGroup = L.layerGroup().addTo(map);
+
+      // Coordinate tracking
+      map.on('mousemove', function(e) {
+        const x = Math.round(e.latlng.lng);
+        const y = Math.round(e.latlng.lat);
+        document.getElementById('coords-text').textContent = `坐标: X ${x}, Y ${y}`;
+      });
+
+      map.on('zoomend', function() {
+        document.getElementById('zoom-text').textContent = `缩放: ${map.getZoom().toFixed(1)}`;
+      });
+
+      // Click on map
+      map.on('click', function(e) {
+        if (isPlacing) {
+          executePlacement(e.latlng);
+        } else {
+          closeInspector();
+        }
+      });
+    }
+
+    // --- Load Master Datasets ---
+    async function loadMasterDataset() {
+      // Clean up deprecated v2, v3, and v4 drafts with stale/misaligned data
+      localStorage.removeItem('celestian_studio_master_v2');
+      localStorage.removeItem('celestian_studio_master_v3');
+      localStorage.removeItem('celestian_studio_master_v4');
+
+      // 1. Check LocalStorage v5
+      let cached = null;
+      const local = localStorage.getItem('celestian_studio_master_v5');
+      if (local) {
+        try {
+          const parsed = JSON.parse(local);
+          if (parsed.pois && parsed.pois.length && parsed.textMarkers?.length >= 20 && parsed.countries?.length >= 20) {
+            cached = parsed;
+          }
+        } catch (e) {}
+      }
+
+      // 2. Fetch from compiled latest dataset (hydrates scenes and master references)
+      try {
+        const res = await fetch('/studio/data/map-data-latest.json?v=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (cached) {
+            pois = cached.pois;
+            textMarkers = cached.textMarkers;
+            countries = cached.countries || [];
+            // Hydrate scenes from authoritative data if missing in cache
+            const sceneMap = new Map((data.pois || []).map(p => [p.id, p.scenes || []]));
+            pois.forEach(p => {
+              if (!p.scenes || !p.scenes.length) {
+                p.scenes = (sceneMap.get(p.id) || []).map(sc => ({ ...sc }));
+              }
+            });
+          } else {
+            pois = data.pois && data.pois.length ? data.pois : [];
+            textMarkers = data.textMarkers || [];
+            countries = data.countries || [];
+          }
+
+          saveMasterDataset();
+          updateHeaderCounts();
+          return;
+        }
+      } catch (e) {
+        console.error('Error loading dataset', e);
+        if (cached) {
+          pois = cached.pois;
+          textMarkers = cached.textMarkers;
+          countries = cached.countries || [];
+          updateHeaderCounts();
+          return;
+        }
+      }
+    }
+
+    function saveMasterDataset() {
+      const payload = {
+        updatedAt: Date.now(),
+        pois,
+        textMarkers,
+        countries
+      };
+      localStorage.setItem('celestian_studio_master_v5', JSON.stringify(payload));
+      updateHeaderCounts();
+      syncStudioTextToProject();
+    }
+
+    async function syncStudioTextToProject() {
+      try {
+        const handshake = await fetch('/__mapplus/archive', { cache: 'no-store' });
+        if (!handshake.ok) return;
+        const { token } = await handshake.json();
+        const entries = {};
+        textMarkers.forEach(t => {
+          const pLat = (t.lat / MAP_TRUE_HEIGHT - 1) * 1024;
+          const pLng = (t.lng / MAP_TRUE_WIDTH) * 2048;
+          entries[t.id] = {
+            size: t.size || 28,
+            position: [pLat, pLng],
+            rotation: t.angle || 0,
+            curve: t.curve || null,
+            title: t.text,
+            foreignTitle: t.foreign || '',
+            updatedAt: Date.now()
+          };
+        });
+        await fetch('/__mapplus/archive', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-Placement-Token': token },
+          body: JSON.stringify({ key: 'celestian-text-placement-v1', entries, mode: 'patch' })
+        });
+      } catch (e) {
+        console.warn('Could not sync to project placement archive', e);
+      }
+    }
+
+    async function resetTextToMaster() {
+      try {
+        const res = await fetch('/studio/data/map-data-latest.json?v=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          textMarkers = data.textMarkers || [];
+          saveMasterDataset();
+          renderTextMarkers();
+          renderSidebarList();
+          const tip = document.getElementById('tip-text');
+          if (tip) tip.textContent = '已成功将 27 处海域与水陆文字重新对齐至权威水体坐标！';
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function updateHeaderCounts() {
+      const poiCountEl = document.getElementById('badge-poi-count');
+      const textCountEl = document.getElementById('badge-text-count');
+      const countryCountEl = document.getElementById('badge-country-count');
+      if (poiCountEl) poiCountEl.textContent = pois.length;
+      if (textCountEl) textCountEl.textContent = textMarkers.length;
+      if (countryCountEl) countryCountEl.textContent = countries.length ? `${countries.length}国` : '25国';
+    }
+
+    // --- Layer Rendering ---
+    function renderAllLayers() {
+      renderCountries();
+      renderPOIs();
+      renderTextMarkers();
+    }
+
+    // 1. POI Layer (Unified Cities + Wonders)
+    function renderPOIs() {
+      poiLayerGroup.clearLayers();
+
+      pois.forEach(poi => {
+        // Density filter
+        if (markerDensity === 'key' && !poi.isWonder && !poi.type.includes('首都') && !poi.type.includes('主城')) {
+          return;
+        }
+
+        const dotColor = poi.isWonder ? '#0284c7' : (COUNTRY_COLORS[poi.country] || '#9a7442');
+        let iconHtml = '';
+        let iconSize = [18, 18];
+        let iconAnchor = [9, 9];
+
+        if (markerDensity === 'compact') {
+          // Elegant Jewel Dot with rich hover tooltip
+          iconHtml = `
+            <div class="poi-gem-marker ${poi.isWonder ? 'is-wonder' : ''} ${selectedItem?.id === poi.id ? 'is-active' : ''}" style="border-color: ${dotColor};" title="${poi.name} · ${poi.type} (${poi.country})">
+              <span class="gem-core" style="background-color: ${dotColor};"></span>
+            </div>
+          `;
+          iconSize = [18, 18];
+          iconAnchor = [9, 9];
+        } else {
+          // Full Pill Badge
+          iconHtml = `
+            <div class="poi-pill-marker ${poi.isWonder ? 'is-wonder' : ''} ${selectedItem?.id === poi.id ? 'is-active' : ''}" style="border-color: ${dotColor};">
+              <span style="width:7px; height:7px; border-radius:50%; background-color:${dotColor};"></span>
+              <span>${poi.name}</span>
+            </div>
+          `;
+          iconSize = [88, 22];
+          iconAnchor = [44, 11];
+        }
+
+        const icon = L.divIcon({
+          className: 'custom-poi-icon',
+          html: iconHtml,
+          iconSize: iconSize,
+          iconAnchor: iconAnchor
+        });
+
+        const marker = L.marker([poi.lat, poi.lng], {
+          icon: icon,
+          draggable: true
+        });
+
+        // Tooltip
+        marker.bindTooltip(`<strong>${poi.name}</strong> <span style="font-size:10px; color:#78716c;">${poi.foreign_title ? poi.foreign_title + ' · ' : ''}${poi.type}</span>`, {
+          direction: 'top',
+          offset: [0, -10],
+          className: 'poi-tooltip'
+        });
+
+        // Drag to reposition
+        marker.on('dragend', function(e) {
+          const pos = e.target.getLatLng();
+          poi.lat = Math.round(pos.lat);
+          poi.lng = Math.round(pos.lng);
+          saveMasterDataset();
+          openPOIInspector(poi);
+        });
+
+        marker.on('click', function(e) {
+          L.DomEvent.stopPropagation(e);
+          openPOIInspector(poi);
+        });
+
+        poiLayerGroup.addLayer(marker);
+      });
+    }
+
+    // 2. Water & Land Text Markers (Matching Frontend SVG & TextPath Standards)
+    function hasLabelCurve(row) {
+      if (row.curve?.enabled === false) return false;
+      return Boolean(row.curve?.enabled) || Number.isFinite(row.curve?.curvature) || /格[莱萊]德之海$/.test(row.text || row.title || '');
+    }
+
+    function curveSeaLabel(group, row, f, x, y) {
+      if (!hasLabelCurve(row)) return null;
+      const ns = 'http://www.w3.org/2000/svg';
+      group.dataset.curvedSea = 'true';
+      const defs = document.createElementNS(ns, 'defs');
+      let lines = [
+        { points: [[-9, 6], [-6, 0.5], [0, -1.8], [5, -1.8]], length: 13.2 },
+        { points: [[-5, 4.6], [-2, 1.6], [1, 0.5], [3.8, 0.4]], length: 7.4 }
+      ];
+      const foreign = row.foreign || row.foreignTitle || row.foreign_title || '';
+      const title = row.text || row.title || '';
+      const spread = Number.isFinite(row.curve?.spread) ? Math.max(0.8, Math.min(8, row.curve.spread)) : 1.35;
+
+      if (Number.isFinite(row.curve?.curvature)) {
+        const k = Math.max(-100, Math.min(100, row.curve.curvature)) / 100;
+        const minZh = [...title].length * 1.5;
+        const minEn = foreign.length * 0.42;
+        const width = Math.max(6, Math.min(60, Math.max(minZh, minEn) * spread));
+        const ratio = Number.isFinite(row.curve?.foreignScale) ? Math.max(0.35, Math.min(1, row.curve.foreignScale)) : Math.min(0.85, Math.max(0.62, foreign.length * 0.27 / width));
+        const gap = Number.isFinite(row.curve?.foreignGap) ? Math.max(0.5, Math.min(6, row.curve.foreignGap)) : 0.7 * 1.1;
+        lines = [1, ratio].map((scale, i) => {
+          const w = width * scale, h = k * width * 0.25 * scale * scale, g = i * gap;
+          return { points: [[-w/2, h + g], [-w/6, -h/3 + g], [w/6, -h/3 + g], [w/2, h + g]], length: w * 0.96 };
+        });
+      } else if (row.curve) {
+        const defaultCurve = { enabled: true, width: 14, bend: 3, rise: 5, gap: 1.8, foreignScale: 0.68 };
+        const c = { ...defaultCurve, ...row.curve };
+        const clamp = (v, a, b, fallback) => Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : fallback;
+        const width = clamp(c.width, 4, 24, 14), bend = clamp(c.bend, -8, 8, 3), rise = clamp(c.rise, -12, 12, 5), gap = clamp(c.gap, 0.5, 6, 1.8), ratio = clamp(c.foreignScale, 0.35, 1, 0.68);
+        lines = [1, ratio].map((scale, i) => {
+          const w = width * scale, r = rise * scale, g = i * gap;
+          return { points: [[-w/2, r/2 + g], [-w/6, r/6 - bend * scale + g], [w/6, -r/6 - bend * scale + g], [w/2, -r/2 + g]], length: w * 0.92 };
+        });
+      }
+      for (const [i, text] of [...group.querySelectorAll('text')].entries()) {
+        const line = lines[i]; if (!line) continue;
+        const id = `${group.id}-arc-${i}`, path = document.createElementNS(ns, 'path');
+        const p = line.points.map(([a, b]) => `${a * f} ${b * f}`);
+        path.id = id; path.setAttribute('d', `M${p[0]} C${p.slice(1).join(' ')}`); defs.append(path);
+        const content = text.textContent, tp = document.createElementNS(ns, 'textPath');
+        tp.setAttribute('href', `#${id}`);
+        tp.setAttribute('startOffset', '50%');
+        // Do not force textLength/lengthAdjust="spacing" which triggers Chromium HarfBuzz subpixel collapse!
+        // Instead, apply natural font rendering with generous letter-spacing when spread > 1
+        if (spread > 1.05) {
+          text.setAttribute('letter-spacing', `${((spread - 1) * 0.18).toFixed(3)}em`);
+        }
+        tp.textContent = content;
+        text.replaceChildren(tp);
+        text.removeAttribute('y');
+      }
+      group.prepend(defs);
+    }
+
+    function createMapTextElement(txt) {
+      const element = document.createElement('span');
+      element.className = `map-bilingual-label ${selectedItem?.id === txt.id ? 'is-active' : ''}`;
+      element.style.color = txt.color || '#5c4827';
+      element.style.fontSize = `${txt.size || 26}px`;
+
+      const title = txt.text || txt.title || '';
+      const foreign = txt.foreign || txt.foreignTitle || txt.foreign_title || '';
+
+      if (hasLabelCurve(txt)) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        const g = document.createElementNS(ns, 'g');
+        const cleanId = (txt.id || Math.random().toString(36).slice(2)).replace(/[^a-zA-Z0-9_-]/g, '_');
+        g.id = 'curve-' + cleanId;
+        g.setAttribute('text-anchor', 'middle');
+        g.setAttribute('fill', txt.color || '#5c4827');
+
+        const textZh = document.createElementNS(ns, 'text');
+        textZh.textContent = title;
+        textZh.setAttribute('font-family', 'CelestianAtlasZh, serif');
+        textZh.setAttribute('font-size', '1');
+        textZh.style.pointerEvents = 'auto';
+        g.append(textZh);
+
+        if (foreign) {
+          const textEn = document.createElementNS(ns, 'text');
+          textEn.textContent = foreign;
+          textEn.setAttribute('font-family', 'CelestianAtlasEn, serif');
+          textEn.setAttribute('font-size', '0.42');
+          textEn.style.pointerEvents = 'auto';
+          g.append(textEn);
+        }
+
+        curveSeaLabel(g, txt, 1, 0, 0);
+        svg.append(g);
+        svg.setAttribute('viewBox', '-32 -32 64 64');
+        Object.assign(svg.style, {
+          position: 'absolute',
+          left: '-31.5em',
+          top: '-31.5em',
+          width: '64em',
+          height: '64em',
+          overflow: 'visible',
+          pointerEvents: 'none'
+        });
+        Object.assign(element.style, {
+          width: '1em',
+          height: '1em',
+          textShadow: 'none'
+        });
+        element.append(svg);
+      } else {
+        const titleEl = document.createElement('span');
+        titleEl.className = 'map-bilingual-label__title';
+        titleEl.textContent = title;
+        element.append(titleEl);
+
+        if (foreign) {
+          const foreignEl = document.createElement('span');
+          foreignEl.className = 'map-bilingual-label__foreign';
+          foreignEl.textContent = foreign;
+          element.append(foreignEl);
+        }
+      }
+      return element;
+    }
+
+    function renderTextMarkers() {
+      textLayerGroup.clearLayers();
+
+      textMarkers.forEach(txt => {
+        const el = createMapTextElement(txt);
+        const rot = Number(txt.angle ?? txt.rotation ?? 0);
+        el.style.transform = `translate(-50%, -50%) rotate(${rot}deg)`;
+
+        const icon = L.divIcon({
+          className: 'text-placement-anchor',
+          html: el,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0]
+        });
+
+        const marker = L.marker([txt.lat, txt.lng], {
+          icon: icon,
+          draggable: true
+        });
+
+        marker.on('dragend', function(e) {
+          const pos = e.target.getLatLng();
+          txt.lat = Math.round(pos.lat * 10) / 10;
+          txt.lng = Math.round(pos.lng * 10) / 10;
+          saveMasterDataset();
+          openTextInspector(txt);
+        });
+
+        marker.on('click', function(e) {
+          L.DomEvent.stopPropagation(e);
+          openTextInspector(txt);
+        });
+
+        textLayerGroup.addLayer(marker);
+      });
+    }
+
+    // 3. Country Territories Layer (Authoritative Coast-Snapped Vectors)
+    function renderCountries() {
+      countryLayerGroup.clearLayers();
+      if (!countries || !countries.length) return;
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const svgEl = document.createElementNS(ns, 'svg');
+      svgEl.setAttribute('viewBox', '0 0 2048 1024');
+      svgEl.setAttribute('preserveAspectRatio', 'none');
+      svgEl.style.pointerEvents = 'none';
+
+      // Disputed territory hatch pattern
+      const defs = document.createElementNS(ns, 'defs');
+      defs.innerHTML = `
+        <pattern id="political-disputed-hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <path d="M0 0V3" stroke="#69513d" stroke-width=".65" />
+        </pattern>
+      `;
+      svgEl.appendChild(defs);
+
+      countries.forEach(c => {
+        if (!c.path) return;
+        try {
+          const pathEl = document.createElementNS(ns, 'path');
+          pathEl.setAttribute('d', c.path);
+          pathEl.setAttribute('fill', c.color || '#a65e55');
+          pathEl.setAttribute('fill-opacity', String(c.opacity ?? 0.28));
+          pathEl.setAttribute('stroke', c.color || '#a65e55');
+          pathEl.setAttribute('stroke-width', String(c.strokeWidth || 0.75));
+          pathEl.setAttribute('stroke-linejoin', 'round');
+          pathEl.setAttribute('fill-rule', 'evenodd');
+          pathEl.style.pointerEvents = 'auto';
+          pathEl.style.cursor = 'pointer';
+
+          pathEl.onclick = (e) => {
+            e.stopPropagation();
+            openCountryInspector(c);
+          };
+
+          svgEl.appendChild(pathEl);
+        } catch (e) {
+          console.error('Failed to render country SVG', c.name, e);
+        }
+      });
+
+      const svgBounds = [[0, 0], [MAP_TRUE_HEIGHT, MAP_TRUE_WIDTH]];
+      L.svgOverlay(svgEl, svgBounds).addTo(countryLayerGroup);
+    }
+
+    // --- Mode Switching ---
+    function switchMode(mode) {
+      currentMode = mode;
+      cancelPlacement();
+      closeInspector();
+
+      const poiMain = document.getElementById('poi-main');
+      const sidebarPanel = document.getElementById('sidebar-panel');
+      const paintEmbed = document.getElementById('paint-embed-container');
+      const paintIframe = document.getElementById('paint-iframe');
+      const densityTools = document.getElementById('density-tools-group');
+      const headerAddBtn = document.getElementById('btn-header-add');
+      const headerCountryActions = document.getElementById('header-country-actions');
+      const headerTextActions = document.getElementById('header-text-actions');
+
+      // Update Nav Buttons
+      ['poi', 'text', 'country'].forEach(m => {
+        const btn = document.getElementById(`nav-btn-${m}`);
+        if (m === mode) {
+          btn.className = 'px-4 py-1.5 rounded-lg text-xs font-serif-sc font-bold bg-[#d4b58e] text-white transition-all flex items-center gap-1.5 shadow-sm';
+        } else {
+          btn.className = 'px-4 py-1.5 rounded-lg text-xs font-serif-sc font-medium text-gray-600 hover:text-gray-900 hover:bg-white/60 transition-all flex items-center gap-1.5';
+        }
+      });
+
+      if (mode === 'country') {
+        // --- 1. Switch to GPT Native Paint Studio Embed ---
+        if (poiMain) poiMain.classList.add('hidden');
+        if (sidebarPanel) sidebarPanel.classList.add('hidden');
+        if (paintEmbed) paintEmbed.classList.remove('hidden');
+        if (densityTools) densityTools.classList.add('hidden');
+        if (headerAddBtn) headerAddBtn.classList.add('hidden');
+        if (headerCountryActions) headerCountryActions.classList.remove('hidden');
+        if (headerTextActions) headerTextActions.classList.add('hidden');
+
+        if (paintIframe && (!paintIframe.src || !paintIframe.src.includes('/political-study.html'))) {
+          paintIframe.src = '/political-study.html';
+        }
+      } else {
+        // --- 2. Switch to Studio Map Canvas (POI / Text) ---
+        if (paintEmbed) paintEmbed.classList.add('hidden');
+        if (poiMain) poiMain.classList.remove('hidden');
+        if (sidebarPanel) sidebarPanel.classList.remove('hidden');
+        if (headerCountryActions) headerCountryActions.classList.add('hidden');
+        if (headerAddBtn) headerAddBtn.classList.remove('hidden');
+
+        if (mode === 'text') {
+          if (densityTools) densityTools.classList.add('hidden');
+          if (headerTextActions) headerTextActions.classList.remove('hidden');
+        } else {
+          if (densityTools) densityTools.classList.remove('hidden');
+          if (headerTextActions) headerTextActions.classList.add('hidden');
+        }
+
+        const addLabel = document.getElementById('header-add-label');
+        if (mode === 'poi') addLabel.textContent = '新建地点/奇观';
+        else if (mode === 'text') addLabel.textContent = '新建水陆注记';
+
+        renderSubFilters();
+        renderSidebarList();
+        if (map) setTimeout(() => map.invalidateSize(), 50);
+      }
+
+      lucide.createIcons();
+    }
+
+    // --- Sub-filters in Sidebar ---
+    function renderSubFilters() {
+      const container = document.getElementById('subfilters-container');
+      activeSubFilter = 'all';
+
+      if (currentMode === 'poi') {
+        const wonderCount = pois.filter(p => p.isWonder).length;
+        const cityCount = pois.filter(p => !p.isWonder).length;
+        container.innerHTML = `
+          <button onclick="setSubFilter('all')" id="subfilter-all" class="px-2.5 py-1 rounded-md bg-[#d4b58e] text-white font-bold whitespace-nowrap">全部 (${pois.length})</button>
+          <button onclick="setSubFilter('city')" id="subfilter-city" class="px-2.5 py-1 rounded-md bg-white border border-gray-200 text-gray-600 hover:text-gray-900 whitespace-nowrap">城市 (${cityCount})</button>
+          <button onclick="setSubFilter('wonder')" id="subfilter-wonder" class="px-2.5 py-1 rounded-md bg-white border border-gray-200 text-sky-700 hover:text-sky-900 whitespace-nowrap">奇观与遗迹 (${wonderCount})</button>
+        `;
+      } else if (currentMode === 'text') {
+        const oceanCount = textMarkers.filter(t => t.text.includes('海') || t.text.includes('洋')).length;
+        const straitCount = textMarkers.filter(t => t.text.includes('峡') || t.text.includes('湾') || t.text.includes('湖') || t.text.includes('渊')).length;
+        container.innerHTML = `
+          <button onclick="setSubFilter('all')" id="subfilter-all" class="px-2 py-1 rounded-md bg-[#d4b58e] text-white font-bold whitespace-nowrap">全部 (${textMarkers.length})</button>
+          <button onclick="setSubFilter('ocean')" id="subfilter-ocean" class="px-2 py-1 rounded-md bg-white border border-gray-200 text-gray-600 hover:text-gray-900 whitespace-nowrap">大洋海域 (${oceanCount})</button>
+          <button onclick="setSubFilter('strait')" id="subfilter-strait" class="px-2 py-1 rounded-md bg-white border border-gray-200 text-gray-600 hover:text-gray-900 whitespace-nowrap">海峡海湾 (${straitCount})</button>
+          <button onclick="resetTextToMaster()" class="px-2 py-1 rounded-md bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 font-bold whitespace-nowrap ml-auto" title="一键对齐权威水域经纬度">⟲ 对齐水域</button>
+        `;
+      } else if (currentMode === 'country') {
+        container.innerHTML = `
+          <button onclick="setSubFilter('all')" id="subfilter-all" class="px-2.5 py-1 rounded-md bg-[#d4b58e] text-white font-bold whitespace-nowrap">27 国全览</button>
+        `;
+      }
+    }
+
+    function setSubFilter(filter) {
+      activeSubFilter = filter;
+      const buttons = document.getElementById('subfilters-container').querySelectorAll('button');
+      buttons.forEach(btn => {
+        if (btn.id === `subfilter-${filter}`) {
+          btn.className = 'px-2.5 py-1 rounded-md bg-[#d4b58e] text-white font-bold whitespace-nowrap';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-md bg-white border border-gray-200 text-gray-600 hover:text-gray-900 whitespace-nowrap';
+        }
+      });
+      renderSidebarList();
+    }
+
+    // --- Sidebar Item Catalog ---
+    function renderSidebarList() {
+      const listEl = document.getElementById('sidebar-list');
+      const countEl = document.getElementById('sidebar-status-count');
+      const q = searchQuery.trim().toLowerCase();
+
+      if (currentMode === 'poi') {
+        let filtered = pois.filter(p => {
+          if (activeSubFilter === 'city' && p.isWonder) return false;
+          if (activeSubFilter === 'wonder' && !p.isWonder) return false;
+          if (q) {
+            return p.name.toLowerCase().includes(q) || (p.foreign_title || '').toLowerCase().includes(q) || (p.country || '').toLowerCase().includes(q);
+          }
+          return true;
+        });
+
+        countEl.textContent = `共 ${filtered.length} 处地点 / 奇观`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="p-6 text-center text-gray-400">未找到符合条件的地点</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(poi => {
+          const isSelected = selectedItem?.id === poi.id;
+          const color = poi.isWonder ? '#0284c7' : (COUNTRY_COLORS[poi.country] || '#9a7442');
+          return `
+            <div onclick="selectPOIFromSidebar('${poi.id}')" class="p-2.5 rounded-xl border ${isSelected ? 'bg-[#d4b58e]/10 border-[#d4b58e]' : 'bg-gray-50/70 hover:bg-gray-100 border-gray-200'} cursor-pointer transition-all flex items-center justify-between group shadow-sm">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-3 h-3 rounded-full shrink-0 border border-black/10" style="background-color: ${color}"></span>
+                <div class="truncate">
+                  <div class="font-bold text-gray-800 group-hover:text-[#9a7442] truncate flex items-center gap-1.5">
+                    <span>${poi.name}</span>
+                    ${poi.isWonder ? '<span class="text-[9px] px-1.5 py-0.2 rounded bg-sky-100 text-sky-700 font-normal">奇观</span>' : ''}
+                    ${poi.scenes?.length ? `<span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-50 text-amber-800 border border-amber-200/80 font-normal">📷 ${poi.scenes.length}</span>` : ''}
+                  </div>
+                  <div class="text-[10px] text-gray-400 truncate">${poi.country} · ${poi.type}</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-mono text-gray-400 group-hover:text-[#9a7442] shrink-0">X ${poi.lng}</span>
+            </div>
+          `;
+        }).join('');
+
+      } else if (currentMode === 'text') {
+        let filtered = textMarkers.filter(t => {
+          if (activeSubFilter === 'ocean' && !t.text.includes('海') && !t.text.includes('洋')) return false;
+          if (activeSubFilter === 'strait' && !t.text.includes('峡') && !t.text.includes('湾') && !t.text.includes('湖') && !t.text.includes('渊')) return false;
+          if (q) return t.text.toLowerCase().includes(q) || (t.foreign || '').toLowerCase().includes(q);
+          return true;
+        });
+
+        countEl.textContent = `共 ${filtered.length} 条文字注记`;
+
+        listEl.innerHTML = filtered.map(txt => {
+          const isSelected = selectedItem?.id === txt.id;
+          const isCurved = hasLabelCurve(txt);
+          return `
+            <div onclick="selectTextFromSidebar('${txt.id}')" class="p-2.5 rounded-xl border ${isSelected ? 'bg-[#d4b58e]/10 border-[#d4b58e]' : 'bg-gray-50/70 hover:bg-gray-100 border-gray-200'} cursor-pointer transition-all flex items-center justify-between group shadow-sm">
+              <div class="truncate">
+                <div class="font-bold text-gray-800 group-hover:text-[#9a7442] truncate flex items-center gap-1.5">
+                  <span>${txt.text}</span>
+                  ${txt.foreign ? `<span class="text-[10px] text-gray-400 font-cinzel truncate font-normal">${txt.foreign}</span>` : ''}
+                  ${isCurved ? `<span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-bold shrink-0">曲面</span>` : ''}
+                </div>
+                <div class="text-[10px] text-gray-400 font-mono">X ${txt.lng} · Y ${txt.lat} · ${txt.size || 26}px ${txt.angle ? `· ${txt.angle}°` : ''}</div>
+              </div>
+              <span class="text-[11px] font-bold text-gray-400 group-hover:text-[#9a7442] shrink-0 ml-1">编辑 ➔</span>
+            </div>
+          `;
+        }).join('');
+
+      } else if (currentMode === 'country') {
+        let filtered = countries.filter(c => {
+          if (q) return c.name.toLowerCase().includes(q);
+          return true;
+        });
+
+        countEl.textContent = `共 ${filtered.length} 个国家主权疆域`;
+
+        listEl.innerHTML = filtered.map(c => {
+          const isSelected = selectedItem?.id === c.id;
+          return `
+            <div onclick="selectCountryFromSidebar(${c.id})" class="p-2.5 rounded-xl border ${isSelected ? 'bg-[#d4b58e]/10 border-[#d4b58e]' : 'bg-gray-50/70 hover:bg-gray-100 border-gray-200'} cursor-pointer transition-all flex items-center justify-between group shadow-sm">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-3.5 h-3.5 rounded-full shrink-0 border border-black/10" style="background-color: ${c.color}"></span>
+                <span class="font-bold text-gray-800 group-hover:text-[#9a7442] truncate">${c.name}</span>
+              </div>
+              <span class="text-[10px] font-mono text-gray-400 group-hover:text-[#9a7442]">设置 ➔</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderSidebarList();
+    }
+
+    function setMarkerDensity(mode) {
+      markerDensity = mode;
+      ['compact', 'full', 'key'].forEach(m => {
+        const btn = document.getElementById(`density-${m}`);
+        if (m === mode) {
+          btn.className = 'px-2.5 py-1 rounded-md font-bold bg-white text-gray-800 shadow-sm';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-md text-gray-500 hover:text-gray-800';
+        }
+      });
+      renderPOIs();
+    }
+
+    // --- Sidebar Selection Actions ---
+    function selectPOIFromSidebar(id) {
+      const poi = pois.find(p => p.id === id);
+      if (!poi) return;
+      map.flyTo([poi.lat, poi.lng], 0.25, { duration: 0.8 });
+      openPOIInspector(poi);
+    }
+
+    function selectTextFromSidebar(id) {
+      const txt = textMarkers.find(t => t.id === id);
+      if (!txt) return;
+      map.flyTo([txt.lat, txt.lng], 0, { duration: 0.8 });
+      openTextInspector(txt);
+    }
+
+    function selectCountryFromSidebar(id) {
+      const c = countries.find(item => item.id === id);
+      if (!c) return;
+      openCountryInspector(c);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function collectScenesFromDOM() {
+      if (!selectedItem || selectedKind !== 'poi') return;
+      const cards = document.querySelectorAll('.scene-card-item');
+      const updated = [];
+      cards.forEach(card => {
+        const title = card.querySelector('.inp-scene-title')?.value?.trim() || '';
+        const foreign = card.querySelector('.inp-scene-foreign')?.value?.trim() || '';
+        const image = card.querySelector('.inp-scene-image')?.value?.trim() || '';
+        const desc = card.querySelector('.inp-scene-desc')?.value?.trim() || '';
+        if (title || foreign || image || desc) {
+          updated.push({
+            title: title || '未命名风物',
+            foreign_title: foreign,
+            image,
+            description: desc,
+            alt: title || ''
+          });
+        }
+      });
+      selectedItem.scenes = updated;
+    }
+
+    function renderPOIScenes() {
+      const container = document.getElementById('poi-scenes-container');
+      if (!container || !selectedItem || selectedKind !== 'poi') return;
+      const scenes = selectedItem.scenes || [];
+
+      const badge = document.getElementById('scene-count-badge');
+      if (badge) badge.textContent = `${scenes.length} 处`;
+
+      if (scenes.length === 0) {
+        container.innerHTML = `
+          <div class="p-4 border-2 border-dashed border-gray-200 rounded-xl text-center text-gray-400 space-y-2">
+            <i data-lucide="image" class="w-6 h-6 mx-auto text-gray-300"></i>
+            <p class="text-xs">该城市暂无附属风物记录</p>
+            <button type="button" onclick="addNewSceneToCurrentPOI()" 
+                    class="px-3 py-1 rounded-lg bg-amber-100/80 hover:bg-amber-200 text-amber-900 text-xs font-bold transition-colors">
+              + 添加第一处风物
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = scenes.map((scene, idx) => `
+        <div class="scene-card-item p-3.5 bg-white border border-gray-200/90 hover:border-amber-300 rounded-xl shadow-xs space-y-2.5 transition-all" data-index="${idx}">
+          <!-- Card Header -->
+          <div class="flex items-center justify-between pb-2 border-b border-gray-100">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-mono font-bold flex items-center justify-center shrink-0">
+                ${idx + 1}
+              </span>
+              <span class="font-bold text-gray-800 truncate text-xs scene-title-display">
+                ${escapeHtml(scene.title || '新风物景致')}
+              </span>
+              ${scene.foreign_title ? `<span class="text-[10px] text-gray-400 truncate hidden sm:inline">${escapeHtml(scene.foreign_title)}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleSceneCollapse(${idx})" class="p-1 text-gray-400 hover:text-gray-700 rounded transition-colors" title="折叠/展开">
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 scene-chevron-${idx}"></i>
+              </button>
+              <button type="button" onclick="removeSceneFromCurrentPOI(${idx})" class="p-1 text-red-400 hover:text-red-600 rounded transition-colors" title="移除风物">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Details Form -->
+          <div class="scene-fields-${idx} space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-gray-500 font-medium mb-0.5">风物名称 (中文)</label>
+                <input type="text" class="input-field inp-scene-title text-xs py-1" 
+                       value="${escapeHtml(scene.title || '')}" 
+                       oninput="updateSceneTitleDisplay(this, ${idx})"
+                       placeholder="例如：白石海滨、水晶池">
+              </div>
+              <div>
+                <label class="block text-[11px] text-gray-500 font-medium mb-0.5">外文名 / 别称</label>
+                <input type="text" class="input-field inp-scene-foreign text-xs py-1 font-sans" 
+                       value="${escapeHtml(scene.foreign_title || '')}" 
+                       placeholder="例如：Riva Bianca">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-gray-500 font-medium mb-0.5">图片路径 / WebP 预览</label>
+              <input type="text" class="input-field inp-scene-image text-xs py-1 font-mono" 
+                     value="${escapeHtml(scene.image || '')}" 
+                     oninput="updateSceneImagePreview(this, ${idx})"
+                     placeholder="/gallery/scenes/...webp">
+              ${scene.image ? `
+                <div class="mt-1.5 h-28 rounded-lg overflow-hidden border border-gray-200 bg-gray-50 relative group">
+                  <img src="${scene.image}" class="w-full h-full object-cover scene-preview-img-${idx}" 
+                       onerror="this.style.display='none'" alt="${escapeHtml(scene.title || '')}">
+                </div>
+              ` : `
+                <div class="mt-1.5 h-16 rounded-lg border border-dashed border-gray-200 bg-gray-50 flex items-center justify-center text-[10px] text-gray-400 scene-preview-box-${idx}">
+                  暂未指定图片
+                </div>
+              `}
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-gray-500 font-medium mb-0.5">风物描述与历史典故</label>
+              <textarea rows="3" class="input-field inp-scene-desc text-xs py-1 leading-relaxed" 
+                        placeholder="介绍该风物的由来、景观特色或历史典故...">${escapeHtml(scene.description || '')}</textarea>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function addNewSceneToCurrentPOI() {
+      if (!selectedItem) return;
+      collectScenesFromDOM();
+      if (!selectedItem.scenes) selectedItem.scenes = [];
+      selectedItem.scenes.push({
+        title: '',
+        foreign_title: '',
+        image: '',
+        description: '',
+        alt: ''
+      });
+      renderPOIScenes();
+      const allInputs = document.querySelectorAll('.inp-scene-title');
+      if (allInputs.length) {
+        const last = allInputs[allInputs.length - 1];
+        last.focus();
+        last.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function removeSceneFromCurrentPOI(idx) {
+      if (!selectedItem || !selectedItem.scenes) return;
+      collectScenesFromDOM();
+      selectedItem.scenes.splice(idx, 1);
+      renderPOIScenes();
+    }
+
+    function toggleSceneCollapse(idx) {
+      const fields = document.querySelector(`.scene-fields-${idx}`);
+      const chevron = document.querySelector(`.scene-chevron-${idx}`);
+      if (fields) {
+        fields.classList.toggle('hidden');
+        if (chevron) {
+          chevron.style.transform = fields.classList.contains('hidden') ? 'rotate(-90deg)' : 'rotate(0deg)';
+          chevron.style.transition = 'transform 0.2s';
+        }
+      }
+    }
+
+    function updateSceneTitleDisplay(input, idx) {
+      const card = input.closest('.scene-card-item');
+      if (!card) return;
+      const titleDisplay = card.querySelector('.scene-title-display');
+      if (titleDisplay) {
+        titleDisplay.textContent = input.value.trim() || '新风物景致';
+      }
+    }
+
+    function updateSceneImagePreview(input, idx) {
+      const val = input.value.trim();
+      const card = input.closest('.scene-card-item');
+      if (!card) return;
+      let imgBox = card.querySelector(`.scene-preview-img-${idx}`);
+      let placeholder = card.querySelector(`.scene-preview-box-${idx}`);
+      if (val) {
+        if (!imgBox) {
+          if (placeholder) {
+            placeholder.outerHTML = `
+              <div class="mt-1.5 h-28 rounded-lg overflow-hidden border border-gray-200 bg-gray-50 relative group">
+                <img src="${val}" class="w-full h-full object-cover scene-preview-img-${idx}" onerror="this.style.display='none'">
+              </div>
+            `;
+          }
+        } else {
+          imgBox.src = val;
+          imgBox.style.display = 'block';
+        }
+      } else {
+        if (imgBox) {
+          const parent = imgBox.parentElement;
+          parent.outerHTML = `
+            <div class="mt-1.5 h-16 rounded-lg border border-dashed border-gray-200 bg-gray-50 flex items-center justify-center text-[10px] text-gray-400 scene-preview-box-${idx}">
+              暂未指定图片
+            </div>
+          `;
+        }
+      }
+    }
+
+    // --- INSPECTORS (Right Drawer) ---
+    // 1. POI Inspector (Unified Cities + Wonders)
+    function openPOIInspector(poi) {
+      selectedItem = poi;
+      selectedKind = 'poi';
+      if (!poi.scenes) poi.scenes = [];
+
+      document.getElementById('drawer-dot').className = `w-2.5 h-2.5 rounded-full ${poi.isWonder ? 'bg-sky-500' : 'bg-[#d4b58e]'}`;
+      document.getElementById('drawer-title').textContent = `${poi.isWonder ? '自然奇观' : '城市节点'} · ${poi.name}`;
+
+      const deleteBtn = document.getElementById('drawer-btn-delete');
+      deleteBtn.classList.remove('hidden');
+      deleteBtn.onclick = () => deleteCurrentItem();
+
+      // Country options
+      const countryOptions = Object.keys(COUNTRY_COLORS).map(countryName => `
+        <option value="${countryName}" ${poi.country === countryName ? 'selected' : ''}>${countryName}</option>
+      `).join('');
+
+      const body = document.getElementById('drawer-body');
+      body.innerHTML = `
+        <div>
+          <label class="block text-gray-700 font-bold mb-1">名称 (中文) <span class="text-red-500">*</span></label>
+          <input type="text" id="inp-poi-name" class="input-field" value="${escapeHtml(poi.name)}">
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-bold mb-1">外文名 / 别称</label>
+          <input type="text" id="inp-poi-foreign" class="input-field" value="${escapeHtml(poi.foreign_title || '')}">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-gray-700 font-bold mb-1">地标类别</label>
+            <select id="inp-poi-type" class="input-field cursor-pointer">
+              <option value="城市节点" ${poi.type === '城市节点' ? 'selected' : ''}>城市节点</option>
+              <option value="主要城市" ${poi.type === '主要城市' ? 'selected' : ''}>主要城市</option>
+              <option value="国家首都" ${poi.type === '国家首都' ? 'selected' : ''}>国家首都</option>
+              <option value="港口城镇" ${poi.type === '港口城镇' ? 'selected' : ''}>港口城镇</option>
+              <option value="主要港口" ${poi.type === '主要港口' ? 'selected' : ''}>主要港口</option>
+              <option value="军事要塞" ${poi.type === '军事要塞' ? 'selected' : ''}>军事要塞</option>
+              <option value="城邦据点" ${poi.type === '城邦据点' ? 'selected' : ''}>城邦据点</option>
+              <option value="自然奇观" ${poi.type === '自然奇观' ? 'selected' : ''}>自然奇观</option>
+              <option value="古代遗迹" ${poi.type === '古代遗迹' ? 'selected' : ''}>古代遗迹</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-gray-700 font-bold mb-1">所属主权国家</label>
+            <select id="inp-poi-country" class="input-field cursor-pointer">
+              <option value="世界地理奇观" ${poi.country === '世界地理奇观' ? 'selected' : ''}>世界地理奇观</option>
+              <option value="待确认归属" ${poi.country === '待确认归属' ? 'selected' : ''}>待确认归属</option>
+              ${countryOptions}
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-gray-700 font-bold mb-1">经度坐标 X</label>
+            <input type="number" id="inp-poi-lng" class="input-field font-mono" value="${poi.lng}">
+          </div>
+          <div>
+            <label class="block text-gray-700 font-bold mb-1">纬度坐标 Y</label>
+            <input type="number" id="inp-poi-lat" class="input-field font-mono" value="${poi.lat}">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-bold mb-1">地景风貌与历史典故 (简介)</label>
+          <textarea rows="4" id="inp-poi-desc" class="input-field leading-relaxed">${escapeHtml(poi.description || '')}</textarea>
+        </div>
+
+        <div class="p-3 bg-amber-50/70 border border-amber-200/80 rounded-xl text-xs text-amber-900 leading-relaxed flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
+          <span><strong>直觉式操作</strong>：直接在地图上拖拽该图钉，即可任意调整摆放位置并自动记忆。</span>
+        </div>
+
+        <!-- 城市附属风物模块 -->
+        <div class="pt-3 border-t border-gray-200/90 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-gray-800 text-sm flex items-center gap-1.5">
+                <i data-lucide="camera" class="w-4 h-4 text-amber-700"></i>
+                城市附属风物
+              </span>
+              <span id="scene-count-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                ${(poi.scenes || []).length} 处
+              </span>
+            </div>
+            <button type="button" onclick="addNewSceneToCurrentPOI()" 
+                    class="px-2.5 py-1 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold flex items-center gap-1 transition-colors">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> 新增风物
+            </button>
+          </div>
+
+          <div id="poi-scenes-container" class="space-y-3">
+            <!-- Rendered by renderPOIScenes() -->
+          </div>
+        </div>
+      `;
+
+      renderPOIScenes();
+      openDrawer();
+      renderSidebarList();
+      lucide.createIcons();
+    }
+
+    // 2. Text Placement Inspector (Modeled on GPT's MapTextPlacementPage)
+    function openTextInspector(txt) {
+      selectedItem = txt;
+      selectedKind = 'text';
+
+      document.getElementById('drawer-dot').className = 'w-2.5 h-2.5 rounded-full bg-[#9a7442]';
+      document.getElementById('drawer-title').textContent = `文字注记 · ${txt.text}`;
+
+      const deleteBtn = document.getElementById('drawer-btn-delete');
+      deleteBtn.classList.remove('hidden');
+      deleteBtn.onclick = () => deleteCurrentItem();
+
+      const body = document.getElementById('drawer-body');
+      body.innerHTML = `
+        <div>
+          <label class="block text-gray-700 font-bold mb-1">注记文字 (中文) <span class="text-red-500">*</span></label>
+          <input type="text" id="inp-text-text" class="input-field font-bold text-sm" value="${txt.text}">
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-bold mb-1">外文拼写 / 别称</label>
+          <input type="text" id="inp-text-foreign" class="input-field" value="${txt.foreign || ''}">
+        </div>
+
+        <!-- Curvature Slider & Bend (Matching GPT MapCurveControls & Frontend Bezier Arcs) -->
+        <div class="space-y-1.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200/80">
+          <div class="flex items-center justify-between">
+            <label class="text-amber-950 font-bold flex items-center gap-1.5 text-xs">
+              <i data-lucide="spline" class="w-3.5 h-3.5 text-amber-700"></i>
+              海域文字曲率 (弧度)
+            </label>
+            <span id="label-text-curvature" class="text-amber-800 font-mono font-bold text-xs">
+              ${txt.curve?.enabled ? (txt.curve.curvature || 0) : 0}
+            </span>
+          </div>
+          <input type="range" min="-100" max="100" step="1" id="inp-text-curvature-range" 
+                 oninput="updateTextCurvature(this.value)" 
+                 class="w-full accent-amber-600" 
+                 value="${txt.curve?.enabled ? (txt.curve.curvature || 0) : 0}">
+          <div class="flex items-center justify-between text-[11px] pt-1 text-gray-500 font-medium">
+            <button onclick="updateTextCurvature(-30)" class="px-2 py-0.5 rounded bg-white/90 border border-amber-200 hover:bg-amber-100 transition-colors">向下弯 (-30)</button>
+            <button onclick="updateTextCurvature(0)" class="px-2.5 py-0.5 rounded bg-white/90 border border-amber-200 hover:bg-amber-100 font-bold text-amber-800 transition-colors">直排 (0)</button>
+            <button onclick="updateTextCurvature(30)" class="px-2 py-0.5 rounded bg-white/90 border border-amber-200 hover:bg-amber-100 transition-colors">向上弯 (+30)</button>
+          </div>
+          <p class="text-[10px] text-amber-700/80 pt-1">字距与中英双语间距沿三次贝塞尔弧线自动排版贴合。</p>
+        </div>
+
+        <!-- Font Size Slider & Manual Input & Quick Pills (GPT Style) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-gray-700 font-bold">字号大小</label>
+            <div class="flex items-center gap-1 bg-amber-50/80 px-2 py-0.5 rounded border border-amber-200 focus-within:ring-1 focus-within:ring-amber-500">
+              <input type="number" id="inp-text-size-number" 
+                     min="1" max="1000" step="1"
+                     value="${txt.size || 28}"
+                     oninput="updateTextSize(this.value, false)"
+                     class="w-14 text-right font-mono font-bold text-amber-900 bg-transparent text-xs focus:outline-none">
+              <span class="text-amber-800 font-mono text-xs font-bold select-none">px</span>
+            </div>
+          </div>
+          <input type="range" min="8" max="160" step="1" id="inp-text-size-range" 
+                 oninput="updateTextSize(this.value, true)" 
+                 class="w-full accent-[#d4b58e]" value="${Math.min(txt.size || 28, 160)}">
+          <div class="flex items-center gap-1.5 pt-1 flex-wrap">
+            <span class="text-[10px] text-gray-400">快捷字号:</span>
+            ${[18, 24, 32, 44, 56, 72, 96].map(s => `
+              <button onclick="updateTextSize(${s}, true)" class="px-2 py-0.5 rounded bg-gray-100 hover:bg-[#d4b58e] hover:text-white font-mono text-[10px] transition-colors">${s}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Rotation Slider & Quick Pills (GPT Style) -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="text-gray-700 font-bold">旋转角度</label>
+            <span id="label-text-angle" class="text-sky-800 font-mono font-bold">${txt.angle || 0} °</span>
+          </div>
+          <input type="range" min="-180" max="180" step="1" id="inp-text-angle-range" 
+                 oninput="updateTextAngle(this.value)" 
+                 class="w-full accent-sky-600" value="${txt.angle || 0}">
+          <div class="flex items-center gap-1.5 pt-1">
+            <span class="text-[10px] text-gray-400">快捷角度:</span>
+            ${[-90, -45, 0, 45, 90].map(a => `
+              <button onclick="updateTextAngle(${a})" class="px-2 py-0.5 rounded bg-gray-100 hover:bg-sky-600 hover:text-white font-mono text-[10px] transition-colors">${a === 0 ? '复位' : a + '°'}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Text Ink Color Swatches -->
+        <div>
+          <label class="block text-gray-700 font-bold mb-1.5">墨色质感</label>
+          <div class="flex items-center gap-2">
+            ${[
+              { name: '典藏深褐', val: '#3e3223' },
+              { name: '帝国曜金', val: '#9a7442' },
+              { name: '羊皮霜白', val: '#f8fafc' },
+              { name: '幽蓝深海', val: '#0369a1' },
+              { name: '丹砂暗红', val: '#991b1b' }
+            ].map(c => `
+              <button onclick="updateTextColor('${c.val}')" class="w-8 h-8 rounded-lg border border-gray-300 shadow-sm flex items-center justify-center transition-transform hover:scale-110" style="background-color: ${c.val}" title="${c.name}"></button>
+            `).join('')}
+            <input type="color" id="inp-text-color-custom" onchange="updateTextColor(this.value)" class="w-8 h-8 rounded-lg cursor-pointer bg-transparent border border-gray-300 ml-1" value="${txt.color || '#3e3223'}">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-gray-700 font-bold mb-1">经度 X</label>
+            <input type="number" id="inp-text-lng" class="input-field font-mono" value="${txt.lng}">
+          </div>
+          <div>
+            <label class="block text-gray-700 font-bold mb-1">纬度 Y</label>
+            <input type="number" id="inp-text-lat" class="input-field font-mono" value="${txt.lat}">
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <a href="/mapplus/migrate?tab=text" target="_blank" class="w-full py-2 px-3 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium flex items-center justify-center gap-1.5 text-xs transition-colors">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            在 GPT 独立文字迁移工坊中打开
+          </a>
+        </div>
+      `;
+
+      openDrawer();
+      renderSidebarList();
+      lucide.createIcons();
+    }
+
+    function updateTextCurvature(val) {
+      if (!selectedItem) return;
+      const n = Number(val);
+      if (n === 0) {
+        selectedItem.curve = { enabled: false, curvature: 0 };
+      } else {
+        selectedItem.curve = { ...(selectedItem.curve || {}), enabled: true, curvature: n };
+      }
+      const label = document.getElementById('label-text-curvature');
+      if (label) label.textContent = n;
+      const range = document.getElementById('inp-text-curvature-range');
+      if (range) range.value = n;
+      renderTextMarkers();
+      saveMasterDataset();
+    }
+
+    function updateTextSize(val, syncNumberInput = true) {
+      if (!selectedItem) return;
+      const num = Math.max(1, parseInt(val, 10) || 1);
+      selectedItem.size = num;
+      const range = document.getElementById('inp-text-size-range');
+      if (range) range.value = Math.min(Math.max(num, 8), 160);
+      const numInput = document.getElementById('inp-text-size-number');
+      if (numInput && syncNumberInput && document.activeElement !== numInput) {
+        numInput.value = num;
+      }
+      renderTextMarkers();
+      saveMasterDataset();
+    }
+
+    function updateTextAngle(val) {
+      if (!selectedItem) return;
+      selectedItem.angle = Number(val);
+      document.getElementById('label-text-angle').textContent = val + ' °';
+      document.getElementById('inp-text-angle-range').value = val;
+      renderTextMarkers();
+      saveMasterDataset();
+    }
+
+    function updateTextColor(val) {
+      if (!selectedItem) return;
+      selectedItem.color = val;
+      renderTextMarkers();
+      saveMasterDataset();
+    }
+
+    // 3. Country & Territory Inspector (Modeled on GPT's MapPainterPage)
+    function openCountryInspector(country) {
+      selectedItem = country;
+      selectedKind = 'country';
+
+      document.getElementById('drawer-dot').className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+      document.getElementById('drawer-title').textContent = `国家疆域 · ${country.name}`;
+
+      const deleteBtn = document.getElementById('drawer-btn-delete');
+      deleteBtn.classList.remove('hidden');
+      deleteBtn.onclick = () => deleteCurrentItem();
+
+      // Find cities in this country for capital selection
+      const countryCities = pois.filter(p => !p.isWonder && p.country === country.name);
+      const cityOptions = countryCities.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+
+      const body = document.getElementById('drawer-body');
+      body.innerHTML = `
+        <div>
+          <label class="block text-gray-700 font-bold mb-1">国家全称 <span class="text-red-500">*</span></label>
+          <input type="text" id="inp-country-name" class="input-field" value="${country.name}">
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-bold mb-1">疆域代表色 (领土填色)</label>
+          <div class="flex items-center gap-3">
+            <input type="color" id="inp-country-color" onchange="updateCountryColor(this.value)" class="w-12 h-10 rounded-lg border border-gray-300 cursor-pointer bg-transparent" value="${country.color}">
+            <input type="text" id="inp-country-color-hex" class="input-field font-mono uppercase font-bold" value="${country.color}" oninput="updateCountryColor(this.value)">
+          </div>
+        </div>
+
+        <!-- Opacity Slider -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-gray-700 font-bold">疆域填色透明度</label>
+            <span id="label-country-opacity" class="text-amber-800 font-mono font-bold">${Math.round((country.opacity || 0.24) * 100)} %</span>
+          </div>
+          <input type="range" min="0.1" max="0.8" step="0.05" id="inp-country-opacity" oninput="updateCountryOpacity(this.value)" class="w-full accent-[#d4b58e]" value="${country.opacity || 0.24}">
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-bold mb-1">指定国家首都</label>
+          <select id="inp-country-capital" class="input-field cursor-pointer">
+            <option value="">${countryCities.length ? '选择首都城市...' : '该国境内暂无城市'}</option>
+            ${cityOptions}
+          </select>
+        </div>
+
+        <!-- Collapsible Advanced SVG Path Section (Avoids scary raw code by default!) -->
+        <details class="p-3 bg-gray-50 border border-gray-200 rounded-xl space-y-2">
+          <summary class="font-bold text-gray-700 cursor-pointer text-xs select-none flex items-center justify-between">
+            <span>⚙️ 高级矢量边界 (SVG Path)</span>
+            <span class="text-[10px] text-gray-400 font-mono">展开/折叠</span>
+          </summary>
+          <div class="pt-2">
+            <p class="text-[11px] text-gray-500 mb-1.5 leading-relaxed">支持直接替换从 GIS 或 Illustrator 导出的 SVG 路径字符串：</p>
+            <textarea rows="5" id="inp-country-path" class="input-field font-mono text-[10px] leading-tight bg-white">${country.path || ''}</textarea>
+          </div>
+        </details>
+      `;
+
+      openDrawer();
+      renderSidebarList();
+    }
+
+    function updateCountryColor(val) {
+      if (!selectedItem) return;
+      selectedItem.color = val;
+      document.getElementById('inp-country-color').value = val;
+      document.getElementById('inp-country-color-hex').value = val;
+      COUNTRY_COLORS[selectedItem.name] = val;
+      renderCountries();
+      renderPOIs();
+    }
+
+    function updateCountryOpacity(val) {
+      if (!selectedItem) return;
+      selectedItem.opacity = Number(val);
+      document.getElementById('label-country-opacity').textContent = Math.round(Number(val) * 100) + ' %';
+      renderCountries();
+    }
+
+    // --- Save & Commit Changes from Drawer ---
+    function saveInspectorChanges() {
+      if (!selectedItem) return;
+
+      if (selectedKind === 'poi') {
+        selectedItem.name = document.getElementById('inp-poi-name').value;
+        selectedItem.foreign_title = document.getElementById('inp-poi-foreign').value;
+        selectedItem.type = document.getElementById('inp-poi-type').value;
+        selectedItem.country = document.getElementById('inp-poi-country').value;
+        selectedItem.lng = Number(document.getElementById('inp-poi-lng').value) || selectedItem.lng;
+        selectedItem.lat = Number(document.getElementById('inp-poi-lat').value) || selectedItem.lat;
+        selectedItem.description = document.getElementById('inp-poi-desc').value;
+        selectedItem.isWonder = selectedItem.type.includes('奇观') || selectedItem.type.includes('遗迹');
+        collectScenesFromDOM();
+        renderPOIs();
+      } else if (selectedKind === 'text') {
+        selectedItem.text = document.getElementById('inp-text-text').value;
+        selectedItem.foreign = document.getElementById('inp-text-foreign').value;
+        selectedItem.lng = Number(document.getElementById('inp-text-lng').value) || selectedItem.lng;
+        selectedItem.lat = Number(document.getElementById('inp-text-lat').value) || selectedItem.lat;
+        renderTextMarkers();
+      } else if (selectedKind === 'country') {
+        selectedItem.name = document.getElementById('inp-country-name').value;
+        selectedItem.path = document.getElementById('inp-country-path')?.value || selectedItem.path;
+        COUNTRY_COLORS[selectedItem.name] = selectedItem.color;
+        renderCountries();
+        renderPOIs();
+      }
+
+      saveMasterDataset();
+      renderSidebarList();
+      closeInspector();
+    }
+
+    function deleteCurrentItem() {
+      if (!selectedItem) return;
+      if (!confirm(`确认删除「${selectedItem.name || selectedItem.text}」吗？`)) return;
+
+      if (selectedKind === 'poi') {
+        pois = pois.filter(p => p.id !== selectedItem.id);
+        renderPOIs();
+      } else if (selectedKind === 'text') {
+        textMarkers = textMarkers.filter(t => t.id !== selectedItem.id);
+        renderTextMarkers();
+      } else if (selectedKind === 'country') {
+        countries = countries.filter(c => c.id !== selectedItem.id);
+        renderCountries();
+      }
+
+      saveMasterDataset();
+      renderSidebarList();
+      closeInspector();
+    }
+
+    function openDrawer() {
+      document.getElementById('inspector-drawer').classList.remove('drawer-closed');
+      lucide.createIcons();
+    }
+
+    function closeInspector() {
+      document.getElementById('inspector-drawer').classList.add('drawer-closed');
+      selectedItem = null;
+      selectedKind = null;
+      renderSidebarList();
+    }
+
+    // --- Placement Workflow (Click-to-place on map) ---
+    function triggerAddTarget() {
+      isPlacing = true;
+      document.getElementById('btn-cancel-placement').classList.remove('hidden');
+      document.getElementById('map-container').classList.add('crosshair-cursor');
+
+      const tip = document.getElementById('tip-text');
+      if (currentMode === 'poi') tip.textContent = '请在地图上点击任意位置，放置新的地点或自然奇观。';
+      else if (currentMode === 'text') tip.textContent = '请在地图上点击任意水域或陆地，插入新的文字注记。';
+      else if (currentMode === 'country') tip.textContent = '正在新建势力疆域，请在右侧面板设定国家名称。';
+
+      if (currentMode === 'country') {
+        cancelPlacement();
+        const newCountry = {
+          id: Math.max(...countries.map(c => c.id || 0), 0) + 1,
+          name: '新主权城邦',
+          color: '#d4b58e',
+          opacity: 0.3,
+          path: ''
+        };
+        countries.push(newCountry);
+        saveMasterDataset();
+        renderSidebarList();
+        openCountryInspector(newCountry);
+      }
+    }
+
+    function cancelPlacement() {
+      isPlacing = false;
+      document.getElementById('btn-cancel-placement').classList.add('hidden');
+      document.getElementById('map-container').classList.remove('crosshair-cursor');
+      document.getElementById('tip-text').textContent = '点击左侧列表或地图上的标记进行编辑；在地图上直接拖拽标记即可重新定位。';
+    }
+
+    function executePlacement(latlng) {
+      cancelPlacement();
+      const x = Math.round(latlng.lng);
+      const y = Math.round(latlng.lat);
+
+      if (currentMode === 'poi') {
+        const newPoi = {
+          id: 'poi_' + Date.now().toString(36),
+          name: '新发现的城港',
+          foreign_title: 'New Port',
+          country: '奥兰尼亚帝国',
+          type: '港口城镇',
+          description: '坐落于沿海新航道的重要补给港湾。',
+          lat: y,
+          lng: x,
+          isWonder: false
+        };
+        pois.push(newPoi);
+        saveMasterDataset();
+        renderPOIs();
+        openPOIInspector(newPoi);
+      } else if (currentMode === 'text') {
+        const newTxt = {
+          id: 'txt_' + Date.now().toString(36),
+          text: '新的大洋海湾',
+          foreign: 'New Ocean Bay',
+          size: 28,
+          angle: 0,
+          color: '#3e3223',
+          lat: y,
+          lng: x
+        };
+        textMarkers.push(newTxt);
+        saveMasterDataset();
+        renderTextMarkers();
+        openTextInspector(newTxt);
+      }
+    }
+
+    function fitAllBounds() {
+      map.fitBounds(MAP_BOUNDS);
+    }
+
+    // --- Export ---
+    function exportMapData() {
+      const payload = {
+        title: '新埃斯特拉地图配置 (CELESTIAN CARTOGRAPHY)',
+        exportedAt: new Date().toISOString(),
+        pois,
+        textMarkers,
+        countries
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `celestian-map-data-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+
+    // Run
+    init();
+  </script>
+</body>
+</html>

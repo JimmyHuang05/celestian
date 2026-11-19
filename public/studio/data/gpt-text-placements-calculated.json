@@ -1,0 +1,254 @@
+[
+  {
+    "id": "place-label-00019",
+    "text": "大冰洋",
+    "foreign": "Great Ice Ocean",
+    "lat": 5028.7,
+    "lng": 3135.6,
+    "size": 22,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00124",
+    "text": "昂格莱德之海",
+    "foreign": "Neal Ungerleider",
+    "lat": 3765.4,
+    "lng": 6003.5,
+    "size": 36,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00289",
+    "text": "俄提斯洋",
+    "foreign": "Orthys",
+    "lat": 2335.9,
+    "lng": 9870.7,
+    "size": 36,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00698",
+    "text": "风暴洋",
+    "foreign": "Arrogance",
+    "lat": 1276.3,
+    "lng": 5579.0,
+    "size": 36,
+    "angle": 0
+  },
+  {
+    "id": "place-label-01317",
+    "text": "外珊瑚海",
+    "foreign": "Outer Coral Sea",
+    "lat": 1276.7,
+    "lng": 3706.2,
+    "size": 22,
+    "angle": 0
+  },
+  {
+    "id": "place-label-01292",
+    "text": "内珊瑚海",
+    "foreign": "Inner Coral Sea",
+    "lat": 1276.8,
+    "lng": 2965.0,
+    "size": 10,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00741",
+    "text": "德洛舍涅海峡",
+    "foreign": "Droshenie Strait",
+    "lat": 1709.7,
+    "lng": 7827.7,
+    "size": 10,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00795",
+    "text": "罗拉克之海",
+    "foreign": "Rolac",
+    "lat": 1991.7,
+    "lng": 3109.6,
+    "size": 36,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00846",
+    "text": "维什支海",
+    "foreign": "Visch Sea",
+    "lat": 4529.1,
+    "lng": 2748.6,
+    "size": 12,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00291",
+    "text": "蓝海",
+    "foreign": "Blue Sea",
+    "lat": 3849.4,
+    "lng": 3554.0,
+    "size": 14,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00196",
+    "text": "双岬湾",
+    "foreign": "Twincape",
+    "lat": 3497.6,
+    "lng": 2506.5,
+    "size": 12,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00455",
+    "text": "雾海",
+    "foreign": "Sea of Mist",
+    "lat": 3354.0,
+    "lng": 3863.8,
+    "size": 14,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00479",
+    "text": "大湖",
+    "foreign": "Magnalacus",
+    "lat": 3761.6,
+    "lng": 7971.4,
+    "size": 12,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00820",
+    "text": "深渊",
+    "foreign": "Abyss",
+    "lat": 836.1,
+    "lng": 623.1,
+    "size": 36,
+    "angle": 0
+  },
+  {
+    "id": "place-label-01228",
+    "text": "梅里迪亚海",
+    "foreign": "Meridia Sea",
+    "lat": 1434.1,
+    "lng": 7376.6,
+    "size": 24,
+    "angle": 0
+  },
+  {
+    "id": "place-label-01252",
+    "text": "长湾",
+    "foreign": "Long Bay",
+    "lat": 2609.0,
+    "lng": 8369.1,
+    "size": 12,
+    "angle": 0
+  },
+  {
+    "id": "place-label-01373",
+    "text": "哈特利湾",
+    "foreign": "Hartley Bay",
+    "lat": 3800.3,
+    "lng": 773.2,
+    "size": 12,
+    "angle": 0
+  },
+  {
+    "id": "place-label-volen",
+    "text": "伏棱海峡",
+    "foreign": "Volen Strait",
+    "lat": 4824.2,
+    "lng": 6111.9,
+    "size": 16,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00197",
+    "text": "卡申海",
+    "foreign": "Kashin",
+    "lat": 4537.0,
+    "lng": 3349.7,
+    "size": 10,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00086",
+    "text": "库列申海",
+    "foreign": "Kuleshin",
+    "lat": 4526.5,
+    "lng": 1775.9,
+    "size": 10,
+    "angle": 0
+  },
+  {
+    "id": "place-label-monteran",
+    "text": "蒙特兰海",
+    "foreign": "Monteran Sea",
+    "lat": 4394.9,
+    "lng": 1153.0,
+    "size": 12,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00559",
+    "text": "琥珀海",
+    "foreign": "Mare d’Ambra",
+    "lat": 3111.1,
+    "lng": 2261.8,
+    "size": 12,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00565",
+    "text": "喀琉珊德海",
+    "foreign": "Kalisande",
+    "lat": 2652.8,
+    "lng": 2977.7,
+    "size": 10,
+    "angle": 0
+  },
+  {
+    "id": "place-label-00385",
+    "text": "东方海",
+    "foreign": "Eastern Sea",
+    "lat": 4352.4,
+    "lng": 8967.2,
+    "size": 18,
+    "angle": 0
+  },
+  {
+    "id": "place-label-tanghai",
+    "text": "鲸海",
+    "foreign": "Whale Sea",
+    "lat": 685.1,
+    "lng": 3369.7,
+    "size": 18,
+    "angle": 0
+  },
+  {
+    "id": "place-label-chaohai",
+    "text": "南梅里迪亚海峡",
+    "foreign": "South Meridia Strait",
+    "lat": 250.8,
+    "lng": 8923.1,
+    "size": 14,
+    "angle": 0
+  },
+  {
+    "id": "place-label-hengshan",
+    "text": "波托文托海峡",
+    "foreign": "Portovento Strait",
+    "lat": 1802.6,
+    "lng": 1903.5,
+    "size": 18,
+    "angle": 0
+  },
+  {
+    "id": "custom-label-6f899594-37bf-4c38-b5cd-74518b4d997a",
+    "text": "未命名文字",
+    "foreign": "",
+    "lat": 2505.8,
+    "lng": 808.7,
+    "size": 24,
+    "angle": 0
+  }
+]
