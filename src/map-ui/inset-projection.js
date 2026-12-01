@@ -25,18 +25,28 @@ export function projectInset(outline) {
   }
   const centerX = start + (width - gap) / 2
   const latitude = y => Math.PI * (.5 - (y - north) / height)
-  const phi0 = latitude((minY + maxY) / 2)
-  const sin0 = Math.sin(phi0), cos0 = Math.cos(phi0)
+  // Place the two true-scale parallels one sixth of the way in from each end.
+  const inset = (maxY - minY) / 6
+  const south = latitude(maxY - inset), northParallel = latitude(minY + inset)
+  const phi0 = (south + northParallel) / 2
+  const logTan = phi => Math.asinh(Math.tan(phi))
+  const tSouth = logTan(south), t0 = logTan(phi0)
+  const n = northParallel - south < 1e-8 ? Math.sin(phi0)
+    : Math.log(Math.cos(south) / Math.cos(northParallel)) / (logTan(northParallel) - tSouth)
   const radius = height / Math.PI
-  // Lambert azimuthal equal-area, north up at the center.
+  const scale = radius * Math.cos(south)
+  const rho0 = Math.abs(n) > 1e-8 ? scale * Math.exp(n * (tSouth - t0)) / n : 0
+  // Spherical Lambert conformal conic; symmetric parallels give its Mercator limit.
   function projectPath(d) {
     return d.replace(vertex, (_, command, x, y) => {
-      const delta = 2 * Math.PI * (Number(x) - centerX) / width
-      const phi = latitude(Number(y))
-      const sin = Math.sin(phi), cos = Math.cos(phi), east = cos * Math.cos(delta)
-      const k = radius * Math.sqrt(2 / Math.max(1e-12, 1 + sin0 * sin + cos0 * east))
-      return command + (k * cos * Math.sin(delta)).toFixed(4) + ',' +
-        (k * (sin0 * east - cos0 * sin)).toFixed(4)
+      const turns = (Number(x) - centerX) / width
+      const delta = 2 * Math.PI * (turns - Math.round(turns))
+      const t = logTan(latitude(Number(y)))
+      const angle = n * delta
+      const rho = rho0 * Math.exp(n * (t0 - t))
+      const east = rho0 ? rho * Math.sin(angle) : scale * delta
+      const down = rho0 ? rho0 * Math.expm1(n * (t0 - t)) - 2 * rho * Math.sin(angle / 2) ** 2 : scale * (t0 - t)
+      return command + east.toFixed(4) + ',' + down.toFixed(4)
     })
   }
   for (const shape of shapes) shape.setAttribute('d', projectPath(shape.getAttribute('d')))
