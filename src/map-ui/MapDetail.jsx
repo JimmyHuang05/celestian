@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import MapIcon from './MapIcon.jsx'
+import { projectInset } from './inset-projection.js'
 import { regionMeta, POLLUTION_STYLES } from './region-presentation.js'
 import { cityScenes } from './city-scenes.js'
 import { regionScenes } from './region-scenes.js'
@@ -65,14 +66,18 @@ function TerritoryOutline({ preview }) {
     // Keep the outline and its overlay under the same DOM owner.
     container.innerHTML = preview
     const outline = container.firstElementChild
+    const source = outline.cloneNode(true)
+    const projectPath = projectInset(outline)
     const overlay = document.createElementNS(outline.namespaceURI, 'g')
     const refresh = () => {
-      const artwork = pollutionArtwork(outline, undefined, { inset: true })
+      const artwork = pollutionArtwork(source, undefined, { inset: true })
+      if (projectPath) for (const path of artwork.querySelectorAll('path')) {
+        path.setAttribute('d', projectPath(path.getAttribute('d')))
+      }
       overlay.replaceChildren(...artwork.children)
       legend.current.hidden = !overlay.querySelector('[data-pollution-wash]')
     }
-    const geometry = outline.querySelector('[data-inset-geometry]') || outline
-    geometry.append(overlay)
+    outline.append(overlay)
     refresh()
     const controller = new AbortController()
     watchPollution(refresh, controller.signal)
