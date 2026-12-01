@@ -290,6 +290,21 @@ export function attachRegions(L, map, svg, records, bounds, select, options = {}
       preview.append(clone)
     }
     if (Number.isFinite(left)) {
+      if (options.political && svg.viewBox.baseVal.height > 0) {
+        // Use the territory's central parallel as the inset's true-scale latitude.
+        const world = svg.viewBox.baseVal
+        const latitude = Math.PI * (.5 - ((top + bottom) / 2 - world.y) / world.height)
+        const scaleX = Math.cos(latitude) * 2 * world.height / world.width
+        if (scaleX > 0) {
+          const geometry = document.createElementNS(preview.namespaceURI, 'g')
+          geometry.setAttribute('data-inset-geometry', '')
+          geometry.setAttribute('transform', `scale(${scaleX} 1)`)
+          geometry.append(...preview.children)
+          preview.append(geometry)
+          left *= scaleX
+          right *= scaleX
+        }
+      }
       const pad = Math.max(right - left, bottom - top) * .08 + 4
       preview.setAttribute('viewBox', [left - pad, top - pad, right - left + pad * 2, bottom - top + pad * 2].join(' '))
     }

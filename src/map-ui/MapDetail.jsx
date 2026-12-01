@@ -71,7 +71,8 @@ function TerritoryOutline({ preview }) {
       overlay.replaceChildren(...artwork.children)
       legend.current.hidden = !overlay.querySelector('[data-pollution-wash]')
     }
-    outline.append(overlay)
+    const geometry = outline.querySelector('[data-inset-geometry]') || outline
+    geometry.append(overlay)
     refresh()
     const controller = new AbortController()
     watchPollution(refresh, controller.signal)
