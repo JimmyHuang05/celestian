@@ -125,6 +125,40 @@ export const acelaiPollution = {
     [1701,818],[1694,832],[1680,835],[1664,831],[1650,824],[1643,813]],
 }
 
+// These traced coastal fronts have finite geographic boundaries of their own.
+// Older saved maps store the same rings under the adjacent country's ID.
+const coastalFronts = [acelaiPollution, ...northernShorePollution]
+const geographicFronts = new Map(coastalFronts.map(({country, points}) =>
+  [country + JSON.stringify(points), {scope:'world', points}]))
+
+export function restoreGeographicFront(entry) {
+  if (!coastalFronts.some(front => front.country === entry.country) || entry.refuges || entry.exclude || entry.scope) return entry
+  return geographicFronts.get(entry.country + JSON.stringify(entry.points)) ?? entry
+}
+
+// Preview envelopes traced along the westbound arrows of currents-composite.
+// In the storm ocean the core sits northeast of the southern current.
+const oldOceanPlumes = [
+  {scope:'world', points:[
+    [1964,524],[1960,513],[1948,505],[1931,502],[1912,505],[1891,508],
+    [1869,508],[1845,510],[1823,514],[1803,515],[1778,519],[1757,520],
+    [1778,524],[1807,526],[1831,525],[1853,529],[1876,532],[1901,532],
+    [1920,539],[1938,543],[1953,540],[1962,534],
+  ]},
+  {scope:'world', points:[
+    [1245,884],[1238,873],[1223,866],[1208,869],[1194,878],[1178,882],
+    [1156,883],[1138,889],[1115,894],[1094,894],[1074,899],[1050,901],
+    [1027,902],[1004,908],[975,911],[1000,915],[1029,913],[1058,916],
+    [1082,914],[1104,916],[1125,914],[1147,912],[1166,905],[1188,905],
+    [1205,908],[1223,907],[1238,899],
+  ]},
+]
+
+const oldPlumeRings = new Set(oldOceanPlumes.map(entry => JSON.stringify(entry.points)))
+export function isOldOceanPlume(entry) {
+  return entry.scope === 'world' && !entry.refuges && !entry.exclude && oldPlumeRings.has(JSON.stringify(entry.points))
+}
+
 export const initialPollution = [
   acelaiPollution,
   sanVidalPollution,
@@ -142,4 +176,4 @@ export const initialPollution = [
   {country:'custom-4b691d1c-b1c3-4533-8432-044c260d391a', points:clemenyCoastalFront},
   {country:'custom-4b691d1c-b1c3-4533-8432-044c260d391a', points:[[1618,388],[1634,388],[1634,402],[1618,402]]},
   {country:'custom-4b691d1c-b1c3-4533-8432-044c260d391a', points:[[1598,430],[1626,430],[1626,460],[1598,460]]},
-]
+].map(restoreGeographicFront)

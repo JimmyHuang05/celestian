@@ -1,8 +1,8 @@
-import { isDefaultPollution, maskPollutedBorders, pollutionArtwork, pollutionCoast, readPollution } from './map-pollution.js'
+import { isDefaultPollution, pollutionArtwork, pollutionCoast, readPollution } from './map-pollution.js'
 import { stableImageOverlay, stableSvgOverlay } from './map-stable-svg.js'
 import { rasterizeMapSVG } from './map-svg-raster.js'
 
-export function attachMapPlusPollution(L, map, bounds, regions, { defaultBorder, previewUrl, coastUrl, signal }) {
+export function attachMapPlusPollution(L, map, bounds, regions, { defaultBorder, previewUrl, signal }) {
   const paneName = 'mapPollutionPane'
   const pane = map.getPane(paneName) || map.createPane(paneName)
   pane.style.zIndex = '639'
@@ -10,12 +10,11 @@ export function attachMapPlusPollution(L, map, bounds, regions, { defaultBorder,
   const options = { pane: paneName, interactive: false }
   let current, preview, coast, enabled, revision = 0
 
-  function replace(layer, path) {
+  function replace(layer) {
     if (layer !== current) {
       current?.remove()
       current = layer?.addTo(map)
     }
-    maskPollutedBorders(regions, path)
   }
 
   async function loadPreview() {
@@ -29,7 +28,6 @@ export function attachMapPlusPollution(L, map, bounds, regions, { defaultBorder,
 
   async function rasterArtwork(svg) {
     // Freeze the edited wash at the same resolution as the release image.
-    // Keep the border mask vector so country outlines and hit areas stay exact.
     const canvas = await rasterizeMapSVG(svg, 2048, 1024)
     canvas.dataset.pollutionWash = ''
     return stableSvgOverlay(L, canvas, bounds, options)
@@ -46,7 +44,7 @@ export function attachMapPlusPollution(L, map, bounds, regions, { defaultBorder,
       try {
         preview ??= loadPreview().catch(error => { preview = null; throw error })
         const layer = await preview
-        if (isCurrent()) replace(layer, defaultBorder)
+        if (isCurrent()) replace(layer)
         return
       } catch (error) {
         if (!isCurrent()) return
@@ -55,14 +53,12 @@ export function attachMapPlusPollution(L, map, bounds, regions, { defaultBorder,
     }
     if (!entries.length) { replace(); return }
     try {
-      coast ??= pollutionCoast(coastUrl).catch(error => { coast = null; throw error })
-      const coastline = await coast
+      coast ??= await pollutionCoast()
       if (!isCurrent()) return
-      const artwork = pollutionArtwork(regions, entries, { coast: coastline })
-      const path = artwork.querySelector('[data-pollution-wash]')?.getAttribute('d')
-      if (!path) { replace(); return }
+      const artwork = pollutionArtwork(regions, entries, {coast})
+      if (!artwork.querySelector('[data-pollution-wash]')) { replace(); return }
       const layer = await rasterArtwork(artwork).catch(() => stableSvgOverlay(L, artwork, bounds, options))
-      if (isCurrent()) replace(layer, path)
+      if (isCurrent()) replace(layer)
     } catch (error) {
       if (isCurrent()) console.warn('Unable to update the pollution wash', error)
     }

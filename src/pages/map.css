@@ -114,7 +114,7 @@
 .map-core-report {margin-top:15px;color:#c7c2b0}
 .map-core-report__map {position:relative;isolation:isolate;height:110px;overflow:hidden;background:#cbbd9e;border:1px solid #b49b6d75;border-radius:2px}
 .map-core-report__map img {position:absolute;left:50%;top:50%;width:auto;height:1500%;max-width:none;transform:translate(var(--core-map-x),var(--core-map-y));filter:sepia(.12) saturate(.7)}
-.map-core-report__map::after {content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,#8d332c70 0%,#9f50483b 17%,transparent 53%);box-shadow:inset 0 0 21px #47352154;pointer-events:none}
+.map-core-report__map::after {content:'';position:absolute;inset:0;box-shadow:inset 0 0 21px #47352154;pointer-events:none}
 .map-core-report__map > span {position:absolute;inset:0;z-index:1;display:grid;place-items:center}
 .map-core-report__map svg {display:block;width:37px;height:37px;filter:drop-shadow(0 1px 1px #f1d6b3a0)}
 .map-core-report__record {display:grid;grid-template-columns:1.25fr 1fr;margin:15px 0 0}
@@ -258,6 +258,8 @@
 #map-app .geo-pin-map>div {position:relative;transition:transform .16s ease-out;filter:drop-shadow(0 0 1px #071019) drop-shadow(0 1px 2px #000b)}
 /* Keep marker anchors and click targets stable; symbols use 65% of original size. */
 #map-app .geo-pin-map:is([data-marker-type="首都"], [data-marker-type="主要城市"], [data-marker-type="城市"], [data-marker-type="城市/城镇"], [data-marker-type="基地"], [data-marker-type="据点"], [data-marker-type="要塞"])>div {scale:.65}
+/* Painted diameters in SVG units: capital 27, pollution ring 23. */
+#map-app .geo-pin-map[data-marker-type="污染原点"]>div {scale:calc(.65 * 1.2 * 27 / 23)}
 #map-app .geo-pin-map-active>div {transform:scale(1.16);background:#142029;border-radius:50%;box-shadow:0 0 0 2px #f0d29b,0 0 0 4px #172028,0 2px 7px #0009;filter:none}
 #map-app .geo-pin-map-active>div>svg {display:block;fill:#f5dfb7;stroke:#f5dfb7}
 #map-app .geo-pin-map-active>div:after {content:'';position:absolute;inset:0;border:1px solid #e4c58c;border-radius:50%;opacity:0;animation:map-pin-ring .4s ease-out}

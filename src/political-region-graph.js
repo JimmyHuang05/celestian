@@ -40,10 +40,20 @@ export function initializeGraph(d){
  return result
 }
 export function splitGraphEdge(d,a,b,id,p){
+ const key=edgeKey(a,b)
+ if(d.tracedEdges?.some(e=>edgeKey(...e)===key)){
+  d.tracedEdges=d.tracedEdges.filter(e=>edgeKey(...e)!==key)
+  d.tracedEdges.push([a,id],[id,b])
+ }
  d.nodes[id]=p;d.edges=d.edges.filter(e=>edgeKey(...e)!==edgeKey(a,b));d.edges.push([a,id],[id,b])
 }
 export function removeGraphNode(d,id){
  const neighbors=d.edges.filter(e=>e.includes(id)).map(e=>e.find(n=>n!==id))
+ if(d.tracedEdges){
+  const incident=d.tracedEdges.filter(e=>e.includes(id))
+  d.tracedEdges=d.tracedEdges.filter(e=>!e.includes(id))
+  if(neighbors.length===2&&incident.length===2)d.tracedEdges.push(neighbors)
+ }
  d.edges=d.edges.filter(e=>!e.includes(id));if(neighbors.length===2)d.edges.push(neighbors)
  delete d.nodes[id];if(d.activeNode===id)d.activeNode=null
 }
@@ -56,6 +66,7 @@ export function removeGraphLine(d,a,b){
   while(adjacency.get(current)?.length===2){const next=adjacency.get(current).find(n=>n!==prev),key=edgeKey(current,next);if(removed.has(key))break;removed.add(key);prev=current;current=next}
  }
  d.edges=d.edges.filter(e=>!removed.has(edgeKey(...e)))
+ if(d.tracedEdges)d.tracedEdges=d.tracedEdges.filter(e=>!removed.has(edgeKey(...e)))
  const used=new Set(d.edges.flat())
  for(const id of adjacency.keys())if(!used.has(id)){delete d.nodes[id];if(d.activeNode===id)d.activeNode=null}
 }

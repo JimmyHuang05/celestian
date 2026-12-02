@@ -73,13 +73,13 @@ export function longDashRoute(route,junctions=[]) {
       if(route.pairedDirection){
         d=arrow?'':[-1,1].map(side=>Array.from({length:33},(_,k)=>edge(start+(end-start)*k/32,3+14/3,side)).map((v,i)=>`${i?'L':'M'}${v.join(' ')}`).join(' ')).join(' ')
       }
-      marks.push({d,arrow})
+      marks.push({d,arrow,midpoint:at((start+end)/2)})
       // Bridge only the dash gap at a junction, preserving the exact curve.
       if(j<count-1){
         const gapEnd=end+gap
         if(nearJunction(at(end),120)||nearJunction(at(gapEnd),120)){
           const bridge=[at(end),...points.filter((_,i)=>distances[i]>end&&distances[i]<gapEnd),at(gapEnd)]
-          if(!route.pairedDirection)marks.push({d:bridge.map((p,i)=>`${i?'L':'M'}${p.join(' ')}`).join(' '),arrow:null})
+          if(!route.pairedDirection)marks.push({d:bridge.map((p,i)=>`${i?'L':'M'}${p.join(' ')}`).join(' '),arrow:null,midpoint:at((end+gapEnd)/2)})
         }
       }
     }

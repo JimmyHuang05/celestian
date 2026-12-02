@@ -5,7 +5,7 @@ export const ETHER_TIDE_SITES = Object.freeze([
   {id:'north-west',x:593.7,y:79.6,rx:155,ry:95,rotation:-12},
   {id:'western-mountains',x:371.5,y:273.8,rx:132,ry:118,rotation:-24},
   {id:'far-north-east',x:1833.2,y:33.9,rx:170,ry:105,rotation:8},
-  {id:'eastern-bay',x:1509.7,y:281.8,rx:135,ry:112,rotation:-18},
+  {id:'eastern-bay',x:1448.7,y:286,rx:135,ry:112,rotation:-18},
   {id:'orthys-ocean',x:1940.2,y:524.5,rx:205,ry:155,rotation:13},
   {id:'proerth-ocean',x:1221.8,y:887.5,rx:190,ry:145,rotation:-8},
   {id:'southern-islands',x:1709.3,y:812.9,rx:140,ry:108,rotation:17},

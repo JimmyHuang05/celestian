@@ -10,21 +10,21 @@ export function markerPosition(marker, metadata) {
   return [-metadata.height * (1 - lat / 5200) / scale, metadata.width * lng / 10800 / scale]
 }
 
-const pollutionInks = {
-  'Ⅳ': { center: '#bd6b58', ring: '#ca8270' },
-  'Ⅴ': { center: '#a3433e', ring: '#b75a50' },
-  'V+': { center: '#7b2930', ring: '#943f43' },
-}
+const pollutionInk = '#aa4234'
 
-export const pollutionMarkerGrades = Object.keys(pollutionInks).reverse()
-export const pollutionMarkerGrade = core => core?.beyondScale ? 'V+' : core?.level === 4 ? 'Ⅳ' : 'Ⅴ'
-
-export function markerIcon(type, color, grade = 'Ⅴ') {
+export function markerIcon(type, color) {
   const safeColor = /^#[0-9a-f]{6}$/i.test(color || '') ? color : '#d4b58e'
-  const pollutionInk = pollutionInks[grade] || pollutionInks['Ⅴ']
+  const ink = type === '污染原点' ? pollutionInk : safeColor
   let shape
   switch (type) {
-    case '污染原点': shape = `<path d="M8.4 22.9A10.6 10.6 0 0 1 7.5 10.5L10.1 12.2L9.1 8.1A10.6 10.6 0 0 1 19 5.8M22.8 7.7A10.6 10.6 0 0 1 26.5 17.4L23.4 16.3L25.6 20.7A10.6 10.6 0 0 1 14 26.4M11.6 25.6L10.8 23.8" fill="none" stroke="${pollutionInk.ring}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16" cy="16" r="4.3" fill="${pollutionInk.center}" stroke="${pollutionInk.ring}" stroke-width="1.2"/>`; break
+    case '污染原点': {
+      const arc = 'M8.00008 22.95423A10.6 10.6 0 0 1 6.55533 11.18770L10.56111 11.75068L9.04577 8.00008A10.6 10.6 0 0 1 18.92176 5.81063'
+      shape = `<g fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="${arc}"/><path d="${arc}" transform="rotate(180 16 16)"/>
+        <circle cx="16" cy="16" r="4.9" fill="${ink}" stroke="none"/>
+      </g>`
+      break
+    }
     case '首都': shape = '<circle cx="16" cy="16" r="12" fill="none" stroke-width="3"/><circle cx="16" cy="16" r="4.5" stroke="none"/>'; break
     case '主要城市': shape = '<circle cx="16" cy="16" r="8" fill="none" stroke-width="2.5"/><circle cx="16" cy="16" r="3" stroke="none"/>'; break
     case '要塞': shape = '<polygon points="27,16 21.5,25.5 10.5,25.5 5,16 10.5,6.5 21.5,6.5" fill="none" stroke-width="2.5"/><circle cx="16" cy="16" r="3" stroke="none"/>'; break
@@ -34,7 +34,7 @@ export function markerIcon(type, color, grade = 'Ⅴ') {
     case '异常': shape = '<polygon points="16,2.6 29.4,16 16,29.4 2.6,16" fill="none" stroke-width="2.5"/><circle cx="16" cy="16" r="3" stroke="none"/>'; break
     default: shape = '<circle cx="16" cy="16" r="4.5" stroke="none"/>'
   }
-  return `<div><svg width="28" height="28" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="${safeColor}" stroke="${safeColor}" aria-hidden="true">${shape}</svg></div>`
+  return `<div><svg width="28" height="28" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="${ink}" stroke="${ink}" aria-hidden="true">${shape}</svg></div>`
 }
 
 export function attachMarkers(L, map, rows, metadata, select, focus, options = {}) {
@@ -59,15 +59,14 @@ export function attachMarkers(L, map, rows, metadata, select, focus, options = {
     const position = options.position ? options.position(row) : markerPosition(row, metadata)
     if (!position) continue
     const title = row.title || '未命名地点'
-    const grade = pollutionMarkerGrade(row.pollutionCore)
     const marker = L.marker(position, { alt: title, title: row.type === '污染原点' ? title : '', keyboard: true, autoPanOnFocus: false,
-      icon: L.divIcon({ className: 'geo-pin-map restored-map-marker', html: markerIcon(row.type, row.color, grade), iconSize: [28, 28], iconAnchor: [14, 14] }),
+      icon: L.divIcon({ className: 'geo-pin-map restored-map-marker', html: markerIcon(row.type, row.color), iconSize: [28, 28], iconAnchor: [14, 14] }),
     })
     if (options.sharedCamera) anchorWorldMarker(map, marker)
     marker.addTo(layer)
     marker.getElement().dataset.markerId = String(row.id)
     marker.getElement().dataset.markerType = row.type
-    if (row.pollutionCore) marker.getElement().style.setProperty('--pollution-ring', pollutionInks[grade].ring)
+    if (row.pollutionCore) marker.getElement().style.setProperty('--pollution-ring', pollutionInk)
     marker.getElement().setAttribute('aria-label', title)
     const activate = ({ navigate = true } = {}) => {
       if (navigate) options.beforeNavigate?.()

@@ -1,7 +1,7 @@
 import { POLLUTION_STYLES } from './region-presentation.js'
 import { useEffect, useRef, useState } from 'react'
 import MapIcon from './MapIcon.jsx'
-import { markerIcon, pollutionMarkerGrades } from '../map-markers.js'
+import { markerIcon } from '../map-markers.js'
 import { markerPriority } from './marker-visibility.js'
 import MapBasemapPicker from './MapBasemapPicker.jsx'
 
@@ -35,11 +35,12 @@ export default function MapControls({ mapPlus = false, basemapStyle = 'default',
       <fieldset className="map-label-mode" disabled={!layers.labels}><legend>地名显示</legend><div>{[['auto', '自动分级'], ['all', '完整原图']].map(([value, label]) => <button key={value} aria-pressed={labelMode === value} onClick={() => onLabelMode(value)}>{label}</button>)}</div></fieldset>
       <details className="map-legend">
         <summary>地图图例<MapIcon name="chevron" /></summary>
-        <div className="map-legend__points">{[...pointTypes].sort((a, b) => markerPriority(a) - markerPriority(b)).flatMap(type =>
-          (type === '污染原点' ? pollutionMarkerGrades : [undefined]).map(grade =>
-            <div key={grade ? type + grade : type}><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: markerIcon(type, '#d4b58e', grade) }} /><span>{grade ? `${type} ${grade}` : type}</span></div>
-          )
+        <div className="map-legend__points">{[...pointTypes].sort((a, b) => markerPriority(a) - markerPriority(b)).map(type =>
+          <div key={type}><span aria-hidden="true" dangerouslySetInnerHTML={{ __html: markerIcon(type, '#d4b58e') }} /><span>{type}</span></div>
         )}</div>
+        {mapPlus && <div className="map-legend__states">
+          <div><svg width="26" height="20" aria-hidden="true"><path d="M3 13 Q12 7 23 8" fill="none" stroke="#aa4234" strokeWidth="2" strokeDasharray="7 2" /></svg><span>危险航段</span></div>
+        </div>}
         {!mapPlus && <div className="map-legend__states">{[...Object.values(POLLUTION_STYLES), { label: '深渊', color: '#79658d', fill: '44' }].map(item => <div key={item.label}><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect x="3" y="3" width="20" height="14" fill={item.color + item.fill} stroke={item.color} strokeDasharray={item.label === '深渊' ? '1 3' : '4 3'} /></svg><span>{item.label}</span></div>)}</div>}
         {!mapPlus && layers.countries && <div className="map-legend__countries"><p>已配置的国家与区域</p>{legend.map(item => <div key={item.name}><i style={{ background: item.color }} /><span>{item.name}</span></div>)}</div>}
       </details>

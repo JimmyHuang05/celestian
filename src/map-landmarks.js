@@ -6,7 +6,7 @@ export const ashIslandVolcano = {
   foreign_title: 'Vulcão do Monte Sombra',
   type: '自然奇观',
   isLandmark: true,
-  description: '已知规模最大的陆地单体火山，灰岛便是其历次喷发堆积而成。即使处于休眠期，山体仍向外辐射超量以太。琥珀王国已全面禁止进入火山核心区，却仍有采晶人越过封锁线，冒险采集高纯度以太解质，供给灰岛港的走私市场。',
+  description: '已知规模最大的陆地单体火山，灰岛便是其历次喷发堆积而成。即使处于休眠期，山体仍向外辐射超量以太。拿威亚王国已全面禁止进入火山核心区，却仍有采晶人越过封锁线，冒险采集高纯度以太解质，供给灰岛港的走私市场。',
   lat: (1 - 833 / 2048) * 5200,
   lng: 243 / 4096 * 10800,
   sceneRegionIds: ['region_89_core', 'region_89_1_1'],

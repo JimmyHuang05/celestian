@@ -7,9 +7,10 @@ import { appendRouteLabels } from './route-labels.js'
 import { pairedRoute } from './route-paired.js'
 import { routeDirections } from './route-directions.js'
 import { longDashRoute, routeJunctions } from './route-long-dashes.js'
+import { dangerousPassage } from '../map-ocean-danger.js'
 
 // Routes are authored in the project; the map only displays them.
-export default function MapStudyRoutes({ viewer, originalStyle = true, visible = true }) {
+export default function MapStudyRoutes({ viewer, originalStyle = true, visible = true, showDanger = false }) {
   const [routes, setRoutes] = useState([])
   const [pixelsPerUnit, setPixelsPerUnit] = useState(1)
   const [labelMask,setLabelMask] = useState(null)
@@ -96,7 +97,9 @@ export default function MapStudyRoutes({ viewer, originalStyle = true, visible =
         if(route.seasonal)group.setAttribute('opacity','.65')
         for(const mark of longDashRoute(route,junctions)){
           const line=document.createElementNS(ns,'path');line.setAttribute('d',mark.d);group.append(line)
-          if(mark.arrow){const head=document.createElementNS(ns,'path');head.setAttribute('d',mark.arrow);head.setAttribute('fill','#ad9876');head.setAttribute('stroke','none');group.append(head)}
+          const danger = showDanger && dangerousPassage(route.id, mark.midpoint)
+          if (danger) line.setAttribute('stroke', '#aa4234')
+          if(mark.arrow){const head=document.createElementNS(ns,'path');head.setAttribute('d',mark.arrow);head.setAttribute('fill',danger ? '#aa4234' : '#ad9876');head.setAttribute('stroke','none');group.append(head)}
         }
         svg.append(group)
         continue
@@ -166,6 +169,6 @@ export default function MapStudyRoutes({ viewer, originalStyle = true, visible =
     if(labelMask)appendRouteLabels(svg,routes,metadata,([x,y])=>x>=0&&x<1&&y>=0&&y<1&&labelMask.pixels[(Math.floor(y*labelMask.height)*labelMask.width+Math.floor(x*labelMask.width))*4]<128)
     const overlay = stableSvgOverlay(L, svg, bounds, { pane: 'studyRoutes', interactive: false }).addTo(map)
     return () => overlay.remove()
-  }, [viewer, routes, pixelsPerUnit, originalStyle,labelMask,visible])
+  }, [viewer, routes, pixelsPerUnit, originalStyle,labelMask,visible,showDanger])
   return null
 }

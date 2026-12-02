@@ -11,6 +11,7 @@ import { MAP_ROOT, MAP_TILE_ROOT, fetchMapLabels, fetchLegacyRegions } from '../
 import { attachMarkers } from '../map-markers.js'
 import { pollutionCoreMarkers } from '../map-pollution-cores.js'
 import { sanVidalMarkers } from '../san-vidal-places.js'
+import { sepalaneMarkers } from '../sepalane-places.js'
 import { southernSettlementMarkers } from '../map-southern-nations.js'
 import { attachRegions, focusMap, moveMap } from '../map-regions.js'
 import { loadPoliticalStudy, parsePoliticalSVG } from '../map-political-study.js'
@@ -315,7 +316,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
         let points
         let currentLandmarks = []
         const installPoints = sourceRows => {
-          const rows = mapPlus ? [...sourceRows, ...pollutionCoreMarkers, ...sanVidalMarkers, ...southernSettlementMarkers] : sourceRows
+          const rows = mapPlus ? [...sourceRows, ...pollutionCoreMarkers, ...sanVidalMarkers, ...southernSettlementMarkers, ...sepalaneMarkers] : sourceRows
           points?.destroy()
           if (points) map.removeLayer(points.layer)
           points = attachMarkers(L, map, rows, metadata, row => {
@@ -384,7 +385,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
             if (mapPlus) {
               viewer.current.pollution?.destroy()
               const pollution = attachMapPlusPollution(L, map, bounds, regionsSVG, {
-                defaultBorder, previewUrl: mapPlusReleasePollution, coastUrl: metadata.coastalGeometryUrl, signal: controller.signal,
+                defaultBorder, previewUrl: mapPlusReleasePollution, signal: controller.signal,
               })
               viewer.current.pollution = pollution
               viewer.current.refreshPollution = force => pollution.configure(settings.current.layers.statuses !== false, force)
@@ -492,7 +493,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   return (
     <main id="map-app" className="tiled-map" data-atlas-fonts={mapPlus ? 'true' : undefined} data-basemap-style={mapPlus ? basemapStyle : 'default'} data-sheet={activeMarker ? sheetSize : 'closed'}>
       <div ref={container} className="tiled-map__canvas" style={{ position: 'absolute', inset: 0 }} aria-label="世界地图，可拖动和缩放" />
-      {mapPlus && <MapStudyRoutes viewer={routeViewer} visible={layers.routes!==false} />}
+      {mapPlus && <MapStudyRoutes viewer={routeViewer} visible={layers.routes!==false} showDanger />}
       {mapPlus && <MapShips viewer={routeViewer} />}
       {mapPlus && <MapOceanRelief viewer={routeViewer} enabled={basemapStyle==='default' && !routeViewer?.metadata.bakedPaper} />}
       <nav className="map-page-actions" aria-label="页面控制">

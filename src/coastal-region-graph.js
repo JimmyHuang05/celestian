@@ -25,9 +25,17 @@ export function createCoastalGraph(rings){
  const shortest=(a,b)=>{const c=coasts[a.coast],length=(b.s-a.s+c.total)%c.total;return length<=c.total/2?forward(a,b):forward(b,a).reverse()}
  return function rebuild(d){
   const sourceIds=new Set(d.edges.flat()),derived=new Set(d.derivedNodes||[])
+  const key=(a,b)=>[a,b].sort().join('|')
+  const traced=new Set((d.tracedEdges||[]).map(([a,b])=>key(a,b)))
+  const coastAnchors=new Set(d.edges.filter(([a,b])=>!traced.has(key(a,b))).flat())
   const nodes=Object.fromEntries(Object.entries(d.nodes).filter(([id])=>!id.startsWith('vshore-')&&(!derived.has(id)||sourceIds.has(id))))
   const temp={...d,nodes:{...nodes},edges:[]},byNode=new Map(),groups=new Map(),routes=[]
-  for(const [id,p] of Object.entries(nodes)){const c=contact(p);if(c){nodes[id]=c.point;temp.nodes[id]=c.point;byNode.set(id,c);if(!groups.has(c.coast))groups.set(c.coast,[]);groups.get(c.coast).push({id,...c})}}
+  for(const [id,p] of Object.entries(nodes)){
+   // A traced boundary already includes its shore. Only regular strokes need
+   // shoreline anchors or an implicit arc between their endpoints.
+   if(sourceIds.has(id)&&!coastAnchors.has(id))continue
+   const c=contact(p);if(c){nodes[id]=c.point;temp.nodes[id]=c.point;byNode.set(id,c);if(!groups.has(c.coast))groups.set(c.coast,[]);groups.get(c.coast).push({id,...c})}
+  }
   const coordinate=new Map(Object.entries(nodes).map(([id,p])=>[p.map(n=>n.toFixed(7)).join(','),id]))
   function append(a,b,points){
    let previous=a
@@ -37,7 +45,7 @@ export function createCoastalGraph(rings){
     if(previous!==id)temp.edges.push([previous,id]);previous=id
    }
   }
-  for(const [a,b] of d.edges){if(!nodes[a]||!nodes[b])continue;const ca=byNode.get(a),cb=byNode.get(b),points=ca&&cb&&ca.coast===cb.coast?shortest(ca,cb):[nodes[a],nodes[b]];routes.push({a,b,points});append(a,b,points)}
+  for(const [a,b] of d.edges){if(!nodes[a]||!nodes[b])continue;const ca=byNode.get(a),cb=byNode.get(b),points=!traced.has(key(a,b))&&ca&&cb&&ca.coast===cb.coast?shortest(ca,cb):[nodes[a],nodes[b]];routes.push({a,b,points});append(a,b,points)}
   // Coast contacts implicitly close inland strokes. Omit the longest unused arc
   // rather than claiming the whole continent around a small local drawing.
   for(const group of groups.values()){
@@ -49,7 +57,7 @@ export function createCoastalGraph(rings){
   // Intersections between a near-coastal stroke and the sampled shoreline can
   // create wedges with no intentional control geometry. Merge their internal
   // seams, rather than assigning numbers to sampling artifacts.
-  const key=(a,b)=>[a,b].sort().join('|'),incidence=new Map()
+  const incidence=new Map()
   for(const r of temp.rings.filter(r=>!r.hole))for(let i=0;i<r.nodes.length;i++){const k=key(r.nodes[i],r.nodes[(i+1)%r.nodes.length]);incidence.set(k,(incidence.get(k)||0)+1)}
   const seams=new Set()
   for(const r of temp.rings.filter(r=>!r.hole&&r.nodes.filter(id=>sourceIds.has(id)).length<2))for(let i=0;i<r.nodes.length;i++){
@@ -61,7 +69,9 @@ export function createCoastalGraph(rings){
   temp.rings=temp.rings.filter(r=>accepted.has(r.regionNumber))
   const remaining=new Map(Object.entries(temp.nodes).map(([id,p])=>[p.map(n=>n.toFixed(7)).join(','),id]))
   const resolved=id=>temp.nodes[id]?id:remaining.get(nodes[id]?.map(n=>n.toFixed(7)).join(','))
-  d.edges=d.edges.map(e=>e.map(resolved)).filter(e=>e.every(Boolean)&&e[0]!==e[1])
+  const resolveEdges=edges=>edges.map(e=>e.map(resolved)).filter(e=>e.every(Boolean)&&e[0]!==e[1])
+  if(d.tracedEdges)d.tracedEdges=resolveEdges(d.edges.filter(([a,b])=>traced.has(key(a,b))))
+  d.edges=resolveEdges(d.edges)
   d.nodes=temp.nodes;d.rings=temp.rings;d.nextRegion=temp.nextRegion;d.activeNode=temp.activeNode
   d.derivedNodes=Object.keys(temp.nodes).filter(id=>!Object.hasOwn(nodes,id))
   d.displayEdges=temp.edges;d.edgeRoutes=routes

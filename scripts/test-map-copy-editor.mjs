@@ -42,10 +42,10 @@ test('catalogue covers all markers and stable scene identities without orphans',
   assert.equal(catalog.filter(n => n.kind === 'city').length, 117)
   assert.equal(new Set(catalog.map(n => n.id)).size, catalog.length)
   for (const node of catalog) if (node.parentId) assert.ok(catalog.some(n => n.id === node.parentId), node.title)
-  assert.ok(catalog.some(n => n.title === '赫尔铎王国' && n.description))
+  assert.ok(catalog.some(n => n.title === '哈芬威王国' && n.description === ''))
   assert.equal(copyKeyForRow({ isRegion: true, region_id: 'region_3_1', sourceRegionId: 'fragment' }), 'region:region_3_1')
   assert.equal(sceneCopyKey({ image: '/image.webp', title: '改名前' }), sceneCopyKey({ image: '/image.webp', title: '改名后' }))
-  assert.equal(copyKeyForRow({ isRegion: true, group_id: '赫尔铎王国', region_id: 'region_53_2_1' }), 'country:赫尔铎王国')
+  assert.equal(copyKeyForRow({ isRegion: true, group_id: '哈芬威王国', region_id: 'region_53_2_1' }), 'country:哈芬威王国')
 })
 
 test('HTTP save feeds the live-map endpoint; token, origin and conflicts are enforced', async () => {

@@ -7,6 +7,11 @@ export function validateDraft(d,ids){
  if(!d||d.version!==1||!d.nodes||Array.isArray(d.nodes)||!Array.isArray(d.rings)||d.rings.length>2000||Object.keys(d.nodes).length>100000)return false
  if(!Object.entries(d.nodes).every(([id,p])=>/^v[\w-]+$/.test(id)&&Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[0]<=2048&&p[1]>=0&&p[1]<=1024))return false
  if(d.edges!==undefined&&(!Array.isArray(d.edges)||d.edges.length>100000||!d.edges.every(e=>Array.isArray(e)&&e.length===2&&e.every(n=>Object.hasOwn(d.nodes,n)))))return false
+ if(d.tracedEdges!==undefined){
+  if(!Array.isArray(d.tracedEdges)||!d.edges||d.tracedEdges.length>d.edges.length)return false
+  const edges=new Set(d.edges.map(([a,b])=>[a,b].sort().join('|')))
+  if(!d.tracedEdges.every(e=>Array.isArray(e)&&e.length===2&&e.every(n=>typeof n==='string')&&edges.has([...e].sort().join('|'))))return false
+ }
  if(d.activeNode!=null&&!Object.hasOwn(d.nodes,d.activeNode))return false
  return d.rings.every(r=>(r.country===null||ids.has(r.country))&&Array.isArray(r.nodes)&&r.nodes.length>=3&&r.nodes.length<=50000&&new Set(r.nodes).size>=3&&r.nodes.every(id=>Object.hasOwn(d.nodes,id))&&(r.regionNumber===undefined||(Number.isSafeInteger(r.regionNumber)&&r.regionNumber>0))&&(r.hole===undefined||typeof r.hole==='boolean')&&(r.polygon===undefined||typeof r.polygon==='string')&&(!r.hole||d.rings.some(o=>!o.hole&&o.country===r.country&&o.polygon===r.polygon)))
 }

@@ -109,19 +109,19 @@ export async function loadMapPlusTerritories(metadata, originals, signal) {
     const group = preset && originals.some(row => row.group_id === preset.group) ? preset.group : region.name
     records.push(region.id === 9
       ? {
-          region_id: regionID, group_id: '赫尔铎王国',
-          title: '赫尔铎王国', foreign_title: 'Kongeriket Herdor',
+          region_id: regionID, group_id: '哈芬威王国',
+          title: '哈芬威王国', foreign_title: 'Kongeriket Hafnveg',
           countryOverview: {
             government: '峡湾共治王政',
             monarch: '哈康·维尔加德',
             territory: '1,359,472 平方公里',
           },
-          description: '赫尔铎王国位于大陆北部，疆域沿峡湾密布的海岸展开，向内陆延伸至群山之间。王国实行峡湾共治王政。王位世袭，新君继位须经诸湾议会承认。现任国王哈康·维尔加德（Håkon Værgard）主持外交与海防，各峡湾的地方事务由各自的议会管理。沿岸航路维系着王国各地，也是赫尔铎通往南方诸国的贸易通道。',
+          description: '',
         }
       : original
       ? { ...original, title: original.title || region.name }
       : { region_id: regionID, group_id: group, title: region.name,
-          ...(region.preset === 'meridia-dominion' ? { sub_group_id: '梅里迪亚自治领', is_sub_primary: true } : {}) })
+          ...(region.preset === 'meridia-dominion' ? { sub_group_id: '澳斯兰总督区', is_sub_primary: true } : {}) })
     const path = document.createElementNS(ns, 'path')
     path.dataset.regionId = regionID
     path.setAttribute('d', region.path)

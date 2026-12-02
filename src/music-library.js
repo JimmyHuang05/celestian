@@ -4,6 +4,11 @@ import ASSETS_BASE from './constants.js'
 // Add tracks here, not transition pairs. Volumes preserve each page's mix.
 export const MUSIC_FADE_MS = 2500
 export const musicLibrary = {
+  'world-map': {
+    title: '潮声之下', titleEn: 'Beneath the Tide', subtitle: '新世界地图 · 印象曲',
+    cover: '/mapplus/terrain-16k-clean-v1/overview.webp',
+    sources: [['/audio/bgm/beneath-the-tide.m4a', 'audio/mp4']], volume: .25, autoplay: true,
+  },
   home: { title: '谁曾梦见伊甸', titleEn: 'Who Once Dreamed of Eden', subtitle: '无光的伊甸园 · 主题曲', cover: '/audio/covers/v1/home.webp', sources: [[`${ASSETS_BASE}/audio/bgm/home.mp3`, 'audio/mpeg']], volume: .25, autoplay: true, elementId: 'bg-music' },
   encyclopedia: { title: '星海拾遗', titleEn: 'Gleanings from the Sea of Stars', subtitle: '百科全书 · 印象曲', cover: '/audio/covers/v2/encyclopedia-papercut.webp', sources: [['/audio/bgm/encyclopedia.mp3', 'audio/mpeg']], volume: .25, autoplay: true, elementId: 'encyclopedia-bgm' },
   functions: { title: '高塔犹有回声', titleEn: 'An Echo Yet Within the Tower', subtitle: '巴别塔工业 · 印象曲', cover: '/audio/covers/v1/functions.webp', sources: [[`${ASSETS_BASE}/audio/bgm/functions.mp3`, 'audio/mpeg']], volume: .25, autoplay: true },

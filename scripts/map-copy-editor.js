@@ -24,35 +24,41 @@ export async function copyCatalogue() {
   const affiliations = json('public/mapplus/marker-countries.json')
   const assignments = json('public/mapplus/city-territory-assignments.json')
   const nodes = [], countries = new Map(), aliases = {}, regionNodes = new Map()
+  const legacyGroupAlias = {
+    '伊斯塔维拉王国': '伊士达维拉王国',
+    '琥珀王国': '拿威亚王国',
+    '琥珀共和国': '威玛利自治公社',
+    '罗兰骑士团国': '圣兰德骑士团国',
+  }
+  const mapGroupName = name => legacyGroupAlias[name] || name
   function country(name, primary) {
+    name = mapGroupName(name)
     if (countries.has(name)) return countries.get(name)
     const node = { id: primary ? `region:${primary.region_id}` : `country:${name}`, kind: 'country', title: name,
-      foreignTitle: primary?.foreign_title || '', description: countryDescriptions[name] || primary?.description || '', parentId: null }
+      foreignTitle: primary?.foreign_title || '', description: countryDescriptions[name] || '', parentId: null }
     countries.set(name, node); nodes.push(node)
     if (primary) regionNodes.set(primary.region_id, node)
     return node
   }
-  for (const name of [...new Set(regions.map(r => r.group_id).filter(Boolean))]) {
-    const primary = regions.find(r => r.group_id === name && r.is_primary && r.description)
-      || regions.find(r => r.group_id === name && r.sub_group_id === '本土' && r.description)
-      || regions.find(r => r.group_id === name && r.description)
-    country(name, primary)
+  for (const rawName of [...new Set(regions.map(r => r.group_id).filter(Boolean))]) {
+    const primary = regions.find(r => r.group_id === rawName && r.is_primary && r.description)
+      || regions.find(r => r.group_id === rawName && r.sub_group_id === '本土' && r.description)
+      || regions.find(r => r.group_id === rawName && r.description)
+    country(rawName, primary)
   }
   // This country is defined directly in the current map renderer, outside legacy metadata.
-  const source = readFileSync(url('src/map-painter/mapplus-territories.js'), 'utf8')
-  const herdorDescription = source.match(/description: '(赫尔铎王国[^']+)'/)?.[1] || ''
-  const herdor = country('赫尔铎王国')
-  herdor.description = countryDescriptions['赫尔铎王国'] || herdorDescription
+  const herdor = country('哈芬威王国')
+  herdor.description = countryDescriptions['哈芬威王国'] || ''
   const brittonia=country('布列托尼亚公国',{region_id:'custom-armorica',foreign_title:'DUCATUS UNITUS ARMORICAE'})
-  brittonia.description=countryDescriptions['布列托尼亚公国']
+  brittonia.description=countryDescriptions['布列托尼亚公国'] || ''
   country('香佩安自由市',{region_id:'custom-ciampiana',foreign_title:'Città Libera di Ciampiana'})
-  for (const name of ['维洛戈里亚帝国', '希斯伯尼亚', '东方帝国', '待确认归属']) country(name)
+  for (const name of ['维洛戈里亚帝国', '希士伯尼亚', '东方帝国', '待确认归属']) country(name)
   // Include current authored countries, including the newly assigned regions.
   for (const row of json('public/mapplus/political-study-v2/vector-draft.json').countries || []) {
     country(row.title, row)
   }
   for (const region of regions.filter(r => r.description)) {
-    const parent = countries.get(region.group_id)
+    const parent = countries.get(mapGroupName(region.group_id))
     if (!parent || regionNodes.has(region.region_id)) continue
     const existing = nodes.find(n => n.kind === 'region' && n.parentId === parent.id && n.title === region.title && n.description === region.description)
     if (existing) { regionNodes.set(region.region_id, existing); aliases[`region:${region.region_id}`] = existing.id; continue }
@@ -67,7 +73,7 @@ export async function copyCatalogue() {
     let group = affiliations[row.id]?.country || '待确认归属'
     // Explicit textual affiliation is preferable to old continent-only polygon matches.
     if (row.description.includes('维洛戈里亚帝国') || ['伏棱', '北岬要塞', '奥斯奇里洛夫斯基掩体'].includes(row.title)) group = '维洛戈里亚帝国'
-    if (['查士赫里忒', '克里奥里亚孔'].includes(row.title)) group = '希斯伯尼亚'
+    if (['查士赫里忒', '克里奥里亚孔'].includes(row.title)) group = '希士伯尼亚'
     if (row.title === '塞利米耶') group = '东方帝国'
     if(assignments[row.id])group=assignments[row.id].country
     const parent = country(group)

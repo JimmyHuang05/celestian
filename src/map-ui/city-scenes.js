@@ -23,8 +23,8 @@ export const cityScenes = {
   "cfa7b0bf-df0e-4712-8191-aaa28f1d09f0": [{
     title:'米斯特韦尔石峰',foreign_title:'Mistwell Pinnacles',
     image:'/gallery/scenes/cloud-karst-v1.webp',
-    alt:'埃尔姆斯福德附近的石灰岩峰林，河流穿过孤峰，晨雾漫过谷地',
-    description:"埃尔姆斯福德附近的石灰岩峰林，流水经年溶蚀出陡立的孤峰。晨雾漫过河谷，群峰如浮于云海之上。",
+    alt:'埃姆渡附近的石灰岩峰林，河流穿过孤峰，晨雾漫过谷地',
+    description:"埃姆渡附近的石灰岩峰林，流水经年溶蚀出陡立的孤峰。晨雾漫过河谷，群峰如浮于云海之上。",
   }],
   "bda4eae3-738b-4172-b4a4-063c7c539031": [{
     "title": "千柱蓄水宫",
@@ -51,8 +51,8 @@ export const cityScenes = {
     "title": "河谷风车田",
     "foreign_title": "River Valley Windmills",
     "image": "/gallery/scenes/brackenfield-river-valley-windmills-v1.webp",
-    "alt": "布莱肯菲尔德的河谷风车田，白色风车沿水道散布，帆船穿过夕照与薄雾中的农田",
-    "description": "布莱肯菲尔德河谷的风车群，为周边农场磨制谷物，水道则承担粮食转运。几代农户沿河开垦，使风车、牧场与田渠逐渐连成当地熟悉的乡野景观。"
+    "alt": "布拉肯原的河谷风车田，白色风车沿水道散布，帆船穿过夕照与薄雾中的农田",
+    "description": "布拉肯原河谷的风车群，为周边农场磨制谷物，水道则承担粮食转运。几代农户沿河开垦，使风车、牧场与田渠逐渐连成当地熟悉的乡野景观。"
 }],
   "6328ca3b-7a04-4fc1-8739-9d108181716a": [{
     "title": "九折古驿道",
@@ -65,8 +65,8 @@ export const cityScenes = {
     "title": "黎明鱼市",
     "foreign_title": "Mercado de Pescado del Alba",
     "image": "/gallery/scenes/ribera-del-mar-dawn-fish-market-v1.webp",
-    "alt": "里贝拉德尔马的黎明鱼市，归港渔船停靠码头，渔民在灯火下搬运、分拣和称量成筐鱼获，湿润石巷通向海湾",
-    "description": "里贝拉德尔马随渔船归港开市的沿岸鱼市，天未亮时便开始卸货、分拣与议价。鱼贩和首都来的采买商在此收购鲜鱼，再由渡船与货车送往海湾各处。"
+    "alt": "滨海里贝拉的黎明鱼市，归港渔船停靠码头，渔民在灯火下搬运、分拣和称量成筐鱼获，湿润石巷通向海湾",
+    "description": "滨海里贝拉随渔船归港开市的沿岸鱼市，天未亮时便开始卸货、分拣与议价。鱼贩和首都来的采买商在此收购鲜鱼，再由渡船与货车送往海湾各处。"
 }],
   "40e1e903-4e76-4900-b085-9ccb46c2dfe7": [{
     "title": "桥上街市",
@@ -83,11 +83,11 @@ export const cityScenes = {
     "description": "恩典港码头旁由骑士团设立的施济院，为抵港朝圣者与贫困旅人提供食宿，照护途中伤病者。临海拱廊下每日摆开长桌，延续着骑士团接济远行者的传统。"
 }],
   "60644f54-2e0a-4d2f-af67-562993aaf4ae": [{
-    "title": "奥利瓦雷斯公酿酒窖",
+    "title": "欧利瓦雷公酿酒窖",
     "foreign_title": "Bodegas Municipales de Olivares",
     "image": "/gallery/scenes/olivares-municipal-cellars-v1.webp",
-    "alt": "奥利瓦雷斯公酿酒窖，山洞内连续石拱延伸至深处，两侧堆叠木桶，工人在铜制设备与酒桶间作业",
-    "description": "奥利瓦雷斯由市政出资开凿的庞大山洞酒窖，供酿制与储存葡萄酒使用。所有市民均可免费使用，商业工场则须缴费，这项公酿传统使家庭酿酒成为城市生活的一部分。"
+    "alt": "欧利瓦雷公酿酒窖，山洞内连续石拱延伸至深处，两侧堆叠木桶，工人在铜制设备与酒桶间作业",
+    "description": "欧利瓦雷由市政出资开凿的庞大山洞酒窖，供酿制与储存葡萄酒使用。所有市民均可免费使用，商业工场则须缴费，这项公酿传统使家庭酿酒成为城市生活的一部分。"
 }],
   "dc91c53a-ee44-480b-a364-77f0c02ccb76": [{
     "title": "阿什伯恩蒸汽锯木厂",
@@ -117,21 +117,21 @@ export const cityScenes = {
     "title": "船期大厅",
     "foreign_title": "Salone delle Partenze",
     "image": "/gallery/scenes/ferenza-marina-departures-hall-v1.webp",
-    "alt": "费伦扎·马里纳的船期大厅，高挑木构屋顶下排列船期牌、票务柜台和候船长椅，携带行李的旅客面向停泊远洋客轮的港湾",
-    "description": "费伦扎·马里纳港口的船期大厅，集中公布岛间与远洋航班，办理订舱、购票和行李托运。旅客在此候船换乘，墙上的船期牌连接着十字群岛与大陆各港。"
+    "alt": "弗洛拉港的船期大厅，高挑木构屋顶下排列船期牌、票务柜台和候船长椅，携带行李的旅客面向停泊远洋客轮的港湾",
+    "description": "弗洛拉港港口的船期大厅，集中公布岛间与远洋航班，办理订舱、购票和行李托运。旅客在此候船换乘，墙上的船期牌连接着十字群岛与大陆各港。"
   }, {
     title: '石帆群峰',
     foreign_title: 'Penedos das Velas',
     image: '/gallery/scenes/stone-sails-v1.webp',
     alt: '薄而高的陡峭岩脊如石帆成列耸立，商队与驮队穿行于沿海山路，海风拂过险峻峰谷',
-    description: '薄而高耸的陡峭岩脊如石帆般成列伫立，扼守着通往弗洛伦萨港的沿海山径。商队与行旅自峰脚穿行，在海风与巨石阴影间更显渺小。',
+    description: '薄而高耸的陡峭岩脊如石帆般成列伫立，扼守着通往弗洛拉港的沿海山径。商队与行旅自峰脚穿行，在海风与巨石阴影间更显渺小。',
 }],
   "76134cb7-2fba-4d3d-a3e3-8b65d9495152": [{
     "title": "海风帆具工场",
     "foreign_title": "Oficina de Velas e Cordas Brisa do Mar",
     "image": "/gallery/scenes/portovento-seabreeze-sailworks-v1.webp",
-    "alt": "波托文托港的海风帆具工场，工人在长条绳架旁捻绳，石铺院内展开巨幅白帆，港湾中停泊着帆汽并用的船只",
-    "description": "波托文托港临海的帆具工场，长条制绳场与裁帆院相连，为商船和邦联舰队制作帆篷、缆绳。工匠也承接旧帆修补与索具更换，是港口航海手工业的重要一环。"
+    "alt": "波托文托的海风帆具工场，工人在长条绳架旁捻绳，石铺院内展开巨幅白帆，港湾中停泊着帆汽并用的船只",
+    "description": "波托文托临海的帆具工场，长条制绳场与裁帆院相连，为商船和邦联舰队制作帆篷、缆绳。工匠也承接旧帆修补与索具更换，是港口航海手工业的重要一环。"
 }],
   "d0008af0-1052-42c7-bbd0-689870a68844": [
 
@@ -139,7 +139,7 @@ export const cityScenes = {
       "title": "布罗恩飞瀑",
       "foreign_title": "Eas Broin",
       "image": "/gallery/scenes/friesland-fjord-cascades-v1.webp",
-      "alt": "蒂尔安沙卡荒原边缘的布罗恩飞瀑，多道瀑布从灰黑绝壁倾泻，水雾笼罩岩岸，远处积雪山岭隐于低云",
+      "alt": "提尔沙卡荒原边缘的布罗恩飞瀑，多道瀑布从灰黑绝壁倾泻，水雾笼罩岩岸，远处积雪山岭隐于低云",
       "description": "弗瑞斯兰王冠领地的峡湾绝壁间，多道山溪从高处悬谷倾泻而下，汇入幽深水湾。融雪季节群瀑水势最盛，轰鸣与水雾沿岩岸展开，是当地著名的自然奇观。"
     }
     ],
@@ -155,14 +155,14 @@ export const cityScenes = {
     "foreign_title": "Milford Locomotive Works",
     "image": "/gallery/scenes/milford-locomotive-works-v1.webp",
     "alt": "米尔福德机车修造所，红砖厂房前排列着蒸汽机车与检修轨道，工人在检修坑旁作业，煤场、水塔和烟囱分布其间",
-    "description": "由铁路补给站扩建而成的机车修造所，承担铁桥与克莱曼尼之间机车的检修、零件制造和整修。煤场、水塔与修造车间共同保障客货列车及军需运输，是米尔福德的重要产业。"
+    "description": "由铁路补给站扩建而成的机车修造所，承担铁桥与克莱蒙之间机车的检修、零件制造和整修。煤场、水塔与修造车间共同保障客货列车及军需运输，是米尔福德的重要产业。"
 }],
   "8aad1273-45f4-4861-87a2-fb23654ed391": [{
-    "title": "托雷维恩托奶酪节",
+    "title": "托雷文托奶酪节",
     "foreign_title": "Fiesta del Queso de Torreviento",
     "image": "/gallery/scenes/torreviento-cheese-festival-v1.webp",
-    "alt": "托雷维恩托奶酪节，旧城街道挂满彩旗，奶酪摊贩与居民围观舞蹈，乐手在石拱门前演奏",
-    "description": "托雷维恩托奶酪节最初只是牧民与零星摊贩进城售卖奶酪的小集。历经百年，集市逐渐汇入歌舞与庆典，演变为一年一度、闻名伊斯塔维拉全国的节日。"
+    "alt": "托雷文托奶酪节，旧城街道挂满彩旗，奶酪摊贩与居民围观舞蹈，乐手在石拱门前演奏",
+    "description": "托雷文托奶酪节最初只是牧民与零星摊贩进城售卖奶酪的小集。历经百年，集市逐渐汇入歌舞与庆典，演变为一年一度、闻名伊士达维拉全国的节日。"
 }],
   "1e493599-ffcc-4818-bedd-ead7e60d0291": [{
     "title": "贝尔蒙特马市",
@@ -179,18 +179,18 @@ export const cityScenes = {
     "description": "罗克卢埃附近连绵的灰色岩岭，裸露峰脊如石冠般层叠，集镇也沿用了它的本土名称。风化与侵蚀塑出陡壁、尖峰和大片碎石坡，是当地最醒目的自然奇观。"
 }],
   "6afda075-530e-44b2-85ac-83000a863d75": [{
-    "title": "威廉明娜国家公园",
-    "foreign_title": "Wilhelmina National Park",
+    "title": "阿布里戈海岸林地",
+    "foreign_title": "Bosque del Abrigo",
     "image": "/gallery/scenes/wilhelmina-national-park-v1.webp",
-    "alt": "威廉明娜国家公园的滨海森林，木栈道绕过岩岸与幽静海湾，巡护小屋掩映在林间",
-    "description": "毗邻威廉明娜港的国家公园，保护着沿海森林、岩岸与幽静海湾。木栈道串联林间步道和观景点，游客可沿岸观鸟、漫步，也能在巡护站了解当地生态。"
+    "alt": "阿布里戈海岸林地的滨海森林，木栈道绕过岩岸与幽静海湾，巡护小屋掩映在林间",
+    "description": "阿布里戈港外的海岸林地，旧时由市议会划作船材林。运木栈道沿岩岸伸向海湾，在低潮时与引航员步行巡查的礁滩相通。"
 }],
   "958428f9-d918-4b72-a23e-603da2be6893": [{
     "title": "蓝潮",
     "foreign_title": "Siniy Priliv",
     "image": "/gallery/scenes/svetlogavan-blue-tide-v1.webp",
-    "alt": "斯韦特洛加万夜间的蓝潮，幽蓝荧光沿碎浪与岸边礁石亮起，远处港湾灯火在暗色海面上投下暖光",
-    "description": "斯韦特洛加万海湾著名的夜间奇观，水中的发光藻受浪花与船桨扰动，泛起幽蓝荧光。藻群密集的夜晚，亮起的浪缘沿礁岸延伸，与远处港灯相映。"
+    "alt": "斯韦特港夜间的蓝潮，幽蓝荧光沿碎浪与岸边礁石亮起，远处港湾灯火在暗色海面上投下暖光",
+    "description": "斯韦特港海湾著名的夜间奇观，水中的发光藻受浪花与船桨扰动，泛起幽蓝荧光。藻群密集的夜晚，亮起的浪缘沿礁岸延伸，与远处港灯相映。"
 }],
   "345424fe-ccf8-4a88-ba43-efb9f6c2e9bd": [{
     "title": "万国商馆区",
@@ -264,22 +264,22 @@ export const cityScenes = {
     "title": "铜壶与石楠",
     "foreign_title": "The Copper Kettle & Briar",
     "image": "/gallery/scenes/bellwick-tobacco-coffee-shop-v2.webp",
-    "alt": "贝尔维克的铜壶与石楠烟草咖啡店，深色木柜陈列烟斗与雪茄，店员在铜壶旁制作咖啡，客人临窗交谈",
-    "description": "贝尔维克的烟草咖啡店，以咖啡铜壶与石楠根烟斗为店号。店内兼售咖啡、烟叶与雪茄，也是商旅歇脚、交换消息的熟悉去处。"
+    "alt": "贝尔威的铜壶与石楠烟草咖啡店，深色木柜陈列烟斗与雪茄，店员在铜壶旁制作咖啡，客人临窗交谈",
+    "description": "贝尔威的烟草咖啡店，以咖啡铜壶与石楠根烟斗为店号。店内兼售咖啡、烟叶与雪茄，也是商旅歇脚、交换消息的熟悉去处。"
 }],
 
   'redmesa': [{
     title: '赤堡风蚀群',
-    foreign_title: 'The Red Bastions',
+    foreign_title: 'Los Bastiones Rojos',
     image: '/gallery/scenes/redmesa-red-bastions-v1.webp',
-    alt: '雷德梅萨城外的赤堡风蚀群，赭金色岩台与塔状残丘连绵排列，沙砾沟谷穿行其间，落日照亮堡垒般的岩壁',
-    description: "雷德梅萨城外干旱台地上的风蚀岩群，层叠岩台与孤立残丘宛如废弃堡垒。风沙与偶发洪流长期雕刻岩层，留下曲折沟谷；夕阳低照时，赭红岩壁泛起金光，故被当地人称作“赤堡”。",
+    alt: '梅萨罗哈城外的赤堡风蚀群，赭金色岩台与塔状残丘连绵排列，沙砾沟谷穿行其间，落日照亮堡垒般的岩壁',
+    description: "梅萨罗哈城外干旱台地上的风蚀岩群，层叠岩台与孤立残丘宛如废弃堡垒。风沙与偶发洪流长期雕刻岩层，留下曲折沟谷；夕阳低照时，赭红岩壁泛起金光，故被当地人称作“赤堡”。",
   }, {
     title: '镜原盐湖',
-    foreign_title: 'Mirrorplain Salt Lake',
+    foreign_title: 'Salina del Espejo',
     image: '/gallery/scenes/redmesa-mirror-salt-lake-v1.webp',
-    alt: '雷德梅萨内陆的镜原盐湖，薄水覆盖白色盐壳，远处裸露的灰褐岩丘与天空云层倒映在平静湖面上',
-    description: "雷德梅萨内陆荒山之间的封闭盐湖，灰褐岩丘环绕宽阔盆地。雨后薄水覆上盐壳，天光与云影映成无边镜面；旱季湖水退去，留下细密盐脊与苍白的湖床。",
+    alt: '梅萨罗哈内陆的镜原盐湖，薄水覆盖白色盐壳，远处裸露的灰褐岩丘与天空云层倒映在平静湖面上',
+    description: "梅萨罗哈内陆荒山之间的封闭盐湖，灰褐岩丘环绕宽阔盆地。雨后薄水覆上盐壳，天光与云影映成无边镜面；旱季湖水退去，留下细密盐脊与苍白的湖床。",
   }],
   '6d17cec7-cafe-4681-a8db-82aa51897014': [{
     title: '黑柱海岸',
@@ -330,11 +330,11 @@ export const cityScenes = {
     description: '隐于耶希尔港内陆雨林中的巨大天坑，群瀑沿石灰岩绝壁倾泻，汇入坑底地下河。水雾终年翻涌，轰鸣远达林外；湿润岩壁覆满苔藓与蕨类，晴日崖间偶有彩虹浮现。',
   }],
   '799443a0-70f3-46ba-a66e-024f81b31fd6': [{
-    title: '佩尼亚尔瓦天然石桥',
+    title: '佩纳瓦天然石桥',
     foreign_title: 'Puente Natural de Peñalba',
     image: '/gallery/scenes/penalba-natural-bridge-v1.webp',
-    alt: '佩尼亚尔瓦山地的巨大天然石拱横跨深谷，金色阳光照亮层叠岩壁，云雾与稀疏林木分布在峡谷之间',
-    description: '赭金色的天然石拱横跨山地背风侧的深谷，薄土与裸岩间生长着稀疏灌木，是佩尼亚尔瓦最醒目的奇观。漫长侵蚀掏空岩层，留下宛如巨桥的拱身；晨雾涌入谷底时，桥下群峰时隐时现，旧山径上的旅人常在对岸驻足眺望。',
+    alt: '佩纳瓦山地的巨大天然石拱横跨深谷，金色阳光照亮层叠岩壁，云雾与稀疏林木分布在峡谷之间',
+    description: '赭金色的天然石拱横跨山地背风侧的深谷，薄土与裸岩间生长着稀疏灌木，是佩纳瓦最醒目的奇观。漫长侵蚀掏空岩层，留下宛如巨桥的拱身；晨雾涌入谷底时，桥下群峰时隐时现，旧山径上的旅人常在对岸驻足眺望。',
   }],
   '08b480d7-bc21-48e4-8902-5f3cac21534e': [{
     title: '恩塞纳达海湾',
@@ -354,7 +354,7 @@ export const cityScenes = {
     title: '韦斯特米尔行宫',
     foreign_title: 'Westmere Palace and Royal Gardens',
     image: '/gallery/scenes/north-ingleton-westmere-palace-v1.webp',
-    alt: '北英普顿郊外的韦斯特米尔行宫，浅色宫殿前铺展着对称花坛、喷泉水池与雕像，修剪整齐的高树篱环绕皇家园林',
+    alt: '英普顿郊外的韦斯特米尔行宫，浅色宫殿前铺展着对称花坛、喷泉水池与雕像，修剪整齐的高树篱环绕皇家园林',
     description: "为皇室巡访新大陆而建的郊外行宫，平日由王室管事照料。喷泉、雕像与花坛沿中轴层层铺展，高树篱之外便是田野与林地；夏季园会时，殖民地官员与来访使节在此受邀赴宴。",
   }],
   '7ac9b8ed-d23c-4c13-9b29-1e88e47a7a27': [{
@@ -368,7 +368,7 @@ export const cityScenes = {
     foreign_title: 'Volcán de Monte Rojo',
     image: '/gallery/scenes/levante-monte-rojo-volcano-v1.webp',
     alt: '蒙特罗霍火山的破裂山口升起浓烟，灰褐色山坡下分布着旧熔岩台地、干裂地表与稀疏灌丛',
-    description: '莱万特港内陆的活火山，因山坡裸露的赭红岩层得名。烟柱常年盘踞山口，旧熔岩流与积灰荒原记录着历次喷发；港口守望员每日观测烟势，将落灰与震动记入城中的火山簿。',
+    description: '黎凡特港内陆的活火山，因山坡裸露的赭红岩层得名。烟柱常年盘踞山口，旧熔岩流与积灰荒原记录着历次喷发；港口守望员每日观测烟势，将落灰与震动记入城中的火山簿。',
   }],
   '7e7e47dd-e6aa-49c5-9db0-7041e4c92f5b': [{
     title: '赫斯珀里亚号',
@@ -472,7 +472,7 @@ export const cityScenes = {
     foreign_title: 'Sanctuaire central de Valmont',
     image: '/gallery/scenes/valmont-central-sanctuary-v1.webp',
     alt: '仰望瓦尔蒙城中央圣堂，厚重双塔与玫瑰窗俯瞰三重尖拱门，骑士雕像、团旗与石阶前的人群衬托建筑的宏伟',
-    description: '罗兰骑士团举行宣誓与重大典礼的中央圣堂，双塔与玫瑰窗俯瞰瓦尔蒙城中心。各地分会的旗帜悬于堂内，纪念石板铭刻历代骑士之名；出征者在此立誓，归来者在此追思同袍。',
+    description: '圣兰德骑士团举行宣誓与重大典礼的中央圣堂，双塔与玫瑰窗俯瞰瓦尔蒙城中心。各地分会的旗帜悬于堂内，纪念石板铭刻历代骑士之名；出征者在此立誓，归来者在此追思同袍。',
   }],
   '103f053f-c8e0-4c9c-b0de-74f9dbbe1eba': [{
     title: '共和广场',
@@ -481,11 +481,11 @@ export const cityScenes = {
     alt: '新琥珀城共和广场，高耸的建国纪念柱立于环形喷泉中央，规整石砌建筑、拱廊与林荫大道环绕广场',
     description: "随新都一同规划的中央广场，建国纪念柱与环形喷泉居于轴线中心，政府大楼和连续拱廊环列四周。每逢建国纪念日，市民在此集会庆祝，旗帜沿林荫大道铺展。",
   }, {
-    title: '琥珀共和国建国纪念馆',
+    title: '威玛利自治公社建国纪念馆',
     foreign_title: 'Museo della Fondazione della Repubblica di Ambra',
     image: '/gallery/scenes/nuova-ambra-founding-memorial-v1.webp',
-    alt: '琥珀共和国建国纪念馆，白石浮雕与三座拱门面向广场，中央纪念碑前燃烧长明火，两名仪仗卫兵肃立守望',
-    description: "纪念琥珀共和国建立的国家纪念馆，收藏建国文献与早期议会档案，外墙浮雕记录共和国诞生的历程。馆前纪念碑设有长明火与仪仗岗，国家纪念日于此举行献花仪式。",
+    alt: '威玛利自治公社建国纪念馆，白石浮雕与三座拱门面向广场，中央纪念碑前燃烧长明火，两名仪仗卫兵肃立守望',
+    description: "纪念威玛利自治公社建立的国家纪念馆，收藏建国文献与早期议会档案，外墙浮雕记录共和国诞生的历程。馆前纪念碑设有长明火与仪仗岗，国家纪念日于此举行献花仪式。",
   }],
   'bf6645f2-df6e-494e-962c-0c82fa20faf5': [{
     title: '香佩安交易所',
@@ -509,11 +509,11 @@ export const cityScenes = {
     description: '维拉弗兰卡郊外的一座普通农庄，矮石墙围起牧地与葡萄田，几株橄榄树散落坡间。庄户平日放羊、修墙、照料庄稼，逢集便将羊毛、奶酪和自酿葡萄酒送进城里。',
   }],
   '5a958441-20aa-44d1-bbe7-539574fde577': [{
-    title: '克莱曼尼号',
-    foreign_title: 'ARS Clemeny',
+    title: '克莱蒙号',
+    foreign_title: 'ARS Clemont',
     image: '/gallery/scenes/wellington-forerunner-battlecruiser-v1.webp',
-    alt: '新近下水的克莱曼尼号战列巡洋舰静泊海面，修长灰色舰体上排列着三联装主炮与层叠舰桥，舷边小艇衬托其庞大体量',
-    description: '新近于威灵顿下水的克莱曼尼级战列巡洋舰首舰。为应对俄提斯洋的严峻局势，帝国政府专门设计了这一级舰艇，承担快速反应与常规护航任务，计划共建造十二艘。',
+    alt: '新近下水的克莱蒙号战列巡洋舰静泊海面，修长灰色舰体上排列着三联装主炮与层叠舰桥，舷边小艇衬托其庞大体量',
+    description: '新近于威灵顿下水的克莱蒙级战列巡洋舰首舰。为应对俄提斯洋的严峻局势，帝国政府专门设计了这一级舰艇，承担快速反应与常规护航任务，计划共建造十二艘。',
   }, {
     title: '可怖号',
     foreign_title: 'ARS Macabre',
@@ -547,13 +547,13 @@ export const cityScenes = {
     foreign_title: 'Palazzo di Governo di Ambra',
     image: '/gallery/scenes/ambra-parliament-palace-v1.webp',
     alt: '宏伟的琥珀城议政宫，白石柱廊、巨大穹顶与钟楼俯瞰广场，市民和卫兵聚集在宽阔阶梯前',
-    description: "琥珀王国议会所在地，白石柱廊与宽阔阶梯面向市民广场，穹顶和钟楼高踞其上。王国的法案与财政议题在此审议，每逢开会之日，议员、市民与记者便汇聚于宫前。",
+    description: "拿威亚王国议会所在地，白石柱廊与宽阔阶梯面向市民广场，穹顶和钟楼高踞其上。王国的法案与财政议题在此审议，每逢开会之日，议员、市民与记者便汇聚于宫前。",
   }],
   '7bcb69b8-4091-45d3-8209-89e7adfa4fbb': [{
     title: '白石海滨', foreign_title: 'Riva Bianca',
     image: '/gallery/scenes/marina-bianca-white-waterfront-v1.webp',
     alt: '马里纳比安卡的白色石砌城区沿山坡层叠而上，拱廊与阶梯连接港湾，岬角灯塔俯瞰往来的帆船与汽船',
-    description: "白石城区沿港湾层叠而上，拱廊与石阶连接码头、街市和山顶城堡。岬角灯塔俯瞰往来帆船与汽船，晴日里满城白墙映亮海面，是琥珀王国最繁华港口的标志性景观。",
+    description: "白石城区沿港湾层叠而上，拱廊与石阶连接码头、街市和山顶城堡。岬角灯塔俯瞰往来帆船与汽船，晴日里满城白墙映亮海面，是拿威亚王国最繁华港口的标志性景观。",
   }, {
     title: '白港商会宫',
     foreign_title: 'Palazzo della Camera di Commercio di Marina Bianca',
@@ -585,7 +585,7 @@ export const cityScenes = {
     "foreign_title": "Ydragogeio tis Kallirrois",
     "image": "/gallery/scenes/kryorhyakon-kallirroe-aqueduct-v2.webp",
     "alt": "克里奥里亚孔的卡利罗厄引水桥，双层石拱横跨深峻峡谷，高大桥墩立于岩坡之间，山雾与古老柱廊遗迹衬出桥体规模",
-    "description": "横跨克里奥里亚孔峡谷的双层石砌引水桥，是希斯伯尼亚供水系统的重要环节。桥顶水渠以平缓坡度穿越深谷，依靠重力将清水送往下游。"
+    "description": "横跨克里奥里亚孔峡谷的双层石砌引水桥，是希士伯尼亚供水系统的重要环节。桥顶水渠以平缓坡度穿越深谷，依靠重力将清水送往下游。"
 }, {
     title: '冷溪堡',
     foreign_title: 'Kastro tou Kryou Rematos',
@@ -608,7 +608,7 @@ export const cityScenes = {
     foreign_title: 'Amphitheatrum Chasherithense',
     image: '/gallery/scenes/chasherithes-amphitheatre-v1.webp',
     alt: '查士赫里忒白石斗兽场，层叠拱廊环绕巨大的椭圆建筑，柏树与林荫大道通向入口',
-    description: '共和之城最古老的公共建筑之一，层叠白石拱廊环抱可容数万人的竞技场。历经多次修缮，至今仍承办竞技盛会与公民庆典；每逢节日，沿林荫大道汇聚的人潮与场内欢呼，共同延续着希斯伯尼亚的古老传统。',
+    description: '共和之城最古老的公共建筑之一，层叠白石拱廊环抱可容数万人的竞技场。历经多次修缮，至今仍承办竞技盛会与公民庆典；每逢节日，沿林荫大道汇聚的人潮与场内欢呼，共同延续着希士伯尼亚的古老传统。',
   }, {
     "title": "大万神殿",
     "foreign_title": "Mega Pantheon",
@@ -665,29 +665,29 @@ export const cityScenes = {
   }],
   'b97014ed-a6ed-4e3b-a251-305b862ddb1a': [{
     title: '浅海珊瑚礁',
-    foreign_title: 'The Shallow Reefs',
+    foreign_title: 'Arrecifes Bajos',
     image: '/gallery/scenes/coral-city-shallow-reefs-v1.webp',
     alt: '清澈浅海中绵延的彩色珊瑚礁群，游鱼穿行于碧蓝水面之下',
-    description: "珊瑚城近海绵延的天然花园，温暖浅水中生长着层层叠叠的彩色珊瑚。退潮时礁冠浮出水面，鱼群穿梭其间，既是城市得名的自然奇观，也是渔业与珍珠养殖的摇篮。",
+    description: "科拉莱斯近海绵延的天然花园，温暖浅水中生长着层层叠叠的彩色珊瑚。退潮时礁冠浮出水面，鱼群穿梭其间，既是城市得名的自然奇观，也是渔业与珍珠养殖的摇篮。",
   }, {
     "title": "珍珠市场",
-    "foreign_title": "The Pearl Market",
+    "foreign_title": "Mercado de las Perlas",
     "image": "/gallery/scenes/coral-city-pearl-market-v1.webp",
-    "alt": "珊瑚城珍珠市场，珠饰摊棚沿街排列，商人与顾客在灯光下挑选珍珠与项链",
-    "description": "珊瑚城珍珠贸易的老市集，近海出产的珍珠在此分级、议价，再由珠宝匠串制镶嵌。沿街商铺与摊棚常年迎接各地买家，将海上的收获送往远方。"
+    "alt": "科拉莱斯珍珠市场，珠饰摊棚沿街排列，商人与顾客在灯光下挑选珍珠与项链",
+    "description": "科拉莱斯珍珠贸易的老市集，近海出产的珍珠在此分级、议价，再由珠宝匠串制镶嵌。沿街商铺与摊棚常年迎接各地买家，将海上的收获送往远方。"
 }],  'c698b169-25a5-425d-9056-73c27b454637': [{
-    title: '血河',
-    foreign_title: 'The Blood River',
+    title: '红河',
+    foreign_title: 'Río Colorado',
     image: '/gallery/scenes/bloodmouth-blood-river-v1.webp',
-    alt: '赤红水流在布拉德茅斯海岸汇入深蓝海面，白色浪花拍打黑色岩岸',
-    description: "丰水期，河流裹挟红色岩层风化形成的泥沙，在布拉德茅斯汇入大海，随潮汐铺展成赭红水带。赤流与碧海交汇、白浪翻涌的壮观景象，使“血河口”成为这座港城最鲜明的地标。",
+    alt: '赤红水流在卡门红港海岸汇入深蓝海面，白色浪花拍打黑色岩岸',
+    description: "丰水期，河流裹挟红色岩层风化形成的泥沙，在卡门红港汇入大海，随潮汐铺展成赭红水带。赤流与碧海交汇、白浪翻涌的壮观景象，使“红河口”成为这座港城最鲜明的地标。",
   }],
   'db1db209-df35-46bc-8ecd-e025edec32b6': [{
     title: '铁桥第一要塞',
     foreign_title: 'Ironbridge First Fortress',
     image: '/gallery/scenes/ironbridge-first-fortress-v2.webp',
     alt: '铁桥第一要塞，层叠炮台与厚重城墙扼守山谷，铁路高架桥连接堡垒，山脚设有调车场和机车维修库',
-    description: "铁桥要塞群中规模最大、防御最坚固的主堡，统辖全线驻军，兼掌边境铁路调度与机车检修。层叠炮台扼守山谷，军需与增援列车昼夜穿行，是维系克莱曼尼殖民地生命线的钢铁心脏。",
+    description: "铁桥要塞群中规模最大、防御最坚固的主堡，统辖全线驻军，兼掌边境铁路调度与机车检修。层叠炮台扼守山谷，军需与增援列车昼夜穿行，是维系克莱蒙殖民地生命线的钢铁心脏。",
   }],
   '500ded46-81be-45ac-bad9-8110796269a5': [{
     title: '泪眼矿场',
@@ -701,7 +701,7 @@ export const cityScenes = {
     foreign_title: 'Catedral de Nuestra Señora de las Siete Campanas',
     image: '/gallery/scenes/loredia-seven-bells-cathedral-v1.webp',
     alt: '洛雷迪亚七钟圣母大教堂，高耸双塔、玫瑰窗与雕饰繁密的尖拱门俯瞰广场',
-    description: '洛雷迪亚最负盛名的圣堂，因七口历代铸造的礼仪大钟得名。双塔与玫瑰窗凝聚数代石匠的技艺，王国重大庆典时七钟齐鸣，钟声越过宫廷与广场，被视为伊斯塔维拉首都的庄严宣告。',
+    description: '洛雷迪亚最负盛名的圣堂，因七口历代铸造的礼仪大钟得名。双塔与玫瑰窗凝聚数代石匠的技艺，王国重大庆典时七钟齐鸣，钟声越过宫廷与广场，被视为伊士达维拉首都的庄严宣告。',
   }, {
     title: '阿拉梅达步行街',
     foreign_title: 'Paseo de la Alameda',
@@ -858,7 +858,7 @@ export const cityScenes = {
     foreign_title: 'Grand Central Terminal',
     image: '/gallery/scenes/e0f8ec42-8ce4-4415-9476-76cb8d335500-1.webp',
     alt: '翡兰珀中央车站内部，巨型钢架玻璃拱顶下排列着列车、站台与往来旅客',
-    description: '1781年启用的市中心铁路终点站，兼作公共艺术馆，连接帝国南北与蒂尔安沙卡。',
+    description: '1781年启用的市中心铁路终点站，兼作公共艺术馆，连接帝国南北与提尔沙卡。',
   }, {
     title: '白柱厅',
     foreign_title: 'The White Hall',

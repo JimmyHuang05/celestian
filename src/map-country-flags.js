@@ -16,38 +16,40 @@ export const COUNTRY_FLAGS = Object.freeze({
   'custom-region-33599':'/flags/friula-golden-goat-v1.webp',
   'custom-region-42232':'/flags/dravija-crowned-marten-v1.webp',
   'custom-region-42338':'/flags/karnija-twelve-spoke-wheel-v2.webp',
-  'custom-region-57007':'/flags/steiermark-governorate-half-hoist-v18.webp', // 施泰尔马克专员辖区
-  'custom-region-60414':'/flags/valkonia-governorate-half-hoist-v18.webp', // 瓦尔科尼亚专员辖区
-  'custom-region-63066':'/flags/frienza-governorate-half-hoist-v18.webp', // 弗里恩扎军事行政区
-  'custom-region-64473':'/flags/feldkirch-governorate-half-hoist-v18.webp', // 费尔德基希专员辖区
-  'custom-region-61881':'/flags/klavina-governorate-half-hoist-v18.webp', // 克拉维纳专员辖区
+  'custom-region-57007':'/flags/steiermark-governorate-half-hoist-v18.webp', // 利希玛帝国专员辖区
+  'custom-region-60414':'/flags/valkonia-governorate-half-hoist-v18.webp', // 扎雷亚帝国专员辖区
+  'custom-region-63066':'/flags/frienza-governorate-half-hoist-v18.webp', // 木罗尼军政管区
+  'custom-region-64473':'/flags/feldkirch-governorate-half-hoist-v18.webp', // 格吕纳帝国专员辖区
+  'custom-region-61881':'/flags/klavina-governorate-half-hoist-v18.webp', // 布雷加帝国专员辖区
   'custom-ciampiana':'/flags/ciampiana-spice-amphora-v1.webp', // 香佩安自由市
   'custom-1d92e13a-b16c-47e6-a8aa-4764e2a01136':'/flags/voronzo-imperial-colonial-v2.webp', // 沃龙佐边疆区
-  'custom-a4b74f76-7439-4c19-941a-1ca12b73808c':'/flags/new-draventon-colonial-v3.webp', // 新德拉文顿自治领
+  'custom-a4b74f76-7439-4c19-941a-1ca12b73808c':'/flags/australand-crowned-shell-v2.webp', // 澳斯兰总督区
   'custom-0ee60450-6068-414c-922e-02d8b89ebab8':'/flags/providentia-colonial-v3.webp', // 普罗维登提亚联合拓殖区
-  'custom-c037d371-0a4e-411b-99ab-e5133cc71dc8':'/flags/north-ingleton-colonial-v3.webp', // 北英普顿殖民地
-  'custom-4b691d1c-b1c3-4533-8432-044c260d391a':'/flags/clemeny-colonial-v3.webp', // 克莱曼尼殖民地
-  'custom-east-illyria':'/flags/siria-republic-olive-lion-v1.webp', // 锡里亚共和国
-  'custom-west-illyria':'/flags/siria-state-sword-lion-v1.webp', // 锡里亚国
+  'custom-c037d371-0a4e-411b-99ab-e5133cc71dc8':'/flags/north-ingleton-colonial-v4.webp', // 英普顿殖民地
+  'custom-4b691d1c-b1c3-4533-8432-044c260d391a':'/flags/clemeny-colonial-v4.webp', // 克莱蒙殖民地
+  'custom-east-illyria':'/flags/siria-republic-olive-lion-v1.webp', // 迦玛勒共和国
+  'custom-west-illyria':'/flags/siria-state-sword-lion-v1.webp', // 迦玛勒国
   'custom-hohentein':'/flags/hohentein-horizontal-black-white-gold-v5.webp', // 神圣的霍亨泰因帝国
-  'custom-isfar':'/flags/isfar-ivory-lion-v2.webp', // 伊斯法尔崇高国
+  'custom-lindetal':'/flags/hohentein-horizontal-black-white-gold-v5.webp',
+  'custom-isfar':'/flags/isfar-ivory-lion-v2.webp', // 伊士法尔崇高国
   'political-1':'/flags/alania-imperial-v3.webp', // 奥兰尼亚帝国
-  'political-2':'/flags/estavira-royal-tides-v2.webp', // 伊斯塔维拉王国
+  'custom-long-bay':'/flags/long-bay-colonial-v1.webp',
+  'political-2':'/flags/estavira-royal-tides-v2.webp', // 伊士达维拉王国
   'custom-san-telmo':'/flags/estavira-royal-tides-v2.webp',
-  'political-3':'/flags/ambra-kingdom-pannovia-colors-v13.webp', // 琥珀王国
-  'political-4':'/flags/ambra-republic-pannovia-colors-v11.webp', // 琥珀共和国
+  'political-3':'/flags/ambra-kingdom-pannovia-colors-v13.webp', // 拿威亚王国
+  'political-4':'/flags/ambra-republic-pannovia-colors-v11.webp', // 威玛利自治公社
   'political-5':'/flags/coast-confederation-v2.webp', // 海岸邦联
-  'political-6':'/flags/roland-lantern-v8.webp', // 罗兰骑士团国
-  'political-10':'/flags/herdor-crown-v4.webp', // 赫尔铎王国
-  'custom-d894a805-9988-44e3-9086-f8a305761d29':'/flags/hispernia-pegasus-v3.webp', // 希斯伯尼亚
-  'political-8':'/flags/hispernia-pegasus-v3.webp', // 希斯伯尼亚
+  'political-6':'/flags/roland-lantern-v8.webp', // 圣兰德骑士团国
+  'political-10':'/flags/herdor-crown-v4.webp', // 哈芬威王国
+  'custom-d894a805-9988-44e3-9086-f8a305761d29':'/flags/hispernia-pegasus-v3.webp', // 希士伯尼亚
+  'political-8':'/flags/hispernia-pegasus-v3.webp', // 希士伯尼亚
   'custom-38e5ee7b-44d1-42ec-bb8f-794a72e8b725':'/flags/tyrsenia-western-roman-v2.webp', // 提尔塞尼亚
-  'custom-ionia':'/flags/ionia-dolphins-v2.webp', // 伊奥尼亚
-  'custom-delos':'/flags/delos-balance-anchor-v2.webp', // 提洛斯城邦
-  'custom-pharos':'/flags/pharos-lighthouse-v2.webp', // 法罗斯城邦
-  'custom-valesia':'/flags/valesia-saltire-golden-bird-v2.webp', // 瓦莱西亚同盟
-  'custom-occitania':'/flags/occitania-knot-geometric-center-v4.webp', // 奥克塔尼亚公国
-  'custom-savaldia':'/flags/savaldia-ibex-gate-v2.webp', // 萨瓦尔迪亚公国
+  'custom-ionia':'/flags/ionia-dolphins-v2.webp', // 塞利都
+  'custom-delos':'/flags/delos-balance-anchor-v2.webp', // 迈瑙斯
+  'custom-pharos':'/flags/pharos-lighthouse-v2.webp', // 斐拉克斯
+  'custom-valesia':'/flags/valesia-saltire-golden-bird-v2.webp', // 达梅拉同盟
+  'custom-occitania':'/flags/occitania-knot-geometric-center-v4.webp', // 奥克塔尼亚联省共和国
+  'custom-savaldia':'/flags/savaldia-ibex-gate-v2.webp', // 沙瓦大公国
   'custom-armorica':'/flags/brittonia-ermine-v2.webp', // 布列托尼亚公国
 })
 

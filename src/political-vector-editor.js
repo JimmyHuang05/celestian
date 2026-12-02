@@ -66,7 +66,8 @@ export async function installVectorEditor(map,svg,countries,getSelected,onUpdate
   if(!draft.countries.some(c=>c.title===title||c.region_id===identity.region_id))draft.countries.push({...identity,title})
  }
  const beforeCoastRepair=JSON.stringify(draft);let repaired=0
- for(const [id,p] of Object.entries(draft.nodes)){if(id.startsWith('vshore-'))continue;const q=snapOceanNode(p);if(Math.hypot(q[0]-p[0],q[1]-p[1])>1e-6){draft.nodes[id]=q;repaired++}}
+ const tracedNodes=new Set(draft.tracedEdges?.flat())
+ for(const [id,p] of Object.entries(draft.nodes)){if(id.startsWith('vshore-')||tracedNodes.has(id))continue;const q=snapOceanNode(p);if(Math.hypot(q[0]-p[0],q[1]-p[1])>1e-6){draft.nodes[id]=q;repaired++}}
  if(repaired)history.push(beforeCoastRepair)
  rebuildRegions(draft)
  const controls=L.layerGroup().addTo(map),container=map.getContainer(),lat=p=>[-p[1],p[0]],clone=()=>JSON.stringify(draft)

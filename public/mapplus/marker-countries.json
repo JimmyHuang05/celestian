@@ -1,38 +1,38 @@
 {
   "e7d937af-b0b7-4e5d-a8e9-1b39fe253ca4": {
-    "country": "琥珀王国",
+    "country": "拿威亚王国",
     "sourceRegionIds": [
       "region_3_2_2"
     ],
     "candidates": [
-      "琥珀王国"
+      "拿威亚王国"
     ]
   },
   "89a0d7d4-4a96-463e-b355-1526fa382d2d": {
-    "country": "罗德里亚大陆",
+    "country": "诺比斯大陆",
     "sourceRegionIds": [
       "region_169"
     ],
     "candidates": [
-      "罗德里亚大陆"
+      "诺比斯大陆"
     ]
   },
   "958428f9-d918-4b72-a23e-603da2be6893": {
-    "country": "罗德里亚大陆",
+    "country": "诺比斯大陆",
     "sourceRegionIds": [
       "region_53_1_2_1"
     ],
     "candidates": [
-      "罗德里亚大陆"
+      "诺比斯大陆"
     ]
   },
   "c698b169-25a5-425d-9056-73c27b454637": {
-    "country": "梅里迪亚大陆",
+    "country": "澳斯兰总督区",
     "sourceRegionIds": [
-      "region_153"
+      "custom-a4b74f76-7439-4c19-941a-1ca12b73808c"
     ],
     "candidates": [
-      "梅里迪亚大陆"
+      "澳斯兰总督区"
     ]
   },
   "9f2e3fee-fe97-453a-bd65-d4e398753329": {
@@ -41,21 +41,21 @@
     "candidates": []
   },
   "7bcb69b8-4091-45d3-8209-89e7adfa4fbb": {
-    "country": "琥珀王国",
+    "country": "拿威亚王国",
     "sourceRegionIds": [
       "region_3_2_2"
     ],
     "candidates": [
-      "琥珀王国"
+      "拿威亚王国"
     ]
   },
   "6afda075-530e-44b2-85ac-83000a863d75": {
-    "country": "奥兰尼亚帝国",
+    "country": "澳斯兰总督区",
     "sourceRegionIds": [
-      "region_174"
+      "custom-a4b74f76-7439-4c19-941a-1ca12b73808c"
     ],
     "candidates": [
-      "奥兰尼亚帝国"
+      "澳斯兰总督区"
     ]
   },
   "6083f58d-0e44-4273-88f1-2d8c37287353": {
@@ -86,21 +86,21 @@
     ]
   },
   "103f053f-c8e0-4c9c-b0de-74f9dbbe1eba": {
-    "country": "琥珀共和国",
+    "country": "威玛利自治公社",
     "sourceRegionIds": [
       "region_3_2_1_2"
     ],
     "candidates": [
-      "琥珀共和国"
+      "威玛利自治公社"
     ]
   },
   "f44be4da-3fa9-476c-8919-a67be8acab40": {
-    "country": "琥珀王国",
+    "country": "拿威亚王国",
     "sourceRegionIds": [
       "region_3_2_2"
     ],
     "candidates": [
-      "琥珀王国"
+      "拿威亚王国"
     ]
   },
   "345424fe-ccf8-4a88-ba43-efb9f6c2e9bd": {
@@ -186,12 +186,12 @@
     "candidates": []
   },
   "6ea098a5-f23c-4c62-bae0-c5ed16ed57d3": {
-    "country": "梅里迪亚大陆",
+    "country": "苏拉尔大陆",
     "sourceRegionIds": [
       "region_153"
     ],
     "candidates": [
-      "梅里迪亚大陆"
+      "苏拉尔大陆"
     ]
   },
   "8ebf1616-5d90-4d06-9b42-a02015c3201c": {
@@ -382,12 +382,12 @@
     "candidates": []
   },
   "bf6645f2-df6e-494e-962c-0c82fa20faf5": {
-    "country": "琥珀共和国",
+    "country": "威玛利自治公社",
     "sourceRegionIds": [
       "region_3_2_1_2"
     ],
     "candidates": [
-      "琥珀共和国"
+      "威玛利自治公社"
     ]
   },
   "cf03745e-1a04-4f52-b3f9-8a48675a4dfc": {
@@ -441,12 +441,12 @@
     "candidates": []
   },
   "b97014ed-a6ed-4e3b-a251-305b862ddb1a": {
-    "country": "梅里迪亚大陆",
+    "country": "澳斯兰总督区",
     "sourceRegionIds": [
-      "region_153"
+      "custom-a4b74f76-7439-4c19-941a-1ca12b73808c"
     ],
     "candidates": [
-      "梅里迪亚大陆"
+      "澳斯兰总督区"
     ]
   },
   "5c3e9b15-bdb4-4098-b0fa-2c3e9e1ac18d": {
@@ -459,12 +459,12 @@
     ]
   },
   "4a2a2ff9-7933-4975-9ed3-5276a101aa12": {
-    "country": "琥珀王国",
+    "country": "拿威亚王国",
     "sourceRegionIds": [
       "region_89_1_2"
     ],
     "candidates": [
-      "琥珀王国"
+      "拿威亚王国"
     ]
   },
   "1011a439-d51e-42e2-aa6d-7dde0438aaf6": {
@@ -549,12 +549,12 @@
     ]
   },
   "95ef26f2-a817-48c4-9674-755140daa1b6": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_86"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "7e7e47dd-e6aa-49c5-9db0-7041e4c92f5b": {
@@ -621,138 +621,138 @@
     ]
   },
   "8aad1273-45f4-4861-87a2-fb23654ed391": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_1"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "8a054f3a-a96d-44db-a2b3-3601e66a02d9": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_1"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "799443a0-70f3-46ba-a66e-024f81b31fd6": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_2"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "620e2693-629f-4f03-8c39-3f485111de9d": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_2"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "55ae6fc1-4435-4cf5-9212-35a7b19751ce": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_1"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "da965837-bd17-4ccd-8dc3-1793151a78e5": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_2"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "5043d548-ff12-482c-a189-bf5b0c7fc7fe": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_2"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "7ac9b8ed-d23c-4c13-9b29-1e88e47a7a27": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_2"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "10b74477-1644-448b-9d3f-ab7608b1a598": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_2"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "9d3ee418-e8d0-46de-b138-19fd96e7e0c4": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_2"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "08b480d7-bc21-48e4-8902-5f3cac21534e": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_2"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "60644f54-2e0a-4d2f-af67-562993aaf4ae": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_2"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "1e493599-ffcc-4818-bedd-ead7e60d0291": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_2"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "b0cb3b88-1cf0-46c2-950b-d96a87ed09bd": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_70_1_2"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "462698fe-de50-4036-af8d-69a06457d0de": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_120"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "6d17cec7-cafe-4681-a8db-82aa51897014": {
@@ -819,66 +819,66 @@
     ]
   },
   "7e0a1010-3203-4eb7-b177-44784149ebd3": {
-    "country": "琥珀王国",
+    "country": "拿威亚王国",
     "sourceRegionIds": [
       "region_3_2_2"
     ],
     "candidates": [
-      "琥珀王国"
+      "拿威亚王国"
     ]
   },
   "efac2214-0768-44e0-8ed0-be09290a2924": {
-    "country": "伊斯塔维拉王国",
+    "country": "伊士达维拉王国",
     "sourceRegionIds": [
       "region_149"
     ],
     "candidates": [
-      "伊斯塔维拉王国"
+      "伊士达维拉王国"
     ]
   },
   "a16382a1-e854-44bf-aaf8-b78e8994fdd1": {
-    "country": "琥珀共和国",
+    "country": "威玛利自治公社",
     "sourceRegionIds": [
       "region_3_2_1_2"
     ],
     "candidates": [
-      "琥珀共和国"
+      "威玛利自治公社"
     ]
   },
   "748481bf-6ae1-479d-8691-492b5c4325a0": {
-    "country": "琥珀共和国",
+    "country": "威玛利自治公社",
     "sourceRegionIds": [
       "region_3_2_1_2"
     ],
     "candidates": [
-      "琥珀共和国"
+      "威玛利自治公社"
     ]
   },
   "f8ffdc8a-ce88-4c78-9e93-c7e4cb77108b": {
-    "country": "罗兰骑士团国",
+    "country": "圣兰德骑士团国",
     "sourceRegionIds": [
       "region_138"
     ],
     "candidates": [
-      "罗兰骑士团国"
+      "圣兰德骑士团国"
     ]
   },
   "2ce95553-5e6f-4a10-ab8c-5b7a440e6bad": {
-    "country": "罗兰骑士团国",
+    "country": "圣兰德骑士团国",
     "sourceRegionIds": [
       "region_138"
     ],
     "candidates": [
-      "罗兰骑士团国"
+      "圣兰德骑士团国"
     ]
   },
   "b9e02815-023d-41be-8863-5b203b4d3dcc": {
-    "country": "罗兰骑士团国",
+    "country": "圣兰德骑士团国",
     "sourceRegionIds": [
       "region_138"
     ],
     "candidates": [
-      "罗兰骑士团国"
+      "圣兰德骑士团国"
     ]
   },
   "c84009eb-5ab3-47a1-b705-36007e5284f6": {
@@ -995,12 +995,12 @@
     "candidates": []
   },
   "redmesa": {
-    "country": "梅里迪亚大陆",
+    "country": "澳斯兰总督区",
     "sourceRegionIds": [
-      "region_153"
+      "custom-a4b74f76-7439-4c19-941a-1ca12b73808c"
     ],
     "candidates": [
-      "梅里迪亚大陆"
+      "澳斯兰总督区"
     ]
   },
   "12c31a45-9482-4848-8c05-2697d7b1ee22": {

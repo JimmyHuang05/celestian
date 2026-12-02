@@ -182,7 +182,6 @@ export function attachRegions(L, map, svg, records, bounds, select, options = {}
     const active = selected.has(id), over = hovered === path
     if (options.political) {
       const visible = active || over
-      path.style.mask = visible ? 'var(--map-pollution-border-mask, none)' : ''
       const disputes = svg.querySelector('[data-political-disputes]')
       if (disputes) disputes.style.display = 'none'
       const liveBorder = svg.querySelector('[data-live-border]')

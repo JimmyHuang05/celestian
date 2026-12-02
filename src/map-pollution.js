@@ -1,8 +1,8 @@
-import {acelaiPollution, ashIslandPollution, initialPollution, northernShorePollution, sanVidalPollution} from './pollution-1818.js'
+import {acelaiPollution, ashIslandPollution, initialPollution, isOldOceanPlume, northernShorePollution, restoreGeographicFront, sanVidalPollution} from './pollution-1818.js'
 import clipping from 'polygon-clipping'
 import {coastalGeometryText} from './map-coastal-resource.js'
 
-const storageKey = 'celestian-pollution-v11'
+const storageKey = 'celestian-pollution-v12'
 const ridgeCountries = ['custom-tatria', 'custom-pannovia', 'political-4']
 const previousVersions = [
   ['celestian-pollution-v6', new Set(['political-3'])],
@@ -14,9 +14,7 @@ const previousVersions = [
 ]
 const rodariaCountries = new Set(initialPollution.slice(-5).map(entry => entry.country))
 const ns = 'http://www.w3.org/2000/svg'
-let nextMask = 0
 let nextWash = 0
-const borderMasks = new WeakMap()
 
 function element(tag, attrs = {}) {
   const node = document.createElementNS(ns, tag)
@@ -27,7 +25,8 @@ function element(tag, attrs = {}) {
 export function readPollution() {
   try {
     let entries = initialPollution
-    const saved = localStorage.getItem(storageKey)
+    const current = localStorage.getItem(storageKey)
+    const saved = current ?? localStorage.getItem('celestian-pollution-v11')
     const sanVidalMap = saved === null ? localStorage.getItem('celestian-pollution-v10') : null
     const ashIslandMap = saved === null && sanVidalMap === null ? localStorage.getItem('celestian-pollution-v9') : null
     const previousMap = saved === null && sanVidalMap === null && ashIslandMap === null ? localStorage.getItem('celestian-pollution-v8') : null
@@ -44,7 +43,7 @@ export function readPollution() {
         entries = [
           ...JSON.parse(previous).filter(entry => !updatedCountries.has(entry.country) && (key === 'celestian-pollution-v6' || !rodariaCountries.has(entry.country))),
           ...initialPollution.filter(entry => updatedCountries.has(entry.country) || (key !== 'celestian-pollution-v6' && rodariaCountries.has(entry.country))),
-          ...(!updatedCountries.has('political-7') ? northernShorePollution : []),
+          ...northernShorePollution,
           ashIslandPollution,
         ]
         break
@@ -55,8 +54,9 @@ export function readPollution() {
         if (!entries.some(entry => entry.country === addition.country)) entries.push(addition)
       }
     }
-    return entries.filter(entry => typeof entry.country === 'string' && entry.points?.length >= 3 &&
-      entry.points.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)))
+    if (current !== null) entries = entries.filter(entry => !isOldOceanPlume(entry))
+    return entries.filter(entry => (entry.scope === 'world' || typeof entry.country === 'string') && entry.points?.length >= 3 &&
+      entry.points.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite))).map(restoreGeographicFront)
   } catch { return [] }
 }
 
@@ -76,25 +76,25 @@ function territoryPolygons(path) {
   return rings.length ? clipping.xor(...rings) : []
 }
 
-export async function pollutionCoast(url) {
-  const source = new DOMParser().parseFromString(await coastalGeometryText(url), 'image/svg+xml')
-  const shape = source.getElementById('mapplus-land-shape')
-  const mask = source.getElementById('mapplus-land-clip')
-  if (!shape || !mask) throw new Error('Missing pollution coastline geometry')
-  return {shape, mask}
-}
-
-export function pollutionGeometry(paths, entries) {
+export function pollutionGeometry(paths, entries, {inset = false} = {}) {
   const countries = new Map()
+  function territory(id) {
+    if (!countries.has(id)) countries.set(id, territoryPolygons(paths.get(id)))
+    return countries.get(id)
+  }
+  let insetShape
   const affected = []
   for (const entry of entries) {
-    const path = paths.get(entry.country)
-    if (!path) continue
+    const world = entry.scope === 'world'
+    if (!world && !paths.has(entry.country)) continue
     try {
-      if (!countries.has(entry.country)) countries.set(entry.country, territoryPolygons(path))
       const refuges = entry.refuges || (entry.exclude?.length >= 3 ? [entry.exclude] : [])
       const front = clipping.difference(polygon(entry.points), ...refuges.map(polygon))
-      affected.push(clipping.intersection(countries.get(entry.country), front))
+      if (world && !inset) affected.push(front)
+      else if (world) {
+        insetShape ??= paths.size ? clipping.union(...Array.from(paths.keys(), territory)) : []
+        affected.push(clipping.intersection(insetShape, front))
+      } else affected.push(clipping.intersection(territory(entry.country), front))
     } catch (error) {
       console.warn('Unable to render pollution area', entry.country, error)
     }
@@ -117,10 +117,15 @@ export const pollutionWashLayers = [
 export const pollutionWashOpacity = .75
 export const pollutionWashColor = '#9e4231'
 
+export async function pollutionCoast() {
+  const doc = new DOMParser().parseFromString(await coastalGeometryText(), 'image/svg+xml')
+  return {shape:doc.getElementById('mapplus-land-shape'), mask:doc.getElementById('mapplus-land-clip')}
+}
+
 export function pollutionArtwork(territories, entries = readPollution(), {inset = false, coast} = {}) {
   const svg = element('svg', {viewBox:'0 0 2048 1024', 'aria-hidden':'true', 'pointer-events':'none'})
   const paths = new Map([...territories.querySelectorAll('path[data-region-id]')].map(path => [path.dataset.regionId, path.getAttribute('d')]))
-  const d = pollutionPath(pollutionGeometry(paths, entries))
+  const d = pollutionPath(pollutionGeometry(paths, entries, {inset}))
   if (d && inset) {
     svg.append(element('path', {
       d, 'data-pollution-wash':'', fill:'#e18477', 'fill-opacity':'.34', 'fill-rule':'evenodd',
@@ -137,7 +142,6 @@ export function pollutionArtwork(territories, entries = readPollution(), {inset 
     // beyond it, while the eroded layers concentrate the stronger pigment.
     const wash = element('g', {opacity:pollutionWashOpacity})
     svg.append(defs, wash)
-    // Mask the finished blur so it cannot bleed past the shore.
     if (coast) {
       const shape = document.importNode(coast.shape, true)
       const mask = document.importNode(coast.mask, true)
@@ -167,54 +171,33 @@ export function pollutionArtwork(territories, entries = readPollution(), {inset 
   return svg
 }
 
-export function maskPollutedBorders(territories, pathData) {
-  borderMasks.get(territories)?.()
-  if (!pathData) return
-
-  const id = 'pollution-border-mask-' + ++nextMask
-  const mask = element('mask', {id, maskUnits:'userSpaceOnUse', x:0, y:0, width:2048, height:1024})
-  mask.append(
-    element('rect', {width:2048, height:1024, fill:'white'}),
-    element('path', {d:pathData, fill:'black', 'fill-rule':'evenodd'}),
-  )
-  const defs = element('defs')
-  defs.append(mask)
-  territories.prepend(defs)
-  // Mask only the visible highlight. Transparent paths remain hit targets
-  // without requiring the browser to composite a mask for every country.
-  territories.style.setProperty('--map-pollution-border-mask', 'url(#' + id + ')')
-  borderMasks.set(territories, () => {
-    territories.style.removeProperty('--map-pollution-border-mask')
-    defs.remove()
-    borderMasks.delete(territories)
-  })
-}
-
 export function installPollutionEditor(L, map, bounds, editorSvg, getCountries, renderCountries) {
   const control = L.control({position:'topright'})
   const panel = document.createElement('div')
   panel.style.cssText = 'background:#faf2db;padding:8px;color:#632522;pointer-events:auto;max-width:270px'
-  panel.innerHTML = '<strong>污染区</strong> <select aria-label="污染区所属国家"></select> <button type="button">开始画</button> <button type="button" disabled>保存</button> <button type="button" disabled>取消</button> <button type="button">撤销该国最后一块</button><div role="status"></div>'
+  panel.innerHTML = '<strong>污染区</strong> <select aria-label="污染区绘制范围"></select> <button type="button">开始画</button> <button type="button" disabled>保存</button> <button type="button" disabled>取消</button> <button type="button">撤销此范围最后一块</button><div role="status"></div>'
   L.DomEvent.disableClickPropagation(panel)
   L.DomEvent.disableScrollPropagation(panel)
   control.onAdd = () => panel
   control.addTo(map)
   const select = panel.querySelector('select'), status = panel.querySelector('[role=status]')
   const [start, save, cancel, undo] = panel.querySelectorAll('button')
-  let points = null, layer
+  let points = null, layer, coast
+  pollutionCoast().then(value => { coast = value; if (panel.isConnected) render() })
+    .catch(() => { status.textContent = '海岸线加载失败。' })
   function render() {
     layer?.remove()
     const entries = readPollution()
     const ids = new Set(entries.map(entry => entry.country))
-    const svg = pollutionArtwork(renderCountries(getCountries().filter(row => ids.has(row.region_id))), entries)
+    const svg = pollutionArtwork(renderCountries(getCountries().filter(row => ids.has(row.region_id))), coast ? entries : [], {coast})
     if (points?.length) svg.append(element('path', {d:outline(points), fill:'none', stroke:'#a31e20', 'stroke-width':'2', 'vector-effect':'non-scaling-stroke'}))
     layer = L.svgOverlay(svg, bounds, {interactive:false}).addTo(map)
   }
   function refresh() {
     const selected = select.value
     const countries = getCountries()
-    select.replaceChildren(...countries.map(c => new Option(c.title, c.region_id)))
-    if (countries.some(c => c.region_id === selected)) select.value = selected
+    select.replaceChildren(new Option('自由绘制（陆地）', 'world'), ...countries.map(c => new Option(c.title, c.region_id)))
+    if (selected === 'world' || countries.some(c => c.region_id === selected)) select.value = selected
     else if (points) setDrawing(false)
     render()
   }
@@ -233,14 +216,15 @@ export function installPollutionEditor(L, map, bounds, editorSvg, getCountries, 
   start.onclick = () => { if (select.value) setDrawing(true) }
   cancel.onclick = () => setDrawing(false)
   save.onclick = () => {
-    if (points?.length >= 3 && persist([...readPollution(), {country:select.value, points}])) {
+    const area = select.value === 'world' ? {scope:'world', points} : {country:select.value, points}
+    if (points?.length >= 3 && persist([...readPollution(), area])) {
       setDrawing(false)
       status.textContent = '已保存到本浏览器。'
     }
   }
   undo.onclick = () => {
     const entries = readPollution()
-    const index = entries.findLastIndex(entry => entry.country === select.value)
+    const index = entries.findLastIndex(entry => (entry.scope ?? entry.country) === select.value)
     if (index >= 0) { entries.splice(index, 1); if (persist(entries)) render() }
   }
   map.getContainer().addEventListener('mousedown', event => {

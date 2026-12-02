@@ -11,7 +11,7 @@ import { countryHistories, countryHistoryTimelines } from '../map-country-histor
 import { countrySituation1818 } from '../map-country-1818.js'
 import { countryFlagUrl } from '../map-country-flags.js'
 import { pollutionArtwork, watchPollution } from '../map-pollution.js'
-import { markerIcon, pollutionMarkerGrade } from '../map-markers.js'
+import { markerIcon } from '../map-markers.js'
 
 const sizes = ['summary', 'half', 'full']
 const names = ['摘要', '半屏', '展开']
@@ -96,9 +96,9 @@ function PollutionCoreReport({ core }) {
   const crop = { '--core-map-x': `${-core.x / 2048 * 100}%`, '--core-map-y': `${-core.y / 1024 * 100}%` }
   const [grade, gradeName] = POLLUTION_STYLES[core.level].label.split(' · ')
   return <section className="map-core-report" aria-label="污染记录">
-    <div className="map-core-report__map" style={crop} role="img" aria-label="爆发点周边地形，断环标记爆发位置">
+    <div className="map-core-report__map" style={crop} role="img" aria-label="爆发点周边地形，断环中心标记爆发位置">
       <img src="/mapplus/natural-ridge-v2/terrain-parchment.webp" alt="" draggable="false" />
-      <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: markerIcon('污染原点', undefined, pollutionMarkerGrade(core)) }} />
+      <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: markerIcon('污染原点') }} />
     </div>
     <dl className="map-core-report__record">
       <div><dt>形成时间</dt><dd>{core.year ? <time dateTime={String(core.year)}>{core.year} 年</time> : <strong>年份待定</strong>}<span>{core.event}</span></dd></div>
@@ -107,17 +107,17 @@ function PollutionCoreReport({ core }) {
         <dd><strong>{core.beyondScale ? 'V+' : grade}</strong><span>{core.beyondScale ? '无法计算' : gradeName}</span></dd>
       </div>
     </dl>
-    <section aria-label="已知危害">
+    {core.hazard && <section aria-label="已知危害">
       <div className="map-description-heading">已知危害</div>
       <div className="map-country-overview map-core-report__hazards"><dl>
         <div><dt>恶土化面积</dt><dd>{core.hazard.land}</dd></div>
         <div><dt>累计死伤</dt><dd>{core.hazard.casualties}</dd></div>
       </dl></div>
-    </section>
-    <section className="map-country-history" aria-label="已知情报">
+    </section>}
+    {core.timeline?.length > 0 && <section className="map-country-history" aria-label="已知情报">
       <div className="map-description-heading">已知情报</div>
       <HistoryTimeline events={core.timeline} />
-    </section>
+    </section>}
   </section>
 }
 
