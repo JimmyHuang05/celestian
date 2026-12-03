@@ -1,13 +1,17 @@
 import {culturalCity} from './mapplus-culture.js'
 // Preserve IDs and saved placements; overrides apply only to the new world.
 const changes = {
-  "748481bf-6ae1-479d-8691-492b5c4325a0": {"title":"卡斯泰尔韦尔德","foreign_title":"Castelverde","description":"威玛利自治公社西南山麓的商路城市，古堡与集市扼守通向狭长半岛的道路。牲畜、木材与山地物产在此交易，客栈和修车作坊为往来车队提供补给。"},
-  "a16382a1-e854-44bf-aaf8-b78e8994fdd1": {"title":"梅里迪亚诺港","foreign_title":"Porto Meridiano","description":"威玛利自治公社南岸的主要港口，山地商路在此与沿海航线相接。船坞与仓栈沿港湾展开，石材、葡萄酒及内陆工坊的制品由此装船运往各地。"},
+  '12c31a45-9482-4848-8c05-2697d7b1ee22': {
+    country: '维洛戈里亚帝国', countryId: 'political-7', group_id: '维洛戈里亚帝国',
+    description: '伏棱是东方铁路东端的海港。来自帝国内陆的列车在这里卸货，接续莱文特里和沃龙佐边疆区方向的航船。港口开航前，货物常在站场与码头之间的仓库里堆放数月。',
+  },
+  "748481bf-6ae1-479d-8691-492b5c4325a0": {"title":"卡斯泰尔韦尔德","foreign_title":"Castelverde","description":"威玛利西部山前的商路城市。古堡下的旧水渠集市常年交易牲畜和木材，车行与客栈接待往来山地和河谷各城的商旅。"},
+  "a16382a1-e854-44bf-aaf8-b78e8994fdd1": {"title":"梅里迪亚诺港","foreign_title":"Porto Meridiano","description":"大河上游的主要河港。山路运来的白石在这里卸车，沿岸有石料场、雕刻工坊和修船坞。船行承接下游各城的订单，将雕像、石板和木料分批装船。"},
   "bf6645f2-df6e-494e-962c-0c82fa20faf5": {"title":"香佩安市","foreign_title":"Ciampiana","description":"全大陆的香料集散地，由贸易寡头控制的自由市。港口码头昼夜不息，来自东方的胡椒、肉桂、丁香在此卸货，再分装运往大陆各地。"},
-  "103f053f-c8e0-4c9c-b0de-74f9dbbe1eba": {"title":"新琥珀城","foreign_title":"Nuova Ambra","description":"威玛利自治公社的首都，共和国建立后新建的都城，坐落于琥珀半岛北端。"},
+  "103f053f-c8e0-4c9c-b0de-74f9dbbe1eba": {"title":"新琥珀城","foreign_title":"Nuova Ambra","description":"威玛利自治公社的首都。北部各城脱离王国后，在河谷平原另建新都，供各市代表议事。公社总执政署、档案馆和公共工程署围绕议事广场而建，各城仍自行管理本地市场与行会。"},
   "efac2214-0768-44e0-8ed0-be09290a2924": {"title":"贝拉港","foreign_title":"Puerto de la Vela","description":"伊士达维拉王国的离岛港城，汇集岛间商路与南方远洋航线。白灰墙面的街巷从港湾伸向旧城，船坞、缝帆工坊与仓栈沿岸相连。船东与货商在海商公署登记契约、处理海损，候风的商船则在此补充淡水、粮食与索具，是王国通往南方海域的重要中转港。"},
   "e7d937af-b0b7-4e5d-a8e9-1b39fe253ca4": {"title":"丽瓦绮澜","foreign_title":"Riva Chiara","description":"坐落于水晶池西北岸的湖滨城市，远处高山的积雪映入澄澈湖面。石砌街巷沿岸铺展，曾是琥珀半岛著名的避暑胜地与山地商路驿站。"},
-  "7e0a1010-3203-4eb7-b177-44784149ebd3": {"title":"蓬泰科尔沃","foreign_title":"Pontecorvo","description":"拿威亚王国东部的陆路商贸重镇，连接王城、水晶池周边与共和国方向的道路。谷物、酒品和琥珀制品在此集散，旧城商馆与车马行共同支撑着两国间的日常贸易。"},
+  "7e0a1010-3203-4eb7-b177-44784149ebd3": {"title":"蓬泰科尔沃","foreign_title":"Pontecorvo","description":"拿威亚王国北部的商贸重镇。王都、水晶池和新琥珀城之间的商路在此交会。分治后，两国商人仍在旧桥附近的商馆结算谷物、酒和琥珀制品的货款。"},
   "7bcb69b8-4091-45d3-8209-89e7adfa4fbb": {"title":"马里纳比安卡","foreign_title":"Marina Bianca","description":"又名“白色海滨”——白色石砌建筑沿港湾铺展，灯塔矗立在岬角顶端，是拿威亚王国最繁华的港口。"},
   "f44be4da-3fa9-476c-8919-a67be8acab40": {"title":"宏伟的琥珀城","foreign_title":"Magnifica Città di Ambra","description":"拿威亚王国的首都，坐落于琥珀半岛南端，依山而建，俯瞰琥珀湾。城堡始建于中世纪，后经数次扩建，如今是王宫、议会与最高法院所在地。"},
   "redmesa": {"title":"梅萨罗哈","foreign_title":"Mesa Roja","description":"苏拉尔西南部的内陆商镇，以城外赭红台地得名。山前牧民在此交易牲畜，盐湖与矿区的驮队循河谷将货物送往沿岸。"},
@@ -55,7 +59,7 @@ const changes = {
   "1865cbcf-f568-4af3-934f-4737805748a4": {"title":"阿达拉","foreign_title":"Ath Dara","description":"群山间的河谷小城，牧场沿水铺展，林木覆着两侧山坡。山中的原木在此锯解，谷地的羊毛织成厚呢。河岸传来锯木声，街巷深处，是织机绵长的回响。"},
   "9526656c-c8bb-4440-bd00-d86d75bbbd98": {"title":"邓利亚","foreign_title":"Dunlia","description":"北方半岛西侧的临海小城，背靠牧地，面朝开阔的海湾。岸上织就的厚毛衣，随渔船一道出海；归港的鱼货，则在盐桶与熏炉间留下北海的滋味。"},
   "acabe2a2-1a3f-4f1b-9a98-8aee4799181f": {"title":"库恩芬","foreign_title":"Coonfin","description":"面向北方航道的港城，渔船在此卸下满舱鱼货，往来的商船在此修补船身、等候顺风。腌鱼的仓房沿岸排开，船坞中锤声不歇。岬角外帆影渐远，港内又点起了灯。"},
-  "bda4eae3-738b-4172-b4a4-063c7c539031": {"title":"塞利米耶","foreign_title":"Selimiye","description":"东方帝国的首都，奥兰尼亚大使在日记中如此描述：“城垣广阔，宫阙如林。商肆林立，丝绸如山。皇宫金瓦，不可直视。大汗之宴，百兽千侍。繁华富庶，远胜翡兰珀。”"},
+  "bda4eae3-738b-4172-b4a4-063c7c539031": {"title":"塞利米耶","foreign_title":"Selimiye","description":"伊士法尔崇高国首都，沙阿宫廷与内廷会议所在地。奥兰尼亚使节曾在日记中记下绵延的城墙、宫阙的金瓦和市集里堆叠如山的绸缎。城外引水渠将清水送入地下蓄水宫，供京城各坊取用。"},
   "ef28730c-9d5e-497f-abc5-14590095d024": {"title":"蓬塔多拉达","foreign_title":"Ponta Dourada","description":"南部岛屿东端的沿海城市，朝向远洋航路。居民以渔业、盐渍加工和沿岸贸易为生，市街上的小商行与旅舍为往来船员提供补给。"},
   "76134cb7-2fba-4d3d-a3e3-8b65d9495152": {"title":"波托文托","foreign_title":"Porto Vento","description":"海岸邦联南部的重要港口城市。海风终年不息，是邦联舰队常用的停靠与补给站。商船往来频繁，渔获与本地葡萄酒经此运往邦联各地。"},
   "b49b675c-e541-4cd2-ad78-e78837a6d881": {"title":"阿克罗克雷姆","foreign_title":"Akrokrem"},
@@ -84,13 +88,13 @@ const changes = {
   "9a155ccf-9317-4a3b-9138-d77ba8cab01d": {"title":"托雷瓜迪亚湾","foreign_title":"Torreguardia Bay","description":"位于国王港北部，隔海峡相望，是十字群岛北部的重要深水港湾。天然地势形成避风锚地，常年有邦联巡逻舰队驻泊，兼顾商船中转与海域警戒任务。"},
   "7e7e47dd-e6aa-49c5-9db0-7041e4c92f5b": {"title":"国王城","foreign_title":"Regalport","description":"海岸邦联位于十字群岛的军事重镇，也是圣塔洛斯航线上最繁忙的港口，为邦联西部最大的贸易与航运中心。"},
   "f85afa2e-99d2-4079-8b89-4363c27c4d55": {"title":"维拉塞雷纳","foreign_title":"Vila Serena","description":"岛屿东北部的集市城市，白墙瓦顶的街屋围绕广场铺展。周边庄园的葡萄酒、橄榄油与谷物在此汇集，定期举办的市集连接着岛内村镇。"},
-  "143ed27a-5931-4fad-814e-c8f2fd73eb12": {"title":"科托瓦","foreign_title":"Kotova","description":"坐落于岛屿西南山麓的城市，石砌街巷沿缓坡延伸。居民经营果园、采石与木工作坊，山地物产经此转运至沿海港镇。"},
+  "143ed27a-5931-4fad-814e-c8f2fd73eb12": {"title":"科托瓦","foreign_title":"Kotova","description":"哥拉尼北部的山麓城市，石砌街巷沿缓坡延伸。居民经营果园、采石场与木工作坊，山地物产经此转运至东西两岸的港镇。"},
   "86c9a7e0-5e38-484e-9a6c-000f68f73f6d": {"title":"瓦莱韦尔德","foreign_title":"Vale Verde","description":"南部岛屿西段的农业与商贸城市，腹地分布着牧场、果园和谷物农庄。城中的仓栈与周市服务周边聚落，奶酪、皮革与酿酒是当地传统产业。"},
   "7d7c7fe2-7b8d-4cbc-a2dc-389b2318ced6": {"title":"奥罗拉港","foreign_title":"Porto da Aurora","description":"海岸邦联大陆北岸的重要港城，连接十字群岛航路与内陆商道。沿湾分布的船厂、仓栈和交易行使其成为粮食、木材与纺织品的集散中心，旧城高处的灯塔是归航船只熟悉的地标。"},
   "68c804c1-7b4a-48ed-9e9c-ff87802561f9": {"title":"维拉弗兰卡","foreign_title":"Vila Franca","description":"连接海岸邦联与伊士达维拉王国的重要陆上贸易城市，内陆商道与通往欧佩里亚的道路在此交汇。城内关税署、货栈与商馆林立，两国的谷物、羊毛、葡萄酒和制成品经此集散，是邦联通向王国内陆的商贸门户。"},
   "b0283341-c733-40ae-bb49-177604ccd97d": {"title":"罗塞塔","foreign_title":"Rosenstadt"},
   "6b250fa6-860a-4502-a470-99af8c8a5b20": {"title":"蓝铜矿城","foreign_title":"Kaltërbakër"},
-  "958428f9-d918-4b72-a23e-603da2be6893": {"title":"斯韦特港","foreign_title":"Svetlogavan"},
+  "958428f9-d918-4b72-a23e-603da2be6893": {"title":"斯韦特港","foreign_title":"Svetlogavan","type":"城市","country":"沃龙佐边疆区","group_id":"沃龙佐边疆区","countryId":"custom-1d92e13a-b16c-47e6-a8aa-4764e2a01136","description":"维洛戈里亚探险船队建立的港城，沃龙佐边疆区总督署所在地。来自伏棱的海船在这里卸下粮食和工具，返航时捎走内陆收来的皮货。夜间，发光藻随潮水涌入海湾，水面泛起幽蓝的光。"},
 }
 const independentVestin = new Set([
   '6083f58d-0e44-4273-88f1-2d8c37287353', 'b9a47c72-1169-468e-8b28-079af7598304',

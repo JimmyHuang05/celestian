@@ -1,3 +1,4 @@
+import {peninsulaCapitals} from './peninsula-places.js'
 import assignments from '../public/mapplus/city-territory-assignments.json' with {type:'json'}
 import {countryDescriptions} from './mapplus-country-descriptions.js'
 import {brittoniaCities,brittoniaScenes} from './brittonia-cities.js'
@@ -16,6 +17,8 @@ export const countryCulture={
  '普罗维登提亚联合拓殖区':{capital:'海默要塞',rulerTitle:'总督',monarch:'霍雷肖·埃德蒙·纳尔逊',population:'约 3 万人',ethnicity:'普罗维登提亚人',rulingParty:'普罗维登提亚联合管理委员会'},
  '迦玛勒共和国':{capital:'萨洛纳',rulerTitle:'元老院首执政',monarch:'洛伦佐·法列罗',population:'约 360 万人',territory:'约 68,000 平方公里',ethnicity:'迦玛勒人',rulingParty:'协和进步会'},
  '迦玛勒国':{capital:'纳罗纳',rulerTitle:'护国公',monarch:'莱昂纳多·瓦莱里乌斯',population:'约 280 万人',territory:'约 77,000 平方公里',ethnicity:'迦玛勒人',rulingParty:'迦玛勒复兴党'},
+ '科尔基亚王国':{capital:'梅斯赫塔'},
+ '乌拉图王国':{capital:'阿雷瓦纳'},
  '伊士法尔崇高国':{capital:'塞利米耶',rulerTitle:'沙阿',monarch:'阿尔达希尔四世·米赫兰',population:'约 8,200 万人',territory:'约 3,850,000 平方公里',ethnicity:'伊士法尔人',rulingParty:'内廷会议'},
  '香佩安自由市':{capital:'香佩安市',rulerTitle:'监督专员',monarch:'马尔科·切莱斯蒂尼',ethnicity:'香佩安人',rulingParty:'香料商会寡头议会'},
  '奥兰尼亚帝国':{population:'约 8,900 万人',territory:'约 6,300,000 平方公里',rulingParty:'王党'},
@@ -28,7 +31,7 @@ export const countryCulture={
  '塞利都':{capital:'阿尔戈斯',rulerTitle:'执政官',monarch:'佩里克里斯·科德洛斯',population:'约 1,450 万人',territory:'约 580,000 平方公里',ethnicity:'塞利都人',rulingParty:'协约温和派'},
  '提尔塞尼亚':{capital:'塔克维尼亚',rulerTitle:'终身独裁官',monarch:'阿鲁恩斯·韦尔图姆纳',ethnicity:'提尔塞尼亚人',rulingParty:'国家复兴党'},
  '神圣的霍亨泰因帝国':{capital:'克罗恩堡',rulerTitle:'皇帝',monarch:'威廉三世·冯·霍亨泰因',ethnicity:'霍亨泰因人',rulingParty:'国家社会党',ideology:'法尔肯里德主义'},
- '维洛戈里亚帝国':{capital:'利莫加德',rulerTitle:'沙皇',monarch:'阿列克谢·伊万诺维奇',ethnicity:'维洛戈里亚人',rulingParty:'全维洛戈里亚统一党'},
+ '维洛戈里亚帝国':{capital:'维利格勒',rulerTitle:'沙皇',monarch:'阿列克谢·伊万诺维奇',ethnicity:'维洛戈里亚人',rulingParty:'全维洛戈里亚统一党'},
  '东方帝国':{capital:'大都',rulerTitle:'大汗',monarch:'蒙哥·铁木尔',ethnicity:'东方人'},
  '伊士达维拉王国':{monarch:'费尔南多四世·德·瓦尔卡萨',ethnicity:'伊士达维拉人',religion:'潮汐教会',rulingParty:'王党'},
  '拿威亚王国':{monarch:'洛伦佐三世·迪·贝拉蒙特',ethnicity:'拿威亚人',religion:'无',rulingParty:'无党派'},
@@ -128,7 +131,8 @@ const foreignTitles={
 export function countryCultureProfile(row){
  if(row.title==='罗德里亚开拓区'||row.group_id==='罗德里亚开拓区')row={...row,title:row.title==='罗德里亚开拓区'?'沃龙佐边疆区':row.title,...(row.group_id==='罗德里亚开拓区'?{group_id:'沃龙佐边疆区'}:{})}
  const key=row.group_id||row.title
- const culture=countryCulture[key]
+ const capital=peninsulaCapitals[row.region_id]
+ const culture=countryCulture[key] || (capital ? {capital} : undefined)
  const government=countryGovernments[key]
  const result=culture||government?{...row,countryOverview:{...row.countryOverview,...culture,...(government?{government}:{})}}:row
  if(countryDescriptions[key])result.description=countryDescriptions[key]

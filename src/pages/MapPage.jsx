@@ -11,6 +11,14 @@ import { MAP_ROOT, MAP_TILE_ROOT, fetchMapLabels, fetchLegacyRegions } from '../
 import { attachMarkers } from '../map-markers.js'
 import { pollutionCoreMarkers } from '../map-pollution-cores.js'
 import { sanVidalMarkers } from '../san-vidal-places.js'
+import { hisperniaMarkers } from '../hispernia-places.js'
+import { easternHighlandMarkers } from '../eastern-highland-places.js'
+import { northernMarkers } from '../northern-places.js'
+import { peninsulaMarkers } from '../peninsula-places.js'
+import { westernSettlementMarkers } from '../western-settlements.js'
+import { centralBasinMarkers } from '../central-basin-places.js'
+import { hohenteinMarkers } from '../hohentein-places.js'
+import { velogoriyaMarkers } from '../velogoriya-places.js'
 import { sepalaneMarkers } from '../sepalane-places.js'
 import { southernSettlementMarkers } from '../map-southern-nations.js'
 import { attachRegions, focusMap, moveMap } from '../map-regions.js'
@@ -316,7 +324,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
         let points
         let currentLandmarks = []
         const installPoints = sourceRows => {
-          const rows = mapPlus ? [...sourceRows, ...pollutionCoreMarkers, ...sanVidalMarkers, ...southernSettlementMarkers, ...sepalaneMarkers] : sourceRows
+          const rows = mapPlus ? [...sourceRows, ...pollutionCoreMarkers, ...sanVidalMarkers, ...southernSettlementMarkers, ...sepalaneMarkers, ...velogoriyaMarkers, ...hohenteinMarkers, ...centralBasinMarkers, ...westernSettlementMarkers, ...peninsulaMarkers, ...northernMarkers, ...easternHighlandMarkers, ...hisperniaMarkers] : sourceRows
           points?.destroy()
           if (points) map.removeLayer(points.layer)
           points = attachMarkers(L, map, rows, metadata, row => {

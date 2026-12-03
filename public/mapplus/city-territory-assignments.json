@@ -1,4 +1,32 @@
 {
+  "f8ffdc8a-ce88-4c78-9e93-c7e4cb77108b": {
+    "country": "圣兰德骑士团国",
+    "countryId": "political-6"
+  },
+  "2ce95553-5e6f-4a10-ab8c-5b7a440e6bad": {
+    "country": "圣兰德骑士团国",
+    "countryId": "political-6"
+  },
+  "b9e02815-023d-41be-8863-5b203b4d3dcc": {
+    "country": "圣兰德骑士团国",
+    "countryId": "political-6"
+  },
+  "bda4eae3-738b-4172-b4a4-063c7c539031": {
+    "country": "伊士法尔崇高国",
+    "countryId": "custom-isfar"
+  },
+  "9f2e3fee-fe97-453a-bd65-d4e398753329": {
+    "country": "伊士法尔崇高国",
+    "countryId": "custom-isfar"
+  },
+  "143ed27a-5931-4fad-814e-c8f2fd73eb12": {
+    "country": "哥拉尼共和国",
+    "countryId": "custom-region-58112"
+  },
+  "6b250fa6-860a-4502-a470-99af8c8a5b20": {
+    "country": "什科拉维共和国",
+    "countryId": "custom-region-31013"
+  },
   "e7d937af-b0b7-4e5d-a8e9-1b39fe253ca4": {
     "country": "拿威亚王国",
     "countryId": "political-3"
