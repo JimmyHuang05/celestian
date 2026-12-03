@@ -23,19 +23,22 @@ export const COUNTRY_FLAGS = Object.freeze({
   'custom-region-61881':'/flags/klavina-governorate-half-hoist-v18.webp', // 布雷加帝国专员辖区
   'custom-ciampiana':'/flags/ciampiana-spice-amphora-v1.webp', // 香佩安自由市
   'custom-1d92e13a-b16c-47e6-a8aa-4764e2a01136':'/flags/voronzo-imperial-colonial-v2.webp', // 沃龙佐边疆区
-  'custom-a4b74f76-7439-4c19-941a-1ca12b73808c':'/flags/australand-crowned-shell-v2.webp', // 澳斯兰总督区
-  'custom-0ee60450-6068-414c-922e-02d8b89ebab8':'/flags/providentia-colonial-v3.webp', // 普罗维登提亚联合拓殖区
+  'custom-a4b74f76-7439-4c19-941a-1ca12b73808c':'/flags/australand-crowned-shell-v2.webp', // 澳斯兰总督辖区
+  'custom-0ee60450-6068-414c-922e-02d8b89ebab8':'/flags/providentia-colonial-v4.webp', // 普罗维登提亚联合拓殖区
   'custom-c037d371-0a4e-411b-99ab-e5133cc71dc8':'/flags/north-ingleton-colonial-v4.webp', // 英普顿殖民地
   'custom-4b691d1c-b1c3-4533-8432-044c260d391a':'/flags/clemeny-colonial-v4.webp', // 克莱蒙殖民地
   'custom-east-illyria':'/flags/siria-republic-olive-lion-v1.webp', // 迦玛勒共和国
   'custom-west-illyria':'/flags/siria-state-sword-lion-v1.webp', // 迦玛勒国
   'custom-hohentein':'/flags/hohentein-horizontal-black-white-gold-v5.webp', // 神圣的霍亨泰因帝国
-  'custom-lindetal':'/flags/hohentein-horizontal-black-white-gold-v5.webp',
+  'custom-lindetal':'/flags/lindetal-dawn-swallow-v6.webp',
   'custom-isfar':'/flags/isfar-ivory-lion-v2.webp', // 伊士法尔崇高国
   'political-1':'/flags/alania-imperial-v3.webp', // 奥兰尼亚帝国
   'custom-long-bay':'/flags/long-bay-colonial-v1.webp',
   'political-2':'/flags/estavira-royal-tides-v2.webp', // 伊士达维拉王国
-  'custom-san-telmo':'/flags/estavira-royal-tides-v2.webp',
+  'custom-san-vidal':'/flags/sayamara-rising-sun-v2.webp',
+  'custom-sepalane':'/flags/sepalane-green-white-disc-v5.webp',
+  'custom-albor':'/flags/albor-grain-scales-v1.webp',
+  'custom-san-telmo':'/flags/san-madero-albatross-caravel-v5.webp',
   'political-3':'/flags/ambra-kingdom-pannovia-colors-v13.webp', // 拿威亚王国
   'political-4':'/flags/ambra-republic-pannovia-colors-v11.webp', // 威玛利自治公社
   'political-5':'/flags/coast-confederation-v2.webp', // 海岸邦联

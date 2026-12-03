@@ -121,7 +121,7 @@ export async function loadMapPlusTerritories(metadata, originals, signal) {
       : original
       ? { ...original, title: original.title || region.name }
       : { region_id: regionID, group_id: group, title: region.name,
-          ...(region.preset === 'meridia-dominion' ? { sub_group_id: '澳斯兰总督区', is_sub_primary: true } : {}) })
+          ...(region.preset === 'meridia-dominion' ? { sub_group_id: '澳斯兰总督辖区', is_sub_primary: true } : {}) })
     const path = document.createElementNS(ns, 'path')
     path.dataset.regionId = regionID
     path.setAttribute('d', region.path)

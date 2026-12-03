@@ -7,7 +7,7 @@ import {countryGovernments} from './map-country-governments.js'
 export const countryCulture={
  '长湾殖民地':{seatLabel:'行政驻地',population:null,hideRulingParty:true},
  '林德河谷帝国专员辖区':{population:'约 3,000 人',hideRulingParty:true},
- "澳斯兰总督区":{capital:'卡门红港',population:'约 20 万人',rulerTitle:'总督',monarch:'伊内斯·德·索里亚',government:'王室总督与市镇议会',rulingParty:'总督参议会',religion:'潮汐教会'},
+ "澳斯兰总督辖区":{capital:'卡门红港',population:'约 20 万人',rulerTitle:'总督',monarch:'伊内斯·德·索里亚',government:'王室总督与市镇议会',rulingParty:'总督参议会',religion:'潮汐教会'},
  '圣马德罗总督辖区':{capital:'圣马德罗堡',seatLabel:'总督驻地',government:'王室直属总督辖区',leaderLabel:'总督',monarch:'莱昂·德·萨里亚',population:'约 2,400 人',hideRulingParty:true},
  '马普利海峡城邦':{capital:'马普利港',government:'海湾议会共治',leaderLabel:'议会首席',monarch:'莱乌·特雷芬',population:'约 3.8 万人',hideRulingParty:true},
  '沃龙佐边疆区':{capital:'斯韦特港',rulerTitle:'总督',monarch:'米哈伊尔·安德烈耶维奇·沃龙佐夫',population:'约 2 万人',ethnicity:'沃龙佐人（边疆驻民）',rulingParty:'边疆军区总督署'},
@@ -71,7 +71,7 @@ const replacements=[
  ['琥珀两国','威玛利与拿威亚'],['两个琥珀','威玛利与拿威亚'],
  ['北英普顿殖民地','英普顿殖民地'],['北英普顿','英普顿'],
  ['克莱曼尼殖民地','克莱蒙殖民地'],['克莱曼尼','克莱蒙'],
- ['新洛雷迪亚总督区','澳斯兰总督区'],['新洛雷迪亚','澳斯兰'],
+ ['新洛雷迪亚总督区','澳斯兰总督辖区'],['新洛雷迪亚','澳斯兰'],
  ['奥克塔尼亚公国','奥克塔尼亚联省共和国'],
  ['萨瓦尔迪亚公国','沙瓦大公国'],['沙瓦公国','沙瓦大公国'],['萨瓦尔迪亚','沙瓦'],
  ['波赫兰共和国','波赫兰自由地'],
@@ -106,7 +106,7 @@ export function culturalCity(row){
 const foreignTitles={
  '提尔塞尼亚':'RES PUBLICA TYRSENIA',
  '维洛戈里亚帝国':'Велогорийская империя',
- '澳斯兰总督区':'Gobernación de Australand',
+ '澳斯兰总督辖区':'Gobernación de Australand',
  '沃龙佐边疆区':'Voronzo Krai',
  '克莱蒙殖民地':'Clemont',
  '英普顿殖民地':'Ingleton Colony',

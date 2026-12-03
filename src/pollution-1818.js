@@ -162,6 +162,7 @@ export function isOldOceanPlume(entry) {
 export const initialPollution = [
   acelaiPollution,
   sanVidalPollution,
+  {...sanVidalPollution, country:'custom-albor'},
   ashIslandPollution,
   {country:'custom-tatria', points:mapExtent, refuges:[tatriaHighlands, westernRidgeRefuge]},
   {country:'custom-region-44930', points:mapExtent, exclude:boraviaUplands},

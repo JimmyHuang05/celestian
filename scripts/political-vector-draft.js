@@ -10,6 +10,7 @@ export default function politicalVectorDraft(){
  })
  server.middlewares.use('/__political-vector',(req,res)=>{
  const reply=(status,data)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data))}
+ if(req.method==='HEAD'){try{res.writeHead(200,{'X-Draft-Revision':read().revision,'Cache-Control':'no-store'});return res.end()}catch{res.writeHead(500);return res.end()}}
  if(req.method==='GET'){try{return reply(200,read())}catch{return reply(500,{error:'疆域读取失败'})}}
  if(req.method!=='PUT')return reply(405,{error:'不支持此操作'})
  if(req.headers['x-political-token']!==token)return reply(403,{error:'保存凭据过期，请导出备份后刷新'})

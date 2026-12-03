@@ -338,7 +338,7 @@ export async function installVectorEditor(map,svg,countries,getSelected,onUpdate
  panel.querySelector('#vector-export').onclick=()=>{const doc=new DOMParser().parseFromString(renderSource(),'image/svg+xml'),meta=doc.createElementNS('http://www.w3.org/2000/svg','metadata');meta.id='celestian-vector';meta.textContent=clone();doc.documentElement.prepend(meta);const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)],{type:'image/svg+xml'})),a=document.createElement('a');a.href=url;a.download='celestian-regions.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  panel.querySelector('#vector-import').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const doc=new DOMParser().parseFromString(await file.text(),'image/svg+xml'),meta=doc.querySelector('#celestian-vector');if(!meta)throw Error('请导入包含区域数据的工作台 SVG');const next=JSON.parse(meta.textContent);if(!validateDraft(next,ids))throw Error('区域数据无效');checkpoint();draft=rebuildRegions(initializeGraph(next));draw()}catch(error){say(error.message)}finally{e.target.value=''}}
  window.addEventListener('beforeunload',e=>{if(clone()!==saved){e.preventDefault();e.returnValue=''}})
- publisher=politicalPublisher(()=>draft);draw()
+ publisher=politicalPublisher(()=>draft,()=>revision);draw()
  window.addEventListener('pagehide',()=>{publisher.destroy();window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',up);window.removeEventListener('keydown',key)},{once:true})
  return {get draft(){return draft}}
 }

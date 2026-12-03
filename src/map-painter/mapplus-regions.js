@@ -16,7 +16,7 @@ const groups = [
     ['cross-isles', '十字群岛'],
   ]],
   ['伊士达维拉王国', [
-    ['meridia-dominion', '澳斯兰总督区'],
+    ['meridia-dominion', '澳斯兰总督辖区'],
     ['wilhelmina', '阿布里戈岛'],
     ['estavira', '伊士达维拉王国'],
     ['ash-island', '灰岛'],
