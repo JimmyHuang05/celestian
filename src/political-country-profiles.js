@@ -23,7 +23,7 @@ export function buildCountryProfiles(countries,data){
   {capital:'瓦尔蒙城',government:'骑士团教会国家',monarch:'不适用'}]
  for(let i=1;i<profiles.length;i++)profiles[i].countryOverview={...overviews[i],...profiles[i].countryOverview}
  profiles.push({...countries.find(c=>c.region_id==='political-10'||c.title==='哈芬威王国'),region_id:'political-10',group_id:'哈芬威王国',title:'哈芬威王国',foreign_title:'Kongeriket Hafnveg',is_primary:true,
- countryOverview:{capital:'诸湾港',government:'峡湾共治王政',monarch:'哈康·维尔加德',territory:'1,359,472 平方公里'},
+ countryOverview:{capital:'廷斯沃格',government:'峡湾共治王政',monarch:'哈康·维尔加德',territory:'1,359,472 平方公里'},
  description:''})
  return profiles
 }

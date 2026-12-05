@@ -22,8 +22,8 @@ const settlements = [
   ['acelai-old-harbor', null, '阿切莱旧港（已弃）', 'Old Ačelai Harbor', '据点', 1674, 814, '原为岛社间的交易泊地。内岛出现深渊种后，居民撤离，旧港已经恶土化。'],
   ['shorek-camp', null, '图拉埃冬营', 'Tulaé Winter Camp', '据点', 1628, 925, '南端寒原上的越冬营地，几支亲族群体在入冬时会合。'],
   ['shorek-depot', null, '赫鲁岬储藏所', 'Herú Cape Depot', '据点', 1659, 933, '各冬营分季使用的公共储藏所，附近有可避风的小型泊地。'],
-  ['long-bay-millbrook', 'long-bay', '磨溪镇', 'Millbrook', '城市', 1528, 559, '长湾南部河谷的粮市。沿河农庄把谷物送到镇上磨粉，磨坊旁逐渐聚起箍桶铺、面包房和车行。面粉装桶后由沿岸道路运往长湾港。'],
-  ['voronzo-confluence', '1d92e13a-b16c-47e6-a8aa-4764e2a01136', '三河栈', 'Trirechye', '据点', 1455.25, 205.75, '沃龙佐内陆河流交汇处的皮货栈。每年开河后，猎户沿支流送来皮张，换取盐、面粉和铁器。入冬后只有几户人家留守仓房。'],
+  ['long-bay-millbrook', 'long-bay', '卡斯克韦尔', 'Caskvale', '城市', 1528, 559, '长湾南部河谷的粮市。沿河农庄把谷物送到镇上磨粉，磨坊旁逐渐聚起箍桶铺、面包房和车行。面粉装桶后由沿岸道路运往长湾港。'],
+  ['voronzo-confluence', '1d92e13a-b16c-47e6-a8aa-4764e2a01136', '索博尔斯坦', 'Sobolstan', '据点', 1455.25, 205.75, '沃龙佐内陆河流交汇处的皮货栈。每年开河后，猎户沿支流送来皮张，换取盐、面粉和铁器。入冬后只有几户人家留守仓房。'],
 ]
 
 export const southernSettlementMarkers = settlements.map(([id, slug, title, foreign_title, type, x, y, description]) => ({
