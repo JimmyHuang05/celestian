@@ -1,9 +1,9 @@
 export const SPECIAL_STATUSES = ['污染', '深渊']
 export const FIELD_LEVELS = { 1: '静滞', 2: '稳态', 3: '扰动', 4: '高压', 5: '超限', 6: '██' }
 export const POLLUTION_STYLES = {
-  3: { label: 'Ⅲ · 扰动', color: '#a30000', fill: '30', selected: '73', ink: '#b17966' },
-  4: { label: 'Ⅳ · 高压', color: '#940000', fill: '60', selected: '99', ink: '#984b3d' },
-  5: { label: 'Ⅴ · 超限', color: '#780000', fill: '90', selected: 'b3', ink: '#782e29' },
+  3: { label: '< 1 mDv/h · 可长期存活', color: '#a30000', fill: '30', selected: '73', ink: '#b17966' },
+  4: { label: '1 mDv/h–1 Dv/h · 不能长期存活', color: '#940000', fill: '60', selected: '99', ink: '#984b3d' },
+  5: { label: '≥ 10 Dv/h · 无法存活', color: '#780000', fill: '90', selected: 'b3', ink: '#782e29' },
 }
 export function pollutionStyle(row) { return POLLUTION_STYLES[row?.pollution_level] || POLLUTION_STYLES[3] }
 export function statusLabel(row) {
