@@ -10,6 +10,7 @@ export default function MapPlusWorkbench() {
           <NavLink to="/mapplus/migrate">迁移</NavLink>
           <NavLink to="/mapplus/paint">涂色</NavLink>
           {import.meta.env.DEV && <NavLink to="/mapplus/copy">文案</NavLink>}
+          <NavLink to="/mapplus/descriptions">简介对照</NavLink>
         </nav>
         {import.meta.env.DEV && <a className="mapplus-workbench-start" href="celestian-preview://start">启动本地服务</a>}
         <Link className="mapplus-workbench-back" to="/mapplus">返回地图</Link>

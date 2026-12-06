@@ -11,6 +11,7 @@ import mapRouteDraft from './scripts/map-route-draft.js'
 import politicalVectorDraft from './scripts/political-vector-draft.js'
 import mapShipDraft from './scripts/map-ship-draft.js'
 import mapCopyEditor from './scripts/map-copy-editor.js'
+import countryDescriptionsCompare from './scripts/country-descriptions-compare.js'
 import waterDraft from './scripts/water-draft.js'
 import parcelDraft from './scripts/parcel-draft.js'
 import sharedMapPaint from './scripts/shared-map-paint.js'
@@ -195,6 +196,7 @@ export default defineConfig({
   },
   plugins: [
     mapCopyEditor(),
+    countryDescriptionsCompare(),
     placementArchive(),
     mapRouteDraft(), // Shared, file-backed route editor drafts.
     politicalVectorDraft(),

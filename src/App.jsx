@@ -9,6 +9,7 @@ const MapMigrationPage = lazy(() => import('./pages/MapMigrationPage.jsx'))
 const MapPainterPage = lazy(() => import('./pages/MapPainterPage.jsx'))
 const MapWaterEditorPage = lazy(() => import('./pages/MapWaterEditorPage.jsx'))
 const MapCopyEditor = lazy(() => import('./pages/MapCopyEditor.jsx'))
+const CountryDescriptionsPage = lazy(() => import('./pages/CountryDescriptionsPage.jsx'))
 const FunctionsPage = lazy(() => import('./pages/FunctionsPage.jsx'))
 const BadgePage = lazy(() => import('./pages/BadgePage.jsx'))
 
@@ -30,6 +31,7 @@ export default function App() {
       <Route path="/mapplus/workbench" element={<Navigate to="/mapplus/migrate" replace />} />
       <Route element={<MapPlusWorkbench />}>
         <Route path="/mapplus/copy" element={import.meta.env.DEV ? <ErrorBoundary><Suspense fallback={<div>正在打开文案室…</div>}><MapCopyEditor /></Suspense></ErrorBoundary> : <Navigate to="/mapplus" replace />} />
+        <Route path="/mapplus/descriptions" element={<ErrorBoundary><Suspense fallback={<div>正在打开简介对照…</div>}><CountryDescriptionsPage /></Suspense></ErrorBoundary>} />
         <Route path="/mapplus/migrate" element={<ErrorBoundary><Suspense fallback={null}><MapMigrationPage /></Suspense></ErrorBoundary>} />
         <Route path="/mapplus/paint" element={<ErrorBoundary><Suspense fallback={<div>正在打开涂色工作台…</div>}><MapPainterPage key="mapplus" mapPlus /></Suspense></ErrorBoundary>} />
       </Route>
