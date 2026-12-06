@@ -1,6 +1,7 @@
 import {peninsulaCapitals} from './peninsula-places.js'
 import assignments from '../public/mapplus/city-territory-assignments.json' with {type:'json'}
 import {countryDescriptions} from './mapplus-country-descriptions.js'
+import {countryTitleOverrides,markerOverrides,coreOverrides} from './mapplus-entity-overrides.js'
 import {brittoniaCities,brittoniaScenes} from './brittonia-cities.js'
 import {countryGovernments} from './map-country-governments.js'
 // Existing cultural prototypes retained; missing rulers and local religious
@@ -104,6 +105,12 @@ export function culturalCity(row){
  const city=brittoniaCities[row.id]
  if(city){const {old,oldForeign,...details}=city;Object.assign(next,details,{country:'布列托尼亚公国',countryId:'custom-armorica',group_id:'布列托尼亚公国'})}
  if(brittoniaScenes[row.image])Object.assign(next,brittoniaScenes[row.image])
+ const override=row.pollutionCore?coreOverrides[row.id]:markerOverrides[row.id]
+ if(override){
+  if(override.title)next.title=override.title
+  if(override.foreign_title!==undefined)next.foreign_title=override.foreign_title
+  if(override.description!==undefined)next.description=override.description
+ }
  return next
 }
 const foreignTitles={
@@ -139,5 +146,10 @@ export function countryCultureProfile(row){
  if(foreignTitles[key])result.foreign_title=foreignTitles[key]
  if(Number.isFinite(row.landAreaKm2))result.countryOverview={...result.countryOverview,territory:row.landAreaKm2>0?(row.landAreaKm2<50000?'不足 100,000 平方公里':`约 ${(Math.round(row.landAreaKm2/100000)*100000).toLocaleString('en-US')} 平方公里`):null}
  if(result.title==='神圣的霍亨泰因帝国')result.title='霍亨泰因帝国'
+ const titleOverride=countryTitleOverrides[key]
+ if(titleOverride){
+  if(titleOverride.title)result.title=titleOverride.title
+  if(titleOverride.foreign_title!==undefined)result.foreign_title=titleOverride.foreign_title
+ }
  return result
 }

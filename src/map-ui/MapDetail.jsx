@@ -92,21 +92,21 @@ function TerritoryOutline({ preview }) {
   </>
 }
 
-function PollutionCoreReport({ core }) {
+function PollutionCoreReport({ core, description }) {
   const crop = { '--core-map-x': `${-core.x / 2048 * 100}%`, '--core-map-y': `${-core.y / 1024 * 100}%` }
-  const [grade, gradeName] = POLLUTION_STYLES[core.level].label.split(' · ')
-  return <section className="map-core-report" aria-label="污染记录">
-    <div className="map-core-report__map" style={crop} role="img" aria-label="爆发点周边地形，断环中心标记爆发位置">
+  return <section className="map-core-report" aria-label="恶土源观测记录">
+    <div className="map-core-report__map" style={crop} role="img" aria-label="恶土源周边地形，断环中心标记爆发位置">
       <img src="/mapplus/natural-ridge-v2/terrain-parchment.webp" alt="" draggable="false" />
       <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: markerIcon('污染原点') }} />
     </div>
     <dl className="map-core-report__record">
-      <div><dt>形成时间</dt><dd>{core.year ? <time dateTime={String(core.year)}>{core.year} 年</time> : <strong>年份待定</strong>}<span>{core.event}</span></dd></div>
+      <div><dt>发现时间</dt><dd>{core.date ? <strong>{core.date}</strong> : core.year ? <time dateTime={String(core.year)}>{core.year} 年</time> : <strong>时间待考</strong>}<span>{core.event}</span></dd></div>
       <div className="map-core-report__severity">
-        <dt>侵蚀等阶</dt>
-        <dd><strong>{core.beyondScale ? 'V+' : grade}</strong><span>{core.beyondScale ? '无法计算' : gradeName}</span></dd>
+        <dt>恶土性读数</dt>
+        <dd><strong>{core.reading || '待测'}</strong><span>{core.readingNote || '恶土性活度'}</span></dd>
       </div>
     </dl>
+    {description && <div className="map-marker-detail__description">{description.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
     {core.hazard && <section aria-label="已知危害">
       <div className="map-description-heading">已知危害</div>
       <div className="map-country-overview map-core-report__hazards"><dl>
@@ -184,7 +184,7 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
     const nearest = heights.reduce((best, value, i) => Math.abs(value - state.heightNow) < Math.abs(heights[best] - state.heightNow) ? i : best, 0)
     onSize(sizes[nearest])
   }
-  return <aside ref={panel} className={`map-marker-detail${row.pollutionCore ? ' map-marker-detail--pollution-core' : ''}${closing ? ' is-closing' : ''}`} aria-label={row.pollutionCore ? '污染原点资料' : row.isRegion ? '区域资料' : '地点资料'}>
+  return <aside ref={panel} className={`map-marker-detail${row.pollutionCore ? ' map-marker-detail--pollution-core' : ''}${closing ? ' is-closing' : ''}`} aria-label={row.pollutionCore ? '恶土源资料' : row.isRegion ? '区域资料' : '地点资料'}>
     <button className="map-sheet-handle" aria-label="拖动调整资料卡高度" onPointerDown={start} onPointerMove={move} onPointerUp={finish} onPointerCancel={event => finish(event, true)} onLostPointerCapture={event => finish(event, true)} onKeyDown={event => {
       if (!['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return
       event.preventDefault()
@@ -192,7 +192,7 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
       onSize(sizes[next])
     }}><span /></button>
     <div className="map-marker-detail__top">
-      <span className="map-marker-detail__type">{row.isLandmark ? '海陆图志 · 奇观' : row.isRegion ? '海陆图志 · 地域' : `海陆图志 · ${row.type || '地点'}`}</span>
+      <span className="map-marker-detail__type">{row.isLandmark ? '海陆图志 · 奇观' : row.isRegion ? '海陆图志 · 地域' : `海陆图志 · ${row.categoryLabel || row.type || '地点'}`}</span>
       <div className="map-sheet-sizes" aria-label="资料卡大小">{sizes.map((value, i) => <button key={value} aria-pressed={size === value} onClick={() => onSize(value)}>{names[i]}</button>)}</div>
       <button className="map-icon-button map-detail-share" onClick={onShare} aria-label={row.isRegion ? '分享此区域' : '分享此地点'} title="分享"><MapIcon name="share" /></button>
       <button className="map-icon-button map-marker-detail__close" onClick={() => onClose(true)} aria-label="关闭资料卡" title="关闭 · Esc"><MapIcon name="close" /></button>
@@ -208,7 +208,7 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
         <div className="map-marker-detail__body">
           {localCopy && !row.pollutionCore && <div className="map-description-heading">简介</div>}
           {flag && <CountryFlag src={flag} preview={row.flagPreview} alt={`${row.group_id || row.title}国旗`} />}
-          {row.pollutionCore ? <PollutionCoreReport core={row.pollutionCore} /> : <div className="map-marker-detail__description">{(description || '这里的故事，尚待补录。').split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
+          {row.pollutionCore ? <PollutionCoreReport core={row.pollutionCore} description={description} /> : <div className="map-marker-detail__description">{(description || '这里的故事，尚待补录。').split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
           {(row.countryOverview || (row.isRegion && row.is_primary)) && <section className="map-country-overview" aria-label="国家概况">
             <dl>
               {countryOverviewFields.filter(([key]) =>
