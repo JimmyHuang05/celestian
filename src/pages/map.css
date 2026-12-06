@@ -121,7 +121,7 @@
 .map-core-report__record > div + div {padding-left:15px;border-left:1px solid #b49b6d30}
 .map-core-report__record dt {color:#b8a48e;font-size:11px;letter-spacing:.1em}
 .map-core-report__record dd {margin:3px 0 0;color:#e0d4ba}
-.map-core-report__record time,.map-core-report__severity strong {display:block;font-size:21px;line-height:1.4;font-weight:600}
+.map-core-report__record time,.map-core-report__record strong {display:block;font-size:21px;line-height:1.4;font-weight:600}
 .map-core-report__severity strong {color:#e19a82}
 .map-core-report__record dd span {display:block;margin-top:1px;font-size:12px;color:#b8aa94}
 .map-core-report__severity dd span {color:#e19a82}
