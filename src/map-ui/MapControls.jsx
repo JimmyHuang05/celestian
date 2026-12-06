@@ -55,6 +55,6 @@ export default function MapControls({ mapPlus = false, basemapStyle = 'default',
     </div>
     <div className="map-control-group"><button className="map-icon-button" aria-label="查看全图" title="查看全图" onClick={onFull}><MapIcon name="globe" /></button></div>
     <div className="map-control-group map-share-control"><button className="map-icon-button" aria-label="分享当前视野" title="分享当前视野" onClick={onShare}><MapIcon name="share" /></button></div>
-    {canGoBack && <div className="map-control-group"><button className="map-icon-button" aria-label="返回上一视图" title="返回上一视图" onClick={onBack}><MapIcon name="back" /></button></div>}
+    {canGoBack && <div className="map-control-group map-control-group--back"><button className="map-icon-button" aria-label="返回上一视图" title="返回上一视图" onClick={onBack}><MapIcon name="back" /></button></div>}
   </nav>
 }

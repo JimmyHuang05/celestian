@@ -76,6 +76,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   const [notice, setNotice] = useState(incoming?.error || '')
   const [query, setQuery] = useState(initial.query)
   const [canGoBack, setCanGoBack] = useState(false)
+  const [fullViewActive, setFullViewActive] = useState(false)
   const [legend, setLegend] = useState([])
   const [activeMarker, setActiveMarker] = useState(null)
   const [closing, setClosing] = useState(false)
@@ -459,6 +460,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
     setMarkerRows([]); setRegionRows([]); setStatus(`正在展开${title}…`); setAttempt(value => value + 1)
   }
   function fullView() {
+    if (mapPlus) setFullViewActive(true)
     rememberView()
     closeMarker(); setSearchOpen(false)
     if (viewer.current) {
@@ -470,6 +472,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   }
   function centerMap() { rememberView(); closeMarker(); if (viewer.current) moveMap(viewer.current.map, viewer.current.bounds.getCenter()) }
   function previousView() {
+    setFullViewActive(false)
     const previous = history.current.pop()
     if (!previous || !viewer.current) return
     closeMarker(); setSearchOpen(false); setCanGoBack(history.current.length > 0)
@@ -499,7 +502,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   }
 
   return (
-    <main id="map-app" className="tiled-map" data-atlas-fonts={mapPlus ? 'true' : undefined} data-basemap-style={mapPlus ? basemapStyle : 'default'} data-sheet={activeMarker ? sheetSize : 'closed'}>
+    <main id="map-app" className={`tiled-map${fullViewActive ? ' is-full-view' : ''}`} data-atlas-fonts={mapPlus ? 'true' : undefined} data-basemap-style={mapPlus ? basemapStyle : 'default'} data-sheet={activeMarker ? sheetSize : 'closed'}>
       <div ref={container} className="tiled-map__canvas" style={{ position: 'absolute', inset: 0 }} aria-label="世界地图，可拖动和缩放" />
       {mapPlus && <MapStudyRoutes viewer={routeViewer} visible={layers.routes!==false} showDanger />}
       {mapPlus && <MapShips viewer={routeViewer} />}

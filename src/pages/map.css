@@ -180,6 +180,8 @@
 .map-country-character__action {display:inline-flex;align-items:center;gap:3px;flex:none;padding:4px 2px;border:0;background:transparent;color:#c1ad86;font:400 12px/1.3 var(--font-body);cursor:pointer;transition:color .16s}
 .map-country-character__action:hover {color:#e0c698}
 .map-country-character__action .map-icon {width:12px;height:12px;transform:rotate(-90deg)}
+.tiled-map.is-full-view .tiled-map__header {opacity:0;pointer-events:none}
+.tiled-map.is-full-view .tiled-map__controls .map-control-group:not(.map-control-group--back) {display:none}
 .map-region-scenes-heading,.map-city-scenes-heading {margin-top:22px}
 .map-city-scene.map-city-scene--first,.map-city-scene.map-city-scene--region-first {margin-top:0;padding-top:0;border-top:0}
 .map-region-preview svg {display:block;width:100%;height:170px}
