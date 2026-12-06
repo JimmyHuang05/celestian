@@ -6,7 +6,7 @@ const cores = {
   'monte-sombra': {
     title: '蒙特索姆布拉火山口',
     foreign_title: 'Cráter de Monte Sombra',
-    date: '1729 年 2 月 17 日',
+    date: '1729.02.17',
     event: '喷发观测记录',
     reading: '960 Dv',
     readingNote: '实测恶土性',
@@ -15,7 +15,7 @@ const cores = {
   'western-mountains': {
     title: '瓦什库特陷坑',
     foreign_title: 'Vaskút Sinkhole',
-    date: '1729 年 3 月 24 日',
+    date: '1729.03.24',
     event: '地层塌陷记录',
     reading: '1,840 Dv',
     readingNote: '外围实测值',
@@ -33,7 +33,7 @@ const cores = {
   'eastern-bay': {
     title: '麦肯齐测点',
     foreign_title: "Mackenzie's Station",
-    date: '1729 年 4 月 19 日',
+    date: '1729.04.19',
     event: '末次急电时间',
     reading: '880 Dv',
     readingNote: '失联前传回',
