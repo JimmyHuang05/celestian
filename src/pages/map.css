@@ -170,6 +170,16 @@
 .map-history-timeline p {margin:0;font-weight:400}
 .map-history-timeline__title {min-width:0;margin:0;font:inherit;color:inherit}
 .map-country-history .map-marker-detail__description > p {font-size:14px;font-weight:400}
+.map-country-characters__list {list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.map-country-character {display:flex;align-items:center;gap:12px;width:100%;padding:2px 0}
+.map-country-character__avatar-wrap {width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;border:1px solid #c9ac7b55;background:#141a1d}
+.map-country-character__avatar {width:100%;height:100%;object-fit:cover;display:block}
+.map-country-character__info {display:flex;flex-direction:column;min-width:0;flex:1;gap:2px}
+.map-country-character__name {font:600 14px/1.35 var(--font-body);color:#e1d9ca;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-country-character__title {font:400 12px/1.35 var(--font-body);color:#a99b80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map-country-character__action {display:inline-flex;align-items:center;gap:3px;flex:none;padding:4px 2px;border:0;background:transparent;color:#c1ad86;font:400 12px/1.3 var(--font-body);cursor:pointer;transition:color .16s}
+.map-country-character__action:hover {color:#e0c698}
+.map-country-character__action .map-icon {width:12px;height:12px;transform:rotate(-90deg)}
 .map-region-scenes-heading,.map-city-scenes-heading {margin-top:22px}
 .map-city-scene.map-city-scene--first,.map-city-scene.map-city-scene--region-first {margin-top:0;padding-top:0;border-top:0}
 .map-region-preview svg {display:block;width:100%;height:170px}

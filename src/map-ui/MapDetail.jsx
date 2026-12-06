@@ -10,6 +10,8 @@ import { countryCultureProfile } from '../mapplus-culture.js'
 import { countryHistories, countryHistoryTimelines } from '../map-country-histories.js'
 import { countrySituation1818 } from '../map-country-1818.js'
 import { countryFlagUrl } from '../map-country-flags.js'
+import { countryCharacters } from '../map-country-characters.js'
+import { openCharacterProfile } from '../profile-navigation.js'
 import { pollutionArtwork, watchPollution } from '../map-pollution.js'
 import { markerIcon } from '../map-markers.js'
 
@@ -137,6 +139,7 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
   const country = row.group_id || row.title
   const history = row.isRegion && countryHistories[country]
   const historyTimeline = row.isRegion && countryHistoryTimelines[country]
+  const relatedCharacters = localCopy && row.isRegion && countryCharacters[country]
   const situation = localCopy && row.isRegion && countrySituation1818[country]?.[0]
   const description = [row.description, situation].filter(Boolean).join('\n\n')
   const overview = row.countryOverview
@@ -229,6 +232,29 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
           {history && <section className="map-country-history" aria-label="历史沿革">
             <div className="map-description-heading">历史沿革</div>
             {historyTimeline ? <HistoryTimeline events={historyTimeline} /> : <div className="map-marker-detail__description">{history.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
+          </section>}
+          {relatedCharacters?.length > 0 && <section className="map-country-characters" aria-label="相关人物">
+            <div className="map-description-heading">相关人物</div>
+            <ul className="map-country-characters__list">
+              {relatedCharacters.map(character => <li key={character.id} className="map-country-character">
+                <span className="map-country-character__avatar-wrap">
+                  <img className="map-country-character__avatar" src={character.avatar} alt={character.name} loading="lazy" decoding="async" />
+                </span>
+                <div className="map-country-character__info">
+                  <span className="map-country-character__name">{character.name}</span>
+                  <span className="map-country-character__title">{character.title}</span>
+                </div>
+                <button
+                  type="button"
+                  className="map-country-character__action"
+                  onClick={() => openCharacterProfile(`/character-profile.html?id=${encodeURIComponent(character.id)}`)}
+                  aria-label={`查看${character.name}的角色档案`}
+                >
+                  档案
+                  <MapIcon name="chevron" />
+                </button>
+              </li>)}
+            </ul>
           </section>}
           {row.isRegion && scenes?.length > 0 && <div className="map-region-scenes-heading">地域留影</div>}
           {!row.isRegion && scenes?.length > 0 && <div className="map-city-scenes-heading">风物</div>}

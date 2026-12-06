@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>角色头像裁切工具 · Celestian</title>
+  <style>
+    :root {
+      --bg: #141a1d;
+      --panel: #1b2428;
+      --border: #c9ac7b38;
+      --gold: #d1bb8d;
+      --text: #e1d9ca;
+      --muted: #a99b80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Serif SC", system-ui, -apple-system, sans-serif;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+    }
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .hint {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .char-list {
+      list-style: none;
+      margin: 6px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .char-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      font-size: 14px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .char-item:hover { background: #ffffff0a; }
+    .char-item.active {
+      background: #c9ac7b18;
+      border-color: #c9ac7b66;
+      color: var(--gold);
+    }
+    .char-item img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      flex: none;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      gap: 24px;
+    }
+    .workspace {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .crop-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .crop-stage {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 2px solid #c9ac7b88;
+      background: #0f1417;
+      overflow: hidden;
+      position: relative;
+      cursor: grab;
+      box-shadow: 0 12px 36px #00000066;
+      user-select: none;
+      touch-action: none;
+    }
+    .crop-stage:active { cursor: grabbing; }
+    .crop-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .preview-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel);
+      min-width: 240px;
+    }
+    .preview-label {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+    .preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .preview-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #c9ac7b55;
+      background: var(--bg);
+      flex: none;
+    }
+    .preview-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .preview-name { font-size: 14px; font-weight: 600; color: var(--text); }
+    .preview-sub { font-size: 12px; color: var(--muted); }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 260px;
+    }
+    .controls label { font-size: 12px; color: var(--muted); flex: none; }
+    .controls input[type="range"] { flex: 1; accent-color: var(--gold); }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: 1px solid #c9ac7b66;
+      background: #c9ac7b1a;
+      color: var(--gold);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: #c9ac7b30; border-color: var(--gold); }
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn.secondary:hover { background: #ffffff0a; }
+    .status {
+      font-size: 12px;
+      color: var(--gold);
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <h1>角色头像裁切</h1>
+      <p class="hint">选择角色后，在右侧圆形框内拖拽移动、滚轮缩放，导出 256×256 头像。</p>
+    </div>
+    <ul class="char-list" id="charList"></ul>
+  </aside>
+
+  <main>
+    <div class="workspace">
+      <div class="crop-stage-wrap">
+        <div class="crop-stage" id="cropStage">
+          <canvas id="stageCanvas" width="260" height="260"></canvas>
+        </div>
+        <div class="controls">
+          <label for="zoomRange">缩放</label>
+          <input id="zoomRange" type="range" min="0.5" max="6" step="0.02" value="2.2" />
+          <span id="zoomVal" style="font-size:12px;color:var(--muted);width:36px;text-align:right">2.2x</span>
+        </div>
+      </div>
+
+      <div class="preview-box">
+        <span class="preview-label">地图详情栏实际效果 (40×40)</span>
+        <div class="preview-row">
+          <canvas id="previewCanvas" class="preview-avatar" width="80" height="80"></canvas>
+          <div class="preview-meta">
+            <span class="preview-name" id="previewName">—</span>
+            <span class="preview-sub" id="previewSub">角色档案</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="saveBtn">保存头像</button>
+      <button class="btn secondary" id="resetBtn">重置位置</button>
+    </div>
+    <div class="status" id="status"></div>
+  </main>
+
+  <script>
+    const charListEl = document.getElementById('charList')
+    const stageCanvas = document.getElementById('stageCanvas')
+    const previewCanvas = document.getElementById('previewCanvas')
+    const stageCtx = stageCanvas.getContext('2d')
+    const previewCtx = previewCanvas.getContext('2d')
+    const zoomRange = document.getElementById('zoomRange')
+    const zoomVal = document.getElementById('zoomVal')
+    const previewName = document.getElementById('previewName')
+    const statusEl = document.getElementById('status')
+
+    let currentChar = null
+    let img = new Image()
+    let scale = 2.2
+    let offsetX = 0
+    let offsetY = 0
+    let dragging = false
+    let lastX = 0
+    let lastY = 0
+
+    function drawTo(ctx, size) {
+      ctx.clearRect(0, 0, size, size)
+      ctx.fillStyle = '#141a1d'
+      ctx.fillRect(0, 0, size, size)
+      if (!img.complete || !img.naturalWidth) return
+
+      const baseScale = Math.max(size / img.naturalWidth, size / img.naturalHeight)
+      const drawW = img.naturalWidth * baseScale * scale
+      const drawH = img.naturalHeight * baseScale * scale
+      const ratio = size / 260
+      const x = (size - drawW) / 2 + offsetX * ratio
+      const y = (size - drawH) / 2 + offsetY * ratio
+      ctx.drawImage(img, x, y, drawW, drawH)
+    }
+
+    function saveCropState() {
+      if (!currentChar) return
+      localStorage.setItem(`avatar-cropper:${currentChar.id}`, JSON.stringify({ scale, offsetX, offsetY }))
+    }
+
+    function render() {
+      drawTo(stageCtx, 260)
+      drawTo(previewCtx, 80)
+      zoomRange.value = scale
+      zoomVal.textContent = scale.toFixed(1) + 'x'
+      saveCropState()
+    }
+
+    function resetView() {
+      scale = 2.2
+      offsetX = 0
+      offsetY = 120
+      render()
+    }
+
+    function selectCharacter(char, el) {
+      currentChar = char
+      document.querySelectorAll('.char-item').forEach(btn => btn.classList.remove('active'))
+      el.classList.add('active')
+      previewName.textContent = char.name
+      statusEl.textContent = ''
+      img = new Image()
+      img.crossOrigin = 'anonymous'
+      img.onload = () => {
+        try {
+          const saved = JSON.parse(localStorage.getItem(`avatar-cropper:${char.id}`) || 'null')
+          if (saved && typeof saved.scale === 'number') {
+            scale = saved.scale
+            offsetX = saved.offsetX
+            offsetY = saved.offsetY
+            render()
+            return
+          }
+        } catch {}
+        resetView()
+      }
+      img.src = char.image
+    }
+
+    const stage = document.getElementById('cropStage')
+    stage.addEventListener('pointerdown', e => {
+      dragging = true
+      lastX = e.clientX
+      lastY = e.clientY
+      stage.setPointerCapture(e.pointerId)
+    })
+    stage.addEventListener('pointermove', e => {
+      if (!dragging) return
+      offsetX += e.clientX - lastX
+      offsetY += e.clientY - lastY
+      lastX = e.clientX
+      lastY = e.clientY
+      render()
+    })
+    stage.addEventListener('pointerup', () => { dragging = false })
+    stage.addEventListener('pointercancel', () => { dragging = false })
+    stage.addEventListener('wheel', e => {
+      e.preventDefault()
+      const factor = e.deltaY < 0 ? 1.08 : 0.92
+      scale = Math.max(0.5, Math.min(6, scale * factor))
+      render()
+    }, { passive: false })
+
+    zoomRange.addEventListener('input', () => {
+      scale = parseFloat(zoomRange.value)
+      render()
+    })
+    document.getElementById('resetBtn').addEventListener('click', resetView)
+
+    document.getElementById('saveBtn').addEventListener('click', async () => {
+      if (!currentChar) return
+      statusEl.textContent = '正在保存…'
+      const out = document.createElement('canvas')
+      out.width = 256
+      out.height = 256
+      drawTo(out.getContext('2d'), 256)
+      const dataUrl = out.toDataURL('image/webp', 0.92)
+      try {
+        const res = await fetch('/__save-avatar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: currentChar.id, dataUrl }),
+        })
+        const json = await res.json()
+        if (!res.ok || !json.ok) throw new Error(json.error || '保存失败')
+        statusEl.textContent = `已保存：${json.path}`
+      } catch (err) {
+        statusEl.textContent = `保存失败：${err.message}`
+      }
+    })
+
+    fetch('/character-profile/characters.json')
+      .then(r => r.json())
+      .then(list => {
+        list.forEach((char, idx) => {
+          const li = document.createElement('li')
+          const btn = document.createElement('button')
+          btn.type = 'button'
+          btn.className = 'char-item'
+          btn.innerHTML = `<img src="${char.image}" alt="${char.name}" /><span>${char.name}</span>`
+          btn.addEventListener('click', () => selectCharacter(char, btn))
+          li.appendChild(btn)
+          charListEl.appendChild(li)
+          if (idx === 0) selectCharacter(char, btn)
+        })
+      })
+  </script>
+</body>
+</html>

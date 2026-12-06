@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import { execSync } from 'child_process'
-import { readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import oldPreview from './scripts/old-preview.js'
 import devNavigation from './scripts/dev-navigation.js'
@@ -17,6 +17,37 @@ import parcelDraft from './scripts/parcel-draft.js'
 import sharedMapPaint from './scripts/shared-map-paint.js'
 import retiredEditor from './scripts/retired-editor.js'
 import mapPlusRelease from './scripts/mapplus-release.js'
+
+function avatarCropperSave() {
+  return {
+    name: 'avatar-cropper-save',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__save-avatar', (req, res, next) => {
+        if (req.method !== 'POST') return next()
+        let raw = ''
+        req.on('data', chunk => { raw += chunk })
+        req.on('end', () => {
+          try {
+            const { id, dataUrl } = JSON.parse(raw)
+            const safeId = String(id || '').replace(/[^a-zA-Z0-9_-]/g, '')
+            const base64 = String(dataUrl || '').replace(/^data:image\/\w+;base64,/, '')
+            if (!safeId || !base64) throw new Error('Invalid payload')
+            const dir = new URL('./public/character-profile/avatars/', import.meta.url)
+            mkdirSync(dir, { recursive: true })
+            const file = new URL(`${safeId}.webp`, dir)
+            writeFileSync(file, Buffer.from(base64, 'base64'))
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ ok: true, path: `/character-profile/avatars/${safeId}.webp` }))
+          } catch (err) {
+            res.statusCode = 400
+            res.end(JSON.stringify({ ok: false, error: err.message }))
+          }
+        })
+      })
+    },
+  }
+}
 
 function layeredMapPreview() {
   const assets = new Map([
@@ -204,6 +235,7 @@ export default defineConfig({
     waterDraft(),
     parcelDraft(),
     sharedMapPaint(),
+    avatarCropperSave(),
     layeredMapPreview(),
     mapPlusRelease(),
     optimizeMapEntry(),
