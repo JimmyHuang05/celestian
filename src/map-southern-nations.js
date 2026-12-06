@@ -19,7 +19,7 @@ const settlements = [
   ['runanko-crossing', null, '温科渡口', 'Wenko Crossing', '据点', 1541, 830, '下游渡口，接应走大陆通道转移的人群。'],
   ['acelai-tawelai', null, '塔韦莱港', 'Tawelai', '据点', 1615, 853, '大陆东岸的接应港。阿切莱旧港撤离后，岛民在这里借宿、接亲和转运物资。'],
   ['acelai-wela', null, '韦拉泊地', 'Wéla Anchorage', '据点', 1729, 767, '仍可使用的外岛泊地，船队在此补充淡水并接应居民。'],
-  ['acelai-old-harbor', null, '阿切莱旧港（已弃）', 'Old Ačelai Harbor', '据点', 1674, 814, '原为岛社间的交易泊地。内岛出现深渊种后，居民撤离，旧港已经恶土化。'],
+  ['acelai-old-harbor', null, '阿切莱旧港（已弃）', 'Old Ačelai Harbor', '据点', 1674, 814, '原为岛社间的交易泊地。内岛出现恶土种后，居民撤离，旧港已经恶土化。'],
   ['shorek-camp', null, '图拉埃冬营', 'Tulaé Winter Camp', '据点', 1628, 925, '南端寒原上的越冬营地，几支亲族群体在入冬时会合。'],
   ['shorek-depot', null, '赫鲁岬储藏所', 'Herú Cape Depot', '据点', 1659, 933, '各冬营分季使用的公共储藏所，附近有可避风的小型泊地。'],
   ['long-bay-millbrook', 'long-bay', '卡斯克韦尔', 'Caskvale', '城市', 1528, 559, '长湾南部河谷的粮市。沿河农庄把谷物送到镇上磨粉，磨坊旁逐渐聚起箍桶铺、面包房和车行。面粉装桶后由沿岸道路运往长湾港。'],
