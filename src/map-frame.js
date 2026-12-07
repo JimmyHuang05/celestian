@@ -14,6 +14,13 @@ export function attachMapFrame(L, map, metadata, signal, {openCorners=false} = {
     [-(metadata.height + insetY) / scale, -insetX / scale],
     [insetY / scale, (metadata.width + insetX) / scale],
   ])
+  const outerInset = openCorners ? apertureInset - 7 : apertureInset
+  const outerX = metadata.width * outerInset / (width - 2 * apertureInset)
+  const outerY = metadata.height * outerInset / (height - 2 * apertureInset)
+  const viewBounds = openCorners ? L.latLngBounds([
+    [-(metadata.height + outerY) / scale, -outerX / scale],
+    [outerY / scale, (metadata.width + outerX) / scale],
+  ]) : bounds
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
   svg.setAttribute('viewBox', '0 0 2232 1112')
   svg.setAttribute('fill', 'none')
@@ -33,7 +40,7 @@ export function attachMapFrame(L, map, metadata, signal, {openCorners=false} = {
     const parsed = new DOMParser().parseFromString(artwork, 'image/svg+xml').documentElement
     if (parsed.localName === 'svg') svg.replaceChildren(...parsed.childNodes)
   }).catch(() => { /* A missing ornament must not prevent browsing the atlas. */ })
-  return { bounds, layer }
+  return { bounds: viewBounds, layer }
 }
 
 export function frameZoom(map, bounds, cover = false) {
