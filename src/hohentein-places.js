@@ -1,7 +1,7 @@
 // MapPlus coordinates on the 2048 × 1024 world grid.
 const settlements = [
   ['kronburg', '霍恩韦尔特', 'Hohenwerth', '首都', 526.0, 260.8,
-    '霍亨泰因帝国首都。皇城据大湖南面的河岸高地，宫廷、中央官署和旧商埠隔桥相望。各地商会在京城设有办事处，南北行会在此议定大宗货契和沿河通行事宜。'],
+    '霍亨泰因君主国首都。皇城据大湖南面的河岸高地，宫廷、中央官署和旧商埠隔桥相望。各地商会在京城设有办事处，南北行会在此议定大宗货契和沿河通行事宜。'],
 
   // 北部湖区
   ['kaltsee', '弗伦泽', 'Föhrensee', '城市', 443.4, 224.2,
@@ -50,6 +50,6 @@ const settlements = [
 
 export const hohenteinMarkers = settlements.map(([slug, title, foreign_title, type, x, y, description]) => ({
   id: 'hohentein-' + slug, title, foreign_title, type, description,
-  country: '霍亨泰因帝国', group_id: '神圣的霍亨泰因帝国', countryId: 'custom-hohentein',
+  country: '霍亨泰因君主国', group_id: '神圣的霍亨泰因君主国', countryId: 'custom-hohentein',
   lat: (1 - y / 1024) * 5200, lng: x / 2048 * 10800,
 }))

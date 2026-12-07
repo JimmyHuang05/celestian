@@ -1,5 +1,5 @@
 export const countryCharacters = {
-  '奥兰尼亚帝国': [
+  '奥兰尼亚王国': [
     {
       id: '2a9bf85c-f975-4054-9597-5f4f11414983',
       name: '伊洛薇恩',
@@ -21,7 +21,7 @@ export const countryCharacters = {
       avatar: '/character-profile/avatars/bf217625-407b-4cff-ae92-4f1ba3ba8cca.webp',
     },
   ],
-  '奥克塔尼亚联省共和国': [
+  '全维洛戈里亚帝国': [
     {
       id: '4ea0b64e-1c59-43a5-a082-caf6c6a5a790',
       name: '尤菲米娅',

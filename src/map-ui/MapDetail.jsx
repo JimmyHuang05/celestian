@@ -10,6 +10,7 @@ import { countryCultureProfile } from '../mapplus-culture.js'
 import { countryHistories, countryHistoryTimelines } from '../map-country-histories.js'
 import { countrySituation1818 } from '../map-country-1818.js'
 import { countryFlagUrl } from '../map-country-flags.js'
+import { countryFaction, DEFAULT_FACTION_LABEL } from '../map-country-factions.js'
 import { countryCharacters } from '../map-country-characters.js'
 import { openCharacterProfile } from '../profile-navigation.js'
 import { pollutionArtwork, watchPollution } from '../map-pollution.js'
@@ -43,7 +44,36 @@ function SceneImage({ scene }) {
   </div>
 }
 
-function CountryFlag({ src, preview, alt }) {
+function CountryFactionCrest({ faction }) {
+  const label = faction?.name || DEFAULT_FACTION_LABEL
+  return <div
+    className={`map-country-faction${faction ? '' : ' map-country-faction--neutral'}`}
+    style={faction?.color ? { '--faction-accent': faction.color } : undefined}
+    aria-label={`阵营归属：${label}`}
+  >
+    <div className="map-country-faction__row">
+      <span className="map-country-faction__rule" aria-hidden="true" />
+      <div className="map-country-faction__crest">
+        <span className="map-country-faction__orbit" aria-hidden="true" />
+        {faction?.emblem ? (
+          <img className="map-country-faction__img" src={faction.emblem} alt={faction.name} decoding="async" />
+        ) : (
+          <svg className="map-country-faction__svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="15" stroke="#c9ac7b" strokeOpacity="0.4" strokeWidth="1" />
+            <circle cx="18" cy="18" r="8.5" stroke="#c9ac7b" strokeOpacity="0.55" strokeWidth="1" />
+            <path d="M18 3V9M18 27V33M3 18H9M27 18H33" stroke="#c9ac7b" strokeOpacity="0.45" strokeWidth="1" strokeLinecap="round" />
+            <path d="M18 8L20.4 15.6L28 18L20.4 20.4L18 28L15.6 20.4L8 18L15.6 15.6Z" stroke="#d1bb8d" strokeWidth="1.2" strokeLinejoin="round" />
+            <circle cx="18" cy="18" r="1.6" fill="#d1bb8d" />
+          </svg>
+        )}
+      </div>
+      <span className="map-country-faction__rule" aria-hidden="true" />
+    </div>
+    <span className="map-country-faction__label">{label}</span>
+  </div>
+}
+
+function CountryFlag({ src, preview, alt, framed = false }) {
   const [ready, setReady] = useState(null)
   useEffect(() => {
     if (!preview) return
@@ -54,8 +84,20 @@ function CountryFlag({ src, preview, alt }) {
     image.decode().then(() => { if (active) setReady(src) }).catch(() => {})
     return () => { active = false }
   }, [src, preview])
-  return <figure className="map-detail-country-flag">
-    <img src={!preview || ready === src ? src : preview} decoding="async" alt={alt} />
+  const resolved = !preview || ready === src ? src : preview
+  if (!framed) {
+    return <figure className="map-detail-country-flag">
+      <img src={resolved} decoding="async" alt={alt} />
+    </figure>
+  }
+  return <figure className="map-detail-country-flag map-detail-country-flag--framed">
+    <span className="map-flag-corner map-flag-corner--tl" aria-hidden="true" />
+    <span className="map-flag-corner map-flag-corner--tr" aria-hidden="true" />
+    <span className="map-flag-corner map-flag-corner--bl" aria-hidden="true" />
+    <span className="map-flag-corner map-flag-corner--br" aria-hidden="true" />
+    <div className="map-detail-country-flag__frame">
+      <img src={resolved} decoding="async" alt={alt} />
+    </div>
   </figure>
 }
 
@@ -139,11 +181,14 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
   const country = row.group_id || row.title
   const history = row.isRegion && countryHistories[country]
   const historyTimeline = row.isRegion && countryHistoryTimelines[country]
-  const relatedCharacters = localCopy && row.isRegion && countryCharacters[country]
+  const relatedCharacters = localCopy && row.isRegion && (countryCharacters[row.title] || countryCharacters[country])
   const situation = localCopy && row.isRegion && countrySituation1818[country]?.[0]
   const description = [row.description, situation].filter(Boolean).join('\n\n')
   const overview = row.countryOverview
   const flag = row.isRegion && countryFlagUrl(row)
+  const displayTitle = row.title || row.sub_group_id || row.group_id || '未命名地点'
+  const isCountryPlate = Boolean(row.isRegion && !row.pollutionCore && (flag || overview || row.is_primary))
+  const faction = isCountryPlate ? countryFaction(row) : null
   const panel = useRef(null)
   const drag = useRef(null)
   const scroll = useRef(null)
@@ -187,7 +232,7 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
     const nearest = heights.reduce((best, value, i) => Math.abs(value - state.heightNow) < Math.abs(heights[best] - state.heightNow) ? i : best, 0)
     onSize(sizes[nearest])
   }
-  return <aside ref={panel} className={`map-marker-detail${row.pollutionCore ? ' map-marker-detail--pollution-core' : ''}${closing ? ' is-closing' : ''}`} aria-label={row.pollutionCore ? '恶土源资料' : row.isRegion ? '区域资料' : '地点资料'}>
+  return <aside ref={panel} className={`map-marker-detail${row.pollutionCore ? ' map-marker-detail--pollution-core' : ''}${isCountryPlate ? ' map-marker-detail--country-plate' : ''}${closing ? ' is-closing' : ''}`} aria-label={row.pollutionCore ? '恶土源资料' : row.isRegion ? '区域资料' : '地点资料'}>
     <button className="map-sheet-handle" aria-label="拖动调整资料卡高度" onPointerDown={start} onPointerMove={move} onPointerUp={finish} onPointerCancel={event => finish(event, true)} onLostPointerCapture={event => finish(event, true)} onKeyDown={event => {
       if (!['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return
       event.preventDefault()
@@ -202,17 +247,33 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
     </div>
     <div ref={scroll} className="map-marker-detail__scroll">
       <div key={identity} className="map-marker-detail__content">
-        <h2 className={row.isRegion && (row.is_primary || row.countryOverview) ? 'map-country-title' : undefined}>{row.title || row.sub_group_id || row.group_id || '未命名地点'}</h2>
-        {row.foreign_title && <p className="map-marker-detail__foreign" lang={row.pollutionCore ? 'en' : undefined}>{row.foreign_title}</p>}
-        {(affiliation || meta.status) && <div className="map-marker-detail__meta">
-          {affiliation && <p>{affiliation}</p>}
-          {meta.status && <span className="map-region-status" data-status={meta.status} data-special="true">{meta.status}</span>}
-        </div>}
+        {isCountryPlate ? (
+          <header className="map-country-plate">
+            <CountryFactionCrest faction={faction} />
+            <h2 className="map-country-title">{displayTitle}</h2>
+            {row.foreign_title && <p className="map-marker-detail__foreign">{row.foreign_title}</p>}
+            {(affiliation || meta.status) && <div className="map-marker-detail__meta">
+              {affiliation && <p>{affiliation}</p>}
+              {meta.status && <span className="map-region-status" data-status={meta.status} data-special="true">{meta.status}</span>}
+            </div>}
+            {flag && <CountryFlag src={flag} preview={row.flagPreview} alt={`${row.group_id || row.title}国旗`} framed />}
+          </header>
+        ) : (
+          <>
+            <h2 className={row.isRegion && (row.is_primary || row.countryOverview) ? 'map-country-title' : undefined}>{displayTitle}</h2>
+            {row.foreign_title && <p className="map-marker-detail__foreign" lang={row.pollutionCore ? 'en' : undefined}>{row.foreign_title}</p>}
+            {(affiliation || meta.status) && <div className="map-marker-detail__meta">
+              {affiliation && <p>{affiliation}</p>}
+              {meta.status && <span className="map-region-status" data-status={meta.status} data-special="true">{meta.status}</span>}
+            </div>}
+          </>
+        )}
         <div className="map-marker-detail__body">
           {localCopy && !row.pollutionCore && <div className="map-description-heading">简介</div>}
-          {flag && <CountryFlag src={flag} preview={row.flagPreview} alt={`${row.group_id || row.title}国旗`} />}
-          {row.pollutionCore ? <PollutionCoreReport core={row.pollutionCore} description={description} /> : <div className="map-marker-detail__description">{(description || '这里的故事，尚待补录。').split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
-          {(row.countryOverview || (row.isRegion && row.is_primary)) && <section className="map-country-overview" aria-label="国家概况">
+          {!isCountryPlate && flag && <CountryFlag src={flag} preview={row.flagPreview} alt={`${row.group_id || row.title}国旗`} />}
+          {row.pollutionCore ? <PollutionCoreReport core={row.pollutionCore} description={description} /> : <div className={`map-marker-detail__description${isCountryPlate && description ? ' map-marker-detail__description--dropcap' : ''}`}>{(description || '这里的故事，尚待补录。').split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
+          {(row.countryOverview || (row.isRegion && row.is_primary)) && <section className={`map-country-overview${isCountryPlate ? ' map-country-overview--headed' : ''}`} aria-label="国家概况">
+            {isCountryPlate && <div className="map-description-heading">国家概况</div>}
             <dl>
               {countryOverviewFields.filter(([key]) =>
                 (key !== 'temporarySeat' || overview?.temporarySeat) &&

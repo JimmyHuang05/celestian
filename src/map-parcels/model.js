@@ -1,5 +1,5 @@
 export const PALETTE = ['#b46d51', '#638da5', '#7e9361', '#a480a2', '#c29d51', '#588c83', '#a65768', '#7776aa', '#9d875e', '#779a99']
-const COUNTRY_NAMES = ['奥兰尼亚帝国', '海岸邦联', '伊士达维拉王国', '拿威亚王国', '威玛利自治公社', '圣兰德骑士团国', '维洛戈里亚帝国', '希士伯尼亚', '东方帝国', '霜地']
+const COUNTRY_NAMES = ['奥兰尼亚王国', '海岸邦联', '伊士达维拉王国', '拿威亚王国', '威玛利自治公社', '圣兰德骑士团国', '维洛戈里亚帝国', '希士伯尼亚', '东方帝国', '霜地']
 export function seedCountries(draft) {
   if (draft.countryCatalogVersion === 1) return draft
   // Remove only an unused initial placeholder; existing ownership and IDs stay intact.

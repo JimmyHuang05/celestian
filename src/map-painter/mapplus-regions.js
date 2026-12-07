@@ -1,7 +1,7 @@
 import { colorAt } from './countries.js'
 
 const groups = [
-  ['奥兰尼亚帝国', [
+  ['奥兰尼亚王国', [
     ['alania', '奥兰尼亚本土'],
     ['vestin', '维斯廷自治领'],
     ['north-ingleton', '英普顿殖民地'],

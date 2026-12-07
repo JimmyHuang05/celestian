@@ -22,8 +22,8 @@ export const countryCulture={
  '乌拉图王国':{capital:'萨尔达万'},
  '伊士法尔崇高国':{capital:'塞利米耶',rulerTitle:'沙阿',monarch:'阿尔达希尔四世·米赫兰',population:'约 8,200 万人',territory:'约 3,850,000 平方公里',ethnicity:'伊士法尔人',rulingParty:'内廷会议'},
  '香佩安自由市':{capital:'香佩安市',rulerTitle:'监督专员',monarch:'马尔科·切莱斯蒂尼',ethnicity:'香佩安人',rulingParty:'香料商会寡头议会'},
- '奥兰尼亚帝国':{population:'约 8,900 万人',territory:'约 6,300,000 平方公里',rulingParty:'王党'},
- '布列托尼亚公国':{capital:'南特里亚',rulerTitle:'大公',monarch:'阿兰六世·德·蒙福尔',population:'约 4,800 万人',territory:'约 3,200,000 平方公里',ethnicity:'阿尔莫里卡人',rulingParty:'保王宪政派'},
+ '奥兰尼亚王国':{population:'约 8,900 万人',territory:'约 6,300,000 平方公里',rulingParty:'王党'},
+ '布列托尼亚亲王国':{capital:'南特里亚',rulerTitle:'大公',monarch:'阿兰六世·德·蒙福尔',population:'约 4,800 万人',territory:'约 3,200,000 平方公里',ethnicity:'阿尔莫里卡人',rulingParty:'保王宪政派'},
  '奥克塔尼亚联省共和国':{capital:'米拉拉克',leaderLabel:'世袭大公',monarch:'雷蒙七世·德·图卢兹',population:'约 2,400 万人',territory:'约 1,150,000 平方公里',ethnicity:'奥克塔尼亚人',rulingParty:'联省公社同盟'},
  '沙瓦大公国':{capital:'科尔内维亚',rulerTitle:'大公',monarch:'维托里奥·阿梅迪奥二世·德·沙瓦',population:'约 420 万人',territory:'约 480,000 平方公里',ethnicity:'沙瓦人',rulingParty:'立宪王党'},
  '达梅拉同盟':{capital:'瓦尔坎比亚',rulerTitle:'国家元首',monarch:'联邦执政委员会',population:'约 1,650 万人',territory:'约 850,000 平方公里',ethnicity:'多民族（达梅拉人、伊士达维拉人等）',rulingParty:'中立诸邦协约派'},
@@ -31,10 +31,10 @@ export const countryCulture={
  '迈瑙斯':{capital:'克里索诺斯',rulerTitle:'大议长',monarch:'客里诺·阿波罗尼奥斯',population:'约 210 万人',territory:'约 65,000 平方公里',ethnicity:'迈瑙斯人',rulingParty:'航运与商贸行会联盟'},
  '塞利都':{capital:'塞利诺蒙',rulerTitle:'执政官',monarch:'佩里克里斯·科德洛斯',population:'约 1,450 万人',territory:'约 580,000 平方公里',ethnicity:'塞利都人',rulingParty:'协约温和派'},
  '提尔塞尼亚':{capital:'阿尔蒂库里翁',rulerTitle:'终身独裁官',monarch:'阿鲁恩斯·韦尔图姆纳',ethnicity:'提尔塞尼亚人',rulingParty:'国家复兴党'},
- '神圣的霍亨泰因帝国':{capital:'霍恩韦尔特',rulerTitle:'皇帝',monarch:'威廉三世·冯·霍亨泰因',ethnicity:'霍亨泰因人',rulingParty:'国家社会党',ideology:'法尔肯里德主义'},
+ '神圣的霍亨泰因君主国':{capital:'霍恩韦尔特',rulerTitle:'皇帝',monarch:'威廉三世·冯·霍亨泰因',ethnicity:'霍亨泰因人',rulingParty:'国家社会党',ideology:'法尔肯里德主义'},
  '维洛戈里亚帝国':{capital:'维洛斯拉夫尔',rulerTitle:'沙皇',monarch:'阿列克谢·伊万诺维奇',ethnicity:'维洛戈里亚人',rulingParty:'全维洛戈里亚统一党'},
  '东方帝国':{capital:'大都',rulerTitle:'大汗',monarch:'蒙哥·铁木尔',ethnicity:'东方人'},
- '伊士达维拉王国':{monarch:'费尔南多四世·德·瓦尔卡萨',ethnicity:'伊士达维拉人',religion:'潮汐教会',rulingParty:'王党'},
+ '伊士达维拉诸王国':{monarch:'费尔南多四世·德·瓦尔卡萨',ethnicity:'伊士达维拉人',religion:'潮汐教会',rulingParty:'王党'},
  '拿威亚王国':{monarch:'洛伦佐三世·迪·贝拉蒙特',ethnicity:'拿威亚人',religion:'无',rulingParty:'无党派'},
  '威玛利自治公社':{rulerTitle:'公社总执政',leaderLabel:'公社总执政',monarch:'维托里奥·贝兰迪',ethnicity:'威玛利人',religion:'无',rulingParty:'市镇公社联合会'},
  '海岸邦联':{rulerTitle:'邦联议长',monarch:'杜阿尔特·德·阿泽维多',ethnicity:'科斯塔人',religion:'香料与黄金之神',rulingParty:'最高邦联会议'},
@@ -95,7 +95,7 @@ export function culturalCity(row){
  const next={...row,...renames[row.id],...assignments[row.id]}
  if(assignments[row.id])next.group_id=assignments[row.id].country
  for(const key of ['title','foreign_title','description','alt'])next[key]=cultureText(next[key])
- if(row.id==='b9a47c72-1169-468e-8b28-079af7598304')next.description=next.description?.replace('帝国统治时期兴建的旧自治领首府，现为独立维斯廷的行政中心','奥兰尼亚帝国维斯廷地区的行政中心，由帝国统治时期的旧自治领首府发展而来')
+ if(row.id==='b9a47c72-1169-468e-8b28-079af7598304')next.description=next.description?.replace('帝国统治时期兴建的旧自治领首府，现为独立维斯廷的行政中心','奥兰尼亚王国维斯廷地区的行政中心，由帝国统治时期的旧自治领首府发展而来')
  if(row.id==='59beda17-6397-4e39-9201-dc5545fcad96'&&/Catmere|卡特/.test(next.description))next.description='维斯廷湖畔的宁静小镇，本土语名称意为“猫湖”。湖边牧场、石砌屋舍与小集市沿旧渡口展开，居民仍沿用本地语言与乡间习俗。'
  if(row.id==='bf6645f2-df6e-494e-962c-0c82fa20faf5')next.description='坐落于独立岛屿上的商业自由市，由本地商人寡头在专员监督下主持市政。东方运来的胡椒、肉桂与丁香在此卸货交易，再经仓栈与商船销往大陆各地。'
  if(row.id==='4a2a2ff9-7933-4975-9ed3-5276a101aa12')next.description=next.description?.replace('灰岛上唯一的城市','伊士达维拉王国灰岛上的港城')
@@ -115,16 +115,17 @@ export function culturalCity(row){
 }
 const foreignTitles={
  '提尔塞尼亚':'RES PUBLICA TYRSENIA',
- '维洛戈里亚帝国':'Велогорийская империя',
+ '全维洛戈里亚帝国':'Всевелогорийская империя',
+ '维洛戈里亚帝国':'Всевелогорийская империя',
  '澳斯兰总督辖区':'Gobernación de Australand',
- '沃龙佐边疆区':'Voronzo Krai',
+ '沃龙佐边疆区':'Воронцовский край',
  '克莱蒙殖民地':'Clemont',
  '英普顿殖民地':'Ingleton Colony',
  '普罗维登提亚联合拓殖区':'Providentia Joint Colonization Zone',
  '迦玛勒共和国':'Repubblica di Qamala',
  '迦玛勒国':'Stato di Qamala',
  '伊士法尔崇高国':'Dowlat-e Aliyye-ye Isfar',
- '神圣的霍亨泰因帝国':'Heiliges Kaiserreich Hohentein',
+ '神圣的霍亨泰因君主国':'Monarchie Hohentein',
  '香佩安自由市':'Città Libera di Ciampiana',
  '塞利都':'Selitos',
  '迈瑙斯':'Mainaus',
@@ -132,7 +133,7 @@ const foreignTitles={
  '达梅拉同盟':'Confoederatio Talmera',
  '奥克塔尼亚联省共和国':'Res Publica Foederata Occitaniae',
  '沙瓦大公国':'Granducato di Savoia',
- '布列托尼亚公国':'DUCATUS UNITUS ARMORICAE',
+ '布列托尼亚亲王国':'PRINCIPATUS UNITUS ARMORICAE',
  '希士伯尼亚':'Res Publica Hispernia',
 }
 export function countryCultureProfile(row){
@@ -145,7 +146,7 @@ export function countryCultureProfile(row){
  if(countryDescriptions[key])result.description=countryDescriptions[key]
  if(foreignTitles[key])result.foreign_title=foreignTitles[key]
  if(Number.isFinite(row.landAreaKm2))result.countryOverview={...result.countryOverview,territory:row.landAreaKm2>0?(row.landAreaKm2<50000?'不足 100,000 平方公里':`约 ${(Math.round(row.landAreaKm2/100000)*100000).toLocaleString('en-US')} 平方公里`):null}
- if(result.title==='神圣的霍亨泰因帝国')result.title='霍亨泰因帝国'
+ if(result.title==='神圣的霍亨泰因帝国'||result.title==='神圣的霍亨泰因君主国'||result.title==='霍亨泰因帝国')result.title='霍亨泰因君主国'
  const titleOverride=countryTitleOverrides[key]
  if(titleOverride){
   if(titleOverride.title)result.title=titleOverride.title
