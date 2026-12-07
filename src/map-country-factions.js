@@ -24,10 +24,6 @@ export const FACTIONS = Object.freeze({
     id: 'hispernia-covenant',
     name: '查士赫里忒圣约',
   },
-  'coastal-bloc': {
-    id: 'coastal-bloc',
-    name: '滨海国家集团',
-  },
   'hohen-vishch-alliance': {
     id: 'hohen-vishch-alliance',
     name: '霍恩河-维什支海同盟',
@@ -35,6 +31,10 @@ export const FACTIONS = Object.freeze({
   'peoples-liberation-front': {
     id: 'peoples-liberation-front',
     name: '人民解放阵线',
+  },
+  'kalisande-pact': {
+    id: 'kalisande-pact',
+    name: '喀琉珊德安全协定',
   },
 })
 
@@ -68,17 +68,6 @@ export const COUNTRY_FACTIONS = Object.freeze({
   'custom-pharos': 'hispernia-covenant',
   'custom-delos': 'hispernia-covenant',
   'custom-east-illyria': 'hispernia-covenant',
-  '海岸邦联': 'coastal-bloc',
-  '伊士达维拉诸王国': 'coastal-bloc',
-  '伊士达维拉王国': 'coastal-bloc',
-  '拿威亚王国': 'coastal-bloc',
-  'coastal-confederation': 'coastal-bloc',
-  'estavira': 'coastal-bloc',
-  'political-2': 'coastal-bloc',
-  'political-3': 'coastal-bloc',
-  '澳斯兰总督辖区': 'coastal-bloc',
-  '圣马德罗总督辖区': 'coastal-bloc',
-  'meridia-dominion': 'coastal-bloc',
   '全维洛戈里亚帝国': 'hohen-vishch-alliance',
   '维洛戈里亚帝国': 'hohen-vishch-alliance',
   '沃龙佐边疆区': 'hohen-vishch-alliance',
@@ -106,6 +95,14 @@ export const COUNTRY_FACTIONS = Object.freeze({
   '勃里托纳先锋国': 'peoples-liberation-front',
   'political-4': 'peoples-liberation-front',
   'custom-region-34341': 'peoples-liberation-front',
+  '提尔塞尼亚': 'kalisande-pact',
+  '迦玛勒国': 'kalisande-pact',
+  '哥拉尼共和国': 'kalisande-pact',
+  '庇拉维国': 'kalisande-pact',
+  'custom-38e5ee7b-44d1-42ec-bb8f-794a72e8b725': 'kalisande-pact',
+  'custom-west-illyria': 'kalisande-pact',
+  'custom-region-58112': 'kalisande-pact',
+  'custom-region-34879': 'kalisande-pact',
 })
 
 export function countryFaction(row) {
