@@ -544,7 +544,7 @@ function BadgePage() {
             className="w-14 h-14 bg-[#111] border border-stoneBorder hover:border-red-500 text-gray-400 hover:text-red-500 rounded-full shadow-2xl flex items-center justify-center transition-all group relative overflow-hidden">
             <i data-lucide="flame" className="w-6 h-6 relative z-10 group-hover:scale-110 transition-transform" />
           </button>
-          <BackButton to="/functions/"
+          <BackButton to="/studio/functions"
             className="w-14 h-14 bg-[#111] border border-stoneBorder hover:border-[#d4b58e] text-gray-400 hover:text-[#d4b58e] rounded-full shadow-2xl flex items-center justify-center transition-all">
             <i data-lucide="arrow-left" className="w-6 h-6" />
           </BackButton>

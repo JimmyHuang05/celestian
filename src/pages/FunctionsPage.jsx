@@ -70,7 +70,7 @@ function FunctionsPage() {
 
 
   const openLink = (url) => {
-    if (url === 'badge') navigate('/functions/badge')
+    if (url === 'badge') navigate('/studio/functions/badge')
     else if (url === 'editor') navigate('/editor')
     else if (url) window.open(url, '_blank')
   }

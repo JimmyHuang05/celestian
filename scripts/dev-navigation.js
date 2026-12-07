@@ -15,6 +15,16 @@ export default function devNavigation() {
     { title: '🛠️ 开发者中心 · 门户', url: '/studio/', group: '🛠️ 创作者工坊' },
     { title: '👤 众生录 · 人物创作者工作台', url: '/studio/character.html', group: '🛠️ 创作者工坊' },
     { title: '🗺️ 海陆图志 · 地图测绘中心', url: '/studio/map.html', group: '🛠️ 创作者工坊' },
+    { title: '🧭 MapPlus · 迁移工作台', url: '/studio/mapplus/migrate', group: '🛠️ 创作者工坊' },
+    { title: '📖 MapPlus · 国家简介对照', url: '/studio/mapplus/descriptions', group: '🛠️ 创作者工坊' },
+    { title: '🎨 MapPlus · 疆域涂色工作台', url: '/studio/mapplus/paint', group: '🛠️ 创作者工坊' },
+    { title: '🌊 MapPlus · 水域编辑工作台', url: '/studio/mapplus/water', group: '🛠️ 创作者工坊' },
+    { title: '✍️ MapPlus · 地图文案室', url: '/studio/mapplus/copy', group: '🛠️ 创作者工坊' },
+    { title: '👁️ 有求必应 · 全知之眼', url: '/studio/functions', group: '🛠️ 创作者工坊' },
+    { title: '🛡️ 统一制证服务平台', url: '/studio/functions/badge', group: '🛠️ 创作者工坊' },
+    { title: '🖌️ 旧版地图涂色工作台', url: '/studio/painter', group: '🛠️ 创作者工坊' },
+    { title: '📐 SVG 疆域测绘台', url: '/political-study.html', group: '🛠️ 创作者工坊' },
+    { title: '🚢 船只编辑器', url: '/map-ship-editor.html', group: '🛠️ 创作者工坊' },
   ]
   async function catalog() {
     const entries = [...primary]

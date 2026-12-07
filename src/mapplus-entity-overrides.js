@@ -10,6 +10,13 @@ export const countryTitleOverrides = {
   '布列托尼亚亲王国': { title: '布列托尼亚亲王国', foreign_title: 'PRINCIPATUS UNITUS ARMORICAE' },
   '维洛戈里亚帝国': { title: '全维洛戈里亚帝国', foreign_title: 'Всевелогорийская империя' },
   '全维洛戈里亚帝国': { title: '全维洛戈里亚帝国', foreign_title: 'Всевелогорийская империя' },
+  '克莱蒙殖民地': { title: '克莱蒙自治领', foreign_title: 'Dominion of Clemont' },
+  '克莱蒙自治领': { title: '克莱蒙自治领', foreign_title: 'Dominion of Clemont' },
+  '英普顿殖民地': { title: '英普顿自治领', foreign_title: 'Dominion of Ingleton' },
+  '英普顿自治领': { title: '英普顿自治领', foreign_title: 'Dominion of Ingleton' },
+  '长湾殖民地': { title: '长湾殖民地', foreign_title: 'Crown Colony of Long Bay' },
+  '马普利海峡城邦': { title: '马普利保护国', foreign_title: 'Mapuli Protectorate' },
+  '马普利保护国': { title: '马普利保护国', foreign_title: 'Mapuli Protectorate' },
 }
 
 export const markerOverrides = {}
