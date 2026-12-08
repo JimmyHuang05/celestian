@@ -384,18 +384,25 @@
 }
 @keyframes map-sheet-in {from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes map-sheet-out {to{opacity:0;transform:translateY(20px)}}
-.mapplus-loading{position:fixed;inset:0;z-index:10000;background:#e5d9bb;display:grid;place-items:center;color:#665132;cursor:wait;touch-action:none}
-.mapplus-loading__content{width:200px;display:grid;gap:14px;text-align:center;font-size:13px;letter-spacing:.12em}
-.mapplus-loading__content>span{font-family:CelestianAtlasZh,serif;font-size:18px;font-weight:400}
-.mapplus-loading__content>span>svg{display:block;width:126px;height:24px;margin:0 auto}
-.mapplus-loading{opacity:1;transition:opacity .25s ease}
+@keyframes mapplus-spin {to{transform:rotate(360deg)}}
+@keyframes mapplus-spin-rev {to{transform:rotate(-360deg)}}
+.mapplus-loading{position:fixed;inset:0;z-index:10000;background:radial-gradient(circle at 50% 45%,#f5f2ea 0%,#ebe5d6 100%);display:grid;place-items:center;color:#263a65;cursor:wait;touch-action:none;opacity:1;transition:opacity .28s ease}
 .mapplus-loading[data-phase=fading]{opacity:0;pointer-events:none}
-.mapplus-loading progress{width:100%;height:4px;border:0;border-radius:4px;overflow:hidden;appearance:none;background:#66513220;accent-color:#81704f}
-.mapplus-loading progress::-webkit-progress-bar{background:#66513220}
-.mapplus-loading progress::-webkit-progress-value{background:#81704f;transition:width .2s}
-.mapplus-loading progress::-moz-progress-bar{background:#81704f}
-.mapplus-loading small{font-size:11px;letter-spacing:0;opacity:.75}
-.mapplus-loading button{cursor:pointer;border:1px solid #81704f55;padding:7px;background:transparent;color:inherit}
+.mapplus-loading__content{width:236px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.mapplus-loading__astrolabe{width:108px;height:108px;margin-bottom:18px}
+.mapplus-loading__astrolabe svg{display:block;width:100%;height:100%}
+.mapplus-loading__spin{transform-origin:60px 60px;animation:mapplus-spin 28s linear infinite}
+.mapplus-loading__spin-rev{transform-origin:60px 60px;animation:mapplus-spin-rev 40s linear infinite}
+.mapplus-loading__titles{display:flex;flex-direction:column;align-items:center;gap:4px}
+.mapplus-loading__title{font-family:var(--font-body);font-size:19px;font-weight:400;letter-spacing:.26em;text-indent:.26em;color:#263a65}
+.mapplus-loading__sub{font-family:var(--font-display);font-size:11px;letter-spacing:.28em;text-indent:.28em;color:#8e7953}
+.mapplus-loading__track{width:100%;margin-top:20px;display:flex;align-items:center;gap:8px}
+.mapplus-loading__diamond{width:6px;height:6px;flex:none;transform:rotate(45deg);background:#ad8b5185}
+.mapplus-loading__bar{flex:1;height:2px;overflow:hidden;background:#233c911f}
+.mapplus-loading__fill{height:100%;background:linear-gradient(90deg,#4c67b8 0%,#233c91 100%);transition:width .16s ease-out}
+.mapplus-loading__meta{width:100%;margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.mapplus-loading__meta small{font-size:12px;letter-spacing:.04em;color:#5c6882}
+.mapplus-loading__pct{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#233c91}
 @media(prefers-reduced-motion:reduce) {
   #map-app *,#map-app *:before,#map-app *:after,body:has(.tiled-map) .celestian-player {animation:none!important;transition:none!important}
 }

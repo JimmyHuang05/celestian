@@ -583,9 +583,39 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
       {!failed && loading.phase !== 'done' && (
         <div className="mapplus-loading" data-phase={loading.phase} role="status" aria-live="polite">
           <div className="mapplus-loading__content">
-            <span>{title}</span>
-            <progress max={100} value={loading.progress} />
-            <small>{!boot.basemap ? '正在绘制海陆底图…' : !boot.territories ? '正在展开疆域政区…' : '正在校准地点坐标…'} {loading.progress}%</small>
+            <div className="mapplus-loading__astrolabe" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="#bba680" strokeOpacity="0.35" strokeWidth="1" />
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#bba680" strokeOpacity="0.55" strokeWidth="1" strokeDasharray="2 4" className="mapplus-loading__spin" />
+                <circle
+                  cx="60" cy="60" r="54" fill="none" stroke="#233c91" strokeWidth="1.8" strokeLinecap="round"
+                  strokeDasharray="339.29"
+                  strokeDashoffset={(339.29 * (1 - loading.progress / 100)).toFixed(2)}
+                  transform="rotate(-90 60 60)"
+                />
+                <g className="mapplus-loading__spin-rev" opacity="0.5">
+                  <circle cx="60" cy="60" r="32" fill="none" stroke="#ad8b51" strokeWidth="0.9" />
+                  <path d="M60 22V30M60 90V98M22 60H30M90 60H98" stroke="#ad8b51" strokeWidth="1" />
+                </g>
+                <path d="M60 36L64.5 55.5L84 60L64.5 64.5L60 84L55.5 64.5L36 60L55.5 55.5Z" fill="none" stroke="#233c91" strokeWidth="1.3" strokeLinejoin="round" />
+                <circle cx="60" cy="60" r="2.2" fill="#233c91" />
+              </svg>
+            </div>
+            <div className="mapplus-loading__titles">
+              <span className="mapplus-loading__title">{title}</span>
+              <span className="mapplus-loading__sub">CELESTIAN ATLAS</span>
+            </div>
+            <div className="mapplus-loading__track">
+              <span className="mapplus-loading__diamond" aria-hidden="true" />
+              <div className="mapplus-loading__bar">
+                <div className="mapplus-loading__fill" style={{ width: `${loading.progress}%` }} />
+              </div>
+              <span className="mapplus-loading__diamond" aria-hidden="true" />
+            </div>
+            <div className="mapplus-loading__meta">
+              <small>{!boot.basemap ? '正在绘制海陆底图…' : !boot.territories ? '正在展开疆域政区…' : '正在校准地点坐标…'}</small>
+              <span className="mapplus-loading__pct">{loading.progress}%</span>
+            </div>
           </div>
         </div>
       )}
