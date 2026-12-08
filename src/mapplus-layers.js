@@ -190,12 +190,17 @@ export function attachMapPlusLayers(L, map, bounds, metadata, initial, signal, o
         tile.style.width = `${size.x + 1}px`
         tile.style.height = `${size.y + 1}px`
       }
+      const failedTiles = new Set()
       const createTile = pyramidLayer.createTile
       pyramidLayer.createTile = function (coords, done) {
         let attempts = 0
+        const key = this._tileCoordsToKey(coords)
         return createTile.call(this, coords, (error, tile) => {
           if (error && attempts++ < 3 && !disposed) {
-            const timer = setTimeout(() => { retryTimers.delete(timer); if (!disposed) tile.src = this.getTileUrl(coords) }, 500 * 2 ** attempts)
+            const timer = setTimeout(() => {
+              retryTimers.delete(timer)
+              if (!disposed && this._tiles?.[key]) tile.src = this.getTileUrl(coords)
+            }, 500 * 2 ** attempts)
             retryTimers.add(timer)
           } else done(error, tile)
         })
@@ -204,15 +209,36 @@ export function attachMapPlusLayers(L, map, bounds, metadata, initial, signal, o
         const tiles = Object.values(pyramidLayer?._tiles || {})
         map.fire('mapplusloadprogress', { loaded: tiles.filter(tile => tile.loaded).length, total: tiles.length })
       }
-      pyramidLayer.on('tileloadstart tileload', progress)
+      const pruneFailed = () => {
+        const active = pyramidLayer?._tiles || {}
+        for (const key of failedTiles) if (!active[key]) failedTiles.delete(key)
+      }
+      pyramidLayer.on('tileloadstart', progress)
+      pyramidLayer.on('tileload', ({ coords }) => {
+        if (coords) failedTiles.delete(pyramidLayer._tileCoordsToKey(coords))
+        progress()
+      })
       pyramidLayer.on('load', async () => {
         const tiles = Object.values(pyramidLayer?._tiles || {})
-        try {
-          await Promise.all(tiles.map(tile => tile.el.decode()))
-          if (!disposed) { progress(); onReady() }
-        } catch { if (!disposed) onError() }
+        pruneFailed()
+        await Promise.allSettled(
+          tiles.filter(tile => tile.loaded && tile.el.naturalWidth > 0).map(tile => tile.el.decode())
+        )
+        if (!disposed) {
+          progress()
+          if (failedTiles.size === 0) onReady()
+        }
       })
-      pyramidLayer.on('tileerror', onError).addTo(map)
+      pyramidLayer.on('tileerror', ({ coords }) => {
+        if (disposed) return
+        if (coords) {
+          const key = pyramidLayer._tileCoordsToKey(coords)
+          if (pyramidLayer._tiles?.[key]) failedTiles.add(key)
+        }
+        pruneFailed()
+        const activeCount = Object.keys(pyramidLayer?._tiles || {}).length
+        if (failedTiles.size >= 3 || (activeCount > 0 && failedTiles.size === activeCount)) onError()
+      }).addTo(map)
     }
     awaitingPreview = false
     if (preview && !(pyramid && style === 'default')) onReady()

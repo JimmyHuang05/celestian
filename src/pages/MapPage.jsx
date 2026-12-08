@@ -247,10 +247,18 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
             maxNativeZoom: metadata.maxZoom,
             bounds, noWrap: true, keepBuffer: 1, updateWhenIdle: true, updateWhenZooming: false,
           })
-          let tileFailed = false
+          const failedTiles = new Set()
           layer.on('tileloadstart', ({ tile }) => { tile.fetchPriority = 'high' })
-          layer.on('load', () => { if (!tileFailed) setStatus('') })
-          layer.on('tileerror', () => { tileFailed = true; reportBasemapError() })
+          layer.on('tileload', ({ coords }) => {
+            if (coords) failedTiles.delete(`${coords.z}:${coords.x}:${coords.y}`)
+          })
+          layer.on('load', () => {
+            if (failedTiles.size === 0) { setFailed(false); setStatus('') }
+          })
+          layer.on('tileerror', ({ coords }) => {
+            if (coords) failedTiles.add(`${coords.z}:${coords.x}:${coords.y}`)
+            if (failedTiles.size >= 3) reportBasemapError()
+          })
           layer.addTo(map)
         }
         const saveView = () => {
