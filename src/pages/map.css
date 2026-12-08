@@ -389,7 +389,7 @@
 .mapplus-loading__content>span{font-family:CelestianAtlasZh,serif;font-size:18px;font-weight:400}
 .mapplus-loading__content>span>svg{display:block;width:126px;height:24px;margin:0 auto}
 .mapplus-loading{opacity:1;transition:opacity .25s ease}
-.mapplus-loading[data-phase=fading]{opacity:0}
+.mapplus-loading[data-phase=fading]{opacity:0;pointer-events:none}
 .mapplus-loading progress{width:100%;height:4px;border:0;border-radius:4px;overflow:hidden;appearance:none;background:#66513220;accent-color:#81704f}
 .mapplus-loading progress::-webkit-progress-bar{background:#66513220}
 .mapplus-loading progress::-webkit-progress-value{background:#81704f;transition:width .2s}

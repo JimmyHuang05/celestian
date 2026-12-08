@@ -40,6 +40,9 @@ import MapOceanRelief from '../studies/MapOceanRelief.jsx'
 import { WONDER_KEY, resolveWonders } from '../map-landmarks.js'
 import { placementEntries } from '../map-placement-archive.js'
 import { buildMapShare, readMapShare } from '../map-ui/share.js'
+import { useMapLoading } from '../use-map-loading.js'
+import { FACTIONS } from '../map-country-factions.js'
+import { COUNTRY_FLAGS, countryFlagUrl } from '../map-country-flags.js'
 import { MAPPLUS_PREFERENCES_KEY, mapPlusManifest, mapPlusReleasePolitics, mapPlusReleasePollution } from '../mapplus-startup.js'
 import { DEFAULT_LAYERS, MAP_PREFERENCES_KEY, normalizePreferences, readPreferences, writePreferences, serializeView, restoreView } from '../map-ui/preferences.js'
 
@@ -64,10 +67,39 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   const settings = useRef(initial)
   const [status, setStatus] = useState(`正在展开${title}…`)
   const [failed, setFailed] = useState(false)
-  useEffect(() => {
-    if (!status || failed) onPresentationReady?.(true)
-  }, [status, failed, onPresentationReady])
+  const [boot, setBoot] = useState({ loaded: 0, total: 1, basemap: false, territories: false, points: false })
   const [attempt, setAttempt] = useState(0)
+  const bootActual =
+    (boot.basemap ? 0.45 : Math.min(1, boot.loaded / Math.max(1, boot.total)) * 0.45) +
+    (boot.territories ? 0.35 : 0) +
+    (boot.points ? 0.2 : 0)
+  const bootReady = boot.basemap && boot.territories && boot.points
+  const loading = useMapLoading(!failed, bootReady, bootActual, attempt)
+  useEffect(() => {
+    if (bootReady || failed) onPresentationReady?.(true)
+  }, [bootReady, failed, onPresentationReady])
+  useEffect(() => {
+    if (!bootReady) return
+    let active = true
+    const urls = [...new Set([
+      ...Object.values(FACTIONS).map(f => f?.emblem).filter(Boolean),
+      ...Object.keys(COUNTRY_FLAGS).map(id => countryFlagUrl({ region_id: id })).filter(Boolean),
+    ])]
+    void loadMapDetail()
+    const timer = setTimeout(() => {
+      let index = 0
+      const pump = () => {
+        if (!active || index >= urls.length) return
+        const img = new Image()
+        img.fetchPriority = 'low'
+        img.decoding = 'async'
+        img.onload = img.onerror = () => { if (active) pump() }
+        img.src = urls[index++]
+      }
+      for (let i = 0; i < 4; i++) pump()
+    }, 150)
+    return () => { active = false; clearTimeout(timer) }
+  }, [bootReady])
   const [layers, setLayers] = useState(initial.layers)
   const [labelMode, setLabelMode] = useState(initial.labelMode)
   const [basemapStyle, setBasemapStyle] = useState(initial.basemapStyle || 'default')
@@ -175,6 +207,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
           zoomAnimation: !reduced, fadeAnimation: !reduced, inertia: !reduced,
         })
         map.fitBounds(bounds, { animate: false })
+        map.on('mapplusloadprogress', event => setBoot(value => ({ ...value, loaded: event.loaded, total: event.total })))
         const reportBasemapError = () => { setFailed(true); setStatus('部分地图未能加载，请重试。') }
         const frame = attachMapFrame(L, map, metadata, controller.signal, {openCorners:mapPlus})
         map.options.worldBounds = frame.bounds
@@ -205,7 +238,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
           const basemap = originalResolution
             ? { ...metadata, geographicTiles: { ...metadata.geographicTiles, detail: undefined } }
             : metadata
-          terrainLayers = attachMapPlusLayers(L, map, bounds, basemap, settings.current.layers, controller.signal, () => { setStatus(''); setFailed(false) }, reportBasemapError, settings.current.basemapStyle, row => {
+          terrainLayers = attachMapPlusLayers(L, map, bounds, basemap, settings.current.layers, controller.signal, () => { setStatus(''); setFailed(false); setBoot(v => ({ ...v, basemap: true })) }, reportBasemapError, settings.current.basemapStyle, row => {
             rememberView()
             viewer.current?.points?.clear(); viewer.current?.territories?.clear()
             openDetail(row)
@@ -214,7 +247,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
           })
         } else if (mapPlus) {
           L.imageOverlay(metadata.compositeImageUrl || metadata.imageUrl, bounds, { pane: 'tilePane', className: 'mapplus-basemap' })
-            .on('load', () => setStatus(''))
+            .on('load', () => { setStatus(''); setBoot(v => ({ ...v, basemap: true })) })
             .on('error', reportBasemapError)
             .addTo(map)
           // Keep the vector source, but display its lossless high-resolution cache:
@@ -254,6 +287,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
           })
           layer.on('load', () => {
             if (failedTiles.size === 0) { setFailed(false); setStatus('') }
+            setBoot(v => ({ ...v, basemap: true }))
           })
           layer.on('tileerror', ({ coords }) => {
             if (coords) failedTiles.add(`${coords.z}:${coords.x}:${coords.y}`)
@@ -345,38 +379,42 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
           setMarkerRows(rows)
         }
         async function openPoints() {
-          const rows = await markerRequest
-          if (controller.signal.aborted) return
-          installPoints(rows)
-          const loadLandmarks = terrainLayers?.configureLandmarks
-            ? async () => resolveWonders(await placementEntries(WONDER_KEY))
-            : null
-          if (mapPlus) {
-            if (loadLandmarks) {
-              currentLandmarks = await loadLandmarks()
-              if (controller.signal.aborted) return
-              terrainLayers.configureLandmarks(currentLandmarks)
+          try {
+            const rows = await markerRequest
+            if (controller.signal.aborted) return
+            installPoints(rows)
+            const loadLandmarks = terrainLayers?.configureLandmarks
+              ? async () => resolveWonders(await placementEntries(WONDER_KEY))
+              : null
+            if (mapPlus) {
+              if (loadLandmarks) {
+                currentLandmarks = await loadLandmarks()
+                if (controller.signal.aborted) return
+                terrainLayers.configureLandmarks(currentLandmarks)
+              }
+              let revision = 0
+              watchMigratedResources(controller.signal, async () => {
+                const version = ++revision
+                try {
+                  const [nextRows, nextLabels, nextLandmarks] = await Promise.all([migratedMarkers(controller.signal), migratedLabels(metadata, controller.signal), loadLandmarks?.()])
+                  if (controller.signal.aborted || version !== revision) return
+                  installPoints(nextRows); installLabels(nextLabels)
+                  if (nextLandmarks) {
+                    currentLandmarks = nextLandmarks
+                    terrainLayers.configureLandmarks(currentLandmarks)
+                  }
+                } catch (error) { if (!controller.signal.aborted) setMarkerError(error.message) }
+              })
             }
-            let revision = 0
-            watchMigratedResources(controller.signal, async () => {
-              const version = ++revision
-              try {
-                const [nextRows, nextLabels, nextLandmarks] = await Promise.all([migratedMarkers(controller.signal), migratedLabels(metadata, controller.signal), loadLandmarks?.()])
-                if (controller.signal.aborted || version !== revision) return
-                installPoints(nextRows); installLabels(nextLabels)
-                if (nextLandmarks) {
-                  currentLandmarks = nextLandmarks
-                  terrainLayers.configureLandmarks(currentLandmarks)
-                }
-              } catch (error) { if (!controller.signal.aborted) setMarkerError(error.message) }
-            })
-          }
-          const remembered = settings.current.selection
-          if (remembered?.kind === 'point') {
-            const landmark = mapPlus && currentLandmarks.find(row => row.position && row.id === remembered.id)
-            if (landmark) openDetail(landmark)
-            else if (points.markers.has(remembered.id)) points.select(remembered.id, { navigate: false })
-            else { settings.current.selection = null; if (incoming) setNotice('链接中的地点已不存在，仍可浏览分享时的视野。') }
+            const remembered = settings.current.selection
+            if (remembered?.kind === 'point') {
+              const landmark = mapPlus && currentLandmarks.find(row => row.position && row.id === remembered.id)
+              if (landmark) openDetail(landmark)
+              else if (points.markers.has(remembered.id)) points.select(remembered.id, { navigate: false })
+              else { settings.current.selection = null; if (incoming) setNotice('链接中的地点已不存在，仍可浏览分享时的视野。') }
+            }
+          } finally {
+            if (!controller.signal.aborted) setBoot(v => ({ ...v, points: true }))
           }
         }
         map.on('click', () => { closeMarker(); setSearchOpen(false) })
@@ -418,10 +456,12 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
               else { settings.current.selection = null; if (incoming) setNotice('链接中的区域已不存在，仍可浏览分享时的视野。') }
             }
             updatingSelection = false
+            setBoot(v => ({ ...v, territories: true }))
           })().catch(error => {
             if (controller.signal.aborted || revision !== regionRevision) return
             regionTask = null
             setMarkerError(error.message)
+            setBoot(v => ({ ...v, territories: true }))
           })
           return regionTask
         }
@@ -463,6 +503,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   }, [attempt, openDetail, closeMarker, rememberView, incoming, mapPlus, preferencesKey])
 
   function retry() {
+    setBoot({ loaded: 0, total: 1, basemap: false, territories: false, points: false })
     clearTimeout(closeTimer.current)
     setFailed(false); setMarkerError(''); setActiveMarker(null); setClosing(false)
     setMarkerRows([]); setRegionRows([]); setStatus(`正在展开${title}…`); setAttempt(value => value + 1)
@@ -539,6 +580,15 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
         map.stop()
         map.setZoom(map.getZoom() + direction * .5, { animate: !matchMedia('(prefers-reduced-motion: reduce)').matches })
       }} />
+      {!failed && loading.phase !== 'done' && (
+        <div className="mapplus-loading" data-phase={loading.phase} role="status" aria-live="polite">
+          <div className="mapplus-loading__content">
+            <span>{title}</span>
+            <progress max={100} value={loading.progress} />
+            <small>{!boot.basemap ? '正在绘制海陆底图…' : !boot.territories ? '正在展开疆域政区…' : '正在校准地点坐标…'} {loading.progress}%</small>
+          </div>
+        </div>
+      )}
     </main>
   )
 }
