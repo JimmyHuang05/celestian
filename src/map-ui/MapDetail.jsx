@@ -47,7 +47,7 @@ function SceneImage({ scene }) {
 function CountryFactionCrest({ faction }) {
   const label = faction?.name || DEFAULT_FACTION_LABEL
   return <div
-    className={`map-country-faction${faction ? '' : ' map-country-faction--neutral'}`}
+    className={`map-country-faction${faction ? '' : ' map-country-faction--neutral'}${faction?.emblem ? ' map-country-faction--emblem' : ''}`}
     style={faction?.color ? { '--faction-accent': faction.color } : undefined}
     aria-label={`阵营归属：${label}`}
   >

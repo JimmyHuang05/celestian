@@ -159,9 +159,10 @@
 .map-country-faction__rule {width:28px;height:1px;background:#c9ac7b38}
 .map-country-faction__crest {position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--faction-accent) 45%,transparent);background:color-mix(in srgb,var(--faction-accent) 12%,transparent)}
 .map-country-faction--neutral .map-country-faction__crest {border-color:#c9ac7b45;background:#0e151b80}
+.map-country-faction--emblem .map-country-faction__crest {background:transparent}
 .map-country-faction__orbit {position:absolute;inset:-5px;border-radius:50%;border:1px dashed #c9ac7b35;pointer-events:none}
 .map-country-faction__svg {display:block;width:30px;height:30px}
-.map-country-faction__img {display:block;width:32px;height:32px;object-fit:contain}
+.map-country-faction__img {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;width:53px;height:53px;max-width:none;object-fit:contain;pointer-events:none}
 .map-country-faction__label {font-size:12px;letter-spacing:.18em;color:var(--faction-accent);line-height:1.2}
 .map-country-faction--neutral .map-country-faction__label {color:#9c9079}
 .map-marker-detail--country-plate h2.map-country-title {width:100%;font-size:24px;line-height:1.22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}

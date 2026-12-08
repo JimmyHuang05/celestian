@@ -19,18 +19,27 @@ export const FACTIONS = Object.freeze({
   'orania-empire': {
     id: 'orania-empire',
     name: '帝国联邦',
+    emblem: '/factions/orania-empire-crest.webp',
   },
   'hispernia-covenant': {
     id: 'hispernia-covenant',
     name: '查士赫里忒圣约',
+    emblem: '/factions/hispernia-covenant-crest.webp',
   },
   'peoples-liberation-front': {
     id: 'peoples-liberation-front',
     name: '工团国际',
+    emblem: '/factions/peoples-liberation-front-crest.webp',
   },
   'kalisande-pact': {
     id: 'kalisande-pact',
-    name: '喀琉珊德关税同盟',
+    name: '阿尔蒂库里翁同盟',
+    emblem: '/factions/kalisande-pact-crest.webp',
+  },
+  'hohen-vishch-alliance': {
+    id: 'hohen-vishch-alliance',
+    name: '霍恩河-维什支海同盟',
+    emblem: '/factions/hohen-vishch-alliance-crest.webp',
   },
 })
 
@@ -82,6 +91,28 @@ export const COUNTRY_FACTIONS = Object.freeze({
   'custom-west-illyria': 'kalisande-pact',
   'custom-region-58112': 'kalisande-pact',
   'custom-region-34879': 'kalisande-pact',
+  '全维洛戈里亚帝国': 'hohen-vishch-alliance',
+  '维洛戈里亚帝国': 'hohen-vishch-alliance',
+  '沃龙佐边疆区': 'hohen-vishch-alliance',
+  '霍亨泰因君主国': 'hohen-vishch-alliance',
+  '神圣的霍亨泰因君主国': 'hohen-vishch-alliance',
+  '霍亨泰因帝国': 'hohen-vishch-alliance',
+  '神圣的霍亨泰因帝国': 'hohen-vishch-alliance',
+  'custom-hohentein': 'hohen-vishch-alliance',
+  '波摩拉帝国专员辖区': 'hohen-vishch-alliance',
+  '利希玛帝国专员辖区': 'hohen-vishch-alliance',
+  '扎雷亚帝国专员辖区': 'hohen-vishch-alliance',
+  '格吕纳帝国专员辖区': 'hohen-vishch-alliance',
+  '布雷加帝国专员辖区': 'hohen-vishch-alliance',
+  '林德河谷帝国专员辖区': 'hohen-vishch-alliance',
+  '新法尔肯施塔特保护领': 'hohen-vishch-alliance',
+  '木罗尼军政管区': 'hohen-vishch-alliance',
+  'custom-region-60414': 'hohen-vishch-alliance',
+  'custom-region-64473': 'hohen-vishch-alliance',
+  'custom-region-61881': 'hohen-vishch-alliance',
+  'custom-region-63066': 'hohen-vishch-alliance',
+  '科尔基亚王国': 'hohen-vishch-alliance',
+  '乌拉图王国': 'hohen-vishch-alliance',
 })
 
 // Legacy /map and /mapplus use different region vocabularies. A few keys only
@@ -149,6 +180,7 @@ const MAPPLUS_ONLY_KEYS = new Set([
   '格吕纳帝国专员辖区',
   '布雷加帝国专员辖区',
   '林德河谷帝国专员辖区',
+  '新法尔肯施塔特保护领',
   '木罗尼军政管区',
   'custom-region-60414',
   'custom-region-64473',
