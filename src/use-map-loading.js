@@ -6,13 +6,15 @@ export function useMapLoading(enabled, ready, actual, attempt) {
   const [display, setDisplay] = useState({ progress: 0, phase: 'loading' })
   useEffect(() => {
     if (!enabled) return
-    let frame, previous, value = 0, heldAt = null, completedAt = null
+    let frame, previous, start = null, value = 0, heldAt = null, completedAt = null
     setDisplay({ progress: 0, phase: 'loading' })
     function tick(now) {
+      start ??= now
       const delta = Math.min(50, now - (previous ?? now))
       previous = now
       const { ready, actual } = input.current
-      const target = ready ? 95 : Math.min(95, actual * .95)
+      const floor = Math.min(14, (now - start) / 110)
+      const target = ready ? 95 : Math.max(floor, Math.min(95, actual * 95))
       if (value < target && value < 95) {
         value = Math.min(target, value + Math.max(8, (target - value) * 4) * delta / 1000)
       }

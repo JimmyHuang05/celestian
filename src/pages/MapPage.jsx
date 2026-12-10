@@ -67,11 +67,12 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   const settings = useRef(initial)
   const [status, setStatus] = useState(`正在展开${title}…`)
   const [failed, setFailed] = useState(false)
-  const [boot, setBoot] = useState({ loaded: 0, total: 1, basemap: false, territories: false, points: false })
+  const [boot, setBoot] = useState({ loaded: 0, total: 1, overview: false, basemap: false, territories: false, points: false })
   const [attempt, setAttempt] = useState(0)
   const bootActual =
-    (boot.basemap ? 0.45 : Math.min(1, boot.loaded / Math.max(1, boot.total)) * 0.45) +
-    (boot.territories ? 0.35 : 0) +
+    (boot.overview ? 0.18 : 0) +
+    (boot.basemap ? 0.32 : Math.min(1, boot.loaded / Math.max(1, boot.total)) * 0.32) +
+    (boot.territories ? 0.3 : 0) +
     (boot.points ? 0.2 : 0)
   const bootReady = boot.basemap && boot.territories && boot.points
   const loading = useMapLoading(!failed, bootReady, bootActual, attempt)
@@ -210,6 +211,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
         map.fitBounds(bounds, { animate: false })
         map.on('mapplusloadprogress', event => setBoot(value => ({ ...value, loaded: event.loaded, total: event.total })))
         map.on('mapplusoverviewready', () => {
+          if (!controller.signal.aborted) setBoot(v => v.overview ? v : { ...v, overview: true })
           if (overviewFallbackTimer || controller.signal.aborted) return
           overviewFallbackTimer = setTimeout(() => {
             if (!controller.signal.aborted) setBoot(v => v.basemap ? v : { ...v, basemap: true })
@@ -511,7 +513,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   }, [attempt, openDetail, closeMarker, rememberView, incoming, mapPlus, preferencesKey])
 
   function retry() {
-    setBoot({ loaded: 0, total: 1, basemap: false, territories: false, points: false })
+    setBoot({ loaded: 0, total: 1, overview: false, basemap: false, territories: false, points: false })
     clearTimeout(closeTimer.current)
     setFailed(false); setMarkerError(''); setActiveMarker(null); setClosing(false)
     setMarkerRows([]); setRegionRows([]); setStatus(`正在展开${title}…`); setAttempt(value => value + 1)

@@ -6,7 +6,8 @@ import supabaseClient from '../lib/supabaseClient'
 import StarAtlas from '../components/encyclopedia/StarAtlas.jsx'
 import CharacterNightfall from '../components/encyclopedia/CharacterNightfall.jsx'
 import AtlasMusicControl from '../components/AtlasMusicControl.jsx'
-import StandardDetail from '../components/encyclopedia/StandardDetail.jsx'
+const StandardDetail = lazy(() => import('../components/encyclopedia/StandardDetail.jsx'))
+const preloadMapPage = () => import('./MapPage.jsx')
 import '../page-actions.css'
 import './encyclopedia.css'
 import VersionBadge from '../components/VersionBadge.jsx'
@@ -66,6 +67,27 @@ function EncyclopediaPage({ onArrivalReady, renderMap }) {
   const atlas = useRef(null)
   const restoreAtlasFocus = useRef(null)
   const [characterPhase, setCharacterPhase] = useState('home')
+  const [wipNotice, setWipNotice] = useState('')
+  const wipTimer = useRef(null)
+  useEffect(() => () => clearTimeout(wipTimer.current), [])
+
+  const showWipNotice = useCallback((node, event) => {
+    const target = event?.currentTarget
+    if (target?.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      target.animate(
+        [
+          { filter: 'brightness(1) drop-shadow(0 0 0 rgba(212,181,142,0))' },
+          { filter: 'brightness(1.45) drop-shadow(0 0 14px rgba(212,181,142,0.75))' },
+          { filter: 'brightness(1) drop-shadow(0 0 0 rgba(212,181,142,0))' },
+        ],
+        { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      )
+    }
+    const label = node?.subtitle || node?.title || '该栏目'
+    setWipNotice(`「${label}」正在编纂中，暂未开放浏览。`)
+    clearTimeout(wipTimer.current)
+    wipTimer.current = setTimeout(() => setWipNotice(''), 2800)
+  }, [])
 
   const hasEverHadEntryId = useRef(false)
 
@@ -78,6 +100,7 @@ function EncyclopediaPage({ onArrivalReady, renderMap }) {
     const warmHomeLinks = () => {
       warmMapPlus()
       loadAeonPortal().catch(() => {})
+      preloadMapPage().catch(() => {})
     }
     if (!window.requestIdleCallback) {
       const timer = setTimeout(warmHomeLinks, 1000)
@@ -131,22 +154,17 @@ function EncyclopediaPage({ onArrivalReady, renderMap }) {
 
   useEffect(() => {
     if (nodeFromUrl) {
-      if (nodeFromUrl.id === 'factions') {
-        navigate('/encyclopedia', { replace: true })
-        const target = pageUrl('factions') + (entryId ? `?id=${encodeURIComponent(entryId)}` : '')
-        setTimeout(() => openMusicPage(target), 0)
-        return;
-      }
       if (nodeFromUrl.id === 'characters') {
         navigate('/encyclopedia', { replace: true })
         setTimeout(() => nightfall.current?.enter(entryId || undefined), 0)
         return
       }
-      setActiveNode(nodeFromUrl)
+      navigate('/encyclopedia', { replace: true })
+      showWipNotice(nodeFromUrl)
     } else {
       setActiveNode(null)
     }
-  }, [nodeId])
+  }, [nodeId, navigate, showWipNotice])
 
   const openDetail = useCallback((node, event) => {
     if (node.destination) {
@@ -154,76 +172,13 @@ function EncyclopediaPage({ onArrivalReady, renderMap }) {
       navigate(node.destination, { state: { fromAtlasGallery: true } })
       return
     }
-    if (node.id === 'factions') {
-      openMusicPage(pageUrl('factions'));
-      return;
-    }
     if (node.id === 'characters') {
       if (nightfall.current) nightfall.current.enter()
       else openCharacterProfile('/character-profile.html')
       return
     }
-    if (isTransitioning) return
-    if (node.id === 'aeons') {
-      restoreAtlasFocus.current = 'aeons'
-      navigate('/encyclopedia/aeons', { state: { fromAtlas: true } })
-      return
-    }
-    setIsTransitioning(true)
-
-    const bgColor = bgColors[node.id] || '#f9fafb'
-
-    let cx = window.innerWidth / 2
-    let cy = window.innerHeight / 2
-    if (event && event.currentTarget) {
-      const rect = event.currentTarget.getBoundingClientRect()
-      cx = rect.left + rect.width / 2
-      cy = rect.top + rect.height / 2
-    }
-
-    let targetW = 1024, targetH = window.innerHeight * 0.75, targetRadius = '1rem'
-    if (isMobile || node.id === 'gallery') { targetW = window.innerWidth; targetH = window.innerHeight; targetRadius = '0' }
-    else if (window.innerWidth >= 768 && window.innerWidth * 0.8333 < 1024) targetW = window.innerWidth * 0.8333
-
-    setPanelStyle({
-      position: 'fixed',
-      pointerEvents: 'none',
-      zIndex: 200,
-      left: cx + 'px',
-      top: cy + 'px',
-      width: '10px',
-      height: '10px',
-      borderRadius: '50%',
-      opacity: 1,
-      transform: 'translate(-50%, -50%)',
-      transition: 'none',
-      backgroundColor: bgColor,
-    })
-
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        setPanelStyle({
-          position: 'fixed',
-          pointerEvents: 'none',
-          zIndex: 200,
-          left: '50%',
-          top: '50%',
-          width: targetW + 'px',
-          height: targetH + 'px',
-          borderRadius: targetRadius,
-          opacity: 1,
-          transform: 'translate(-50%, -50%)',
-          transition: 'width 0.5s cubic-bezier(0.4, 0, 0.2, 1), height 0.5s cubic-bezier(0.4, 0, 0.2, 1), left 0.5s cubic-bezier(0.4, 0, 0.2, 1), top 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
-          backgroundColor: bgColor,
-        })
-
-        setTimeout(() => {
-          setIsTransitioning(false)
-          navigate(`/encyclopedia/${node.id}`)
-        }, 500)
-      })
-    })
-  }, [isMobile, isTransitioning, navigate])
+    showWipNotice(node, event)
+  }, [navigate, showWipNotice])
 
   const closeDetail = useCallback(() => {
     if (isTransitioning) return
@@ -261,10 +216,15 @@ function EncyclopediaPage({ onArrivalReady, renderMap }) {
         onContextMenu={(e) => e.preventDefault()}
       >
         <div inert={Boolean(arrival.phase)} className="encyclopedia-arrival-content absolute inset-0 z-10">
-          <StarAtlas nodes={nodes} onHoverNode={playHoverSfx} onClickNode={openDetail} active={!covered && !arrival.phase && characterPhase === 'home'} />
+          <StarAtlas nodes={nodes} onHoverNode={node => { playHoverSfx(node); if (node?.id === 'gallery') preloadMapPage().catch(() => {}) }} onClickNode={openDetail} active={!covered && !arrival.phase && characterPhase === 'home'} />
           <AtlasMusicControl showPlayer={false} />
           <button className="page-action page-action--close atlas-refresh-control" type="button" onClick={() => window.location.reload()} aria-label="刷新主页" title="刷新主页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M19.4 12a7.5 7.5 0 1 0-1.8 5.4M20 12l-2.7-4.3" /></svg></button>
           <div className="star-atlas-version"><VersionBadge position="bottom-right" /></div>
+          {wipNotice && (
+            <div key={wipNotice} className="atlas-wip-notice" role="status" aria-live="polite">
+              <span>{wipNotice}</span>
+            </div>
+          )}
         </div>
 
       </div>
@@ -281,8 +241,10 @@ function EncyclopediaPage({ onArrivalReady, renderMap }) {
         </Suspense>
       ) : nodeId && activeNode?.id === nodeId && (
         <div className={`fixed inset-0 z-[201] transition-opacity duration-200 ${isClosing ? 'opacity-0' : 'opacity-100'}`} style={{ fontFamily: "var(--font-body)" }}>
-          <StandardDetail node={activeNode} isMobile={isMobile} onClose={closeDetail}
-            supabaseClient={supabaseClient} entryId={entryId} onEntryChange={onEntryChange} />
+          <Suspense fallback={null}>
+            <StandardDetail node={activeNode} isMobile={isMobile} onClose={closeDetail}
+              supabaseClient={supabaseClient} entryId={entryId} onEntryChange={onEntryChange} />
+          </Suspense>
         </div>
       )}
     </div>

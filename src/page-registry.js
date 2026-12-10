@@ -4,8 +4,8 @@ import { MAPPLUS_WONDERS_ENABLED } from './map-landmarks.js'
 export const pages = [
   { id: 'home', title: '百科全书', path: '/', music: 'encyclopedia', kind: 'react' },
   { id: 'encyclopedia', title: '百科全书', path: '/encyclopedia', descendants: true, music: 'encyclopedia', kind: 'react' },
-  { id: 'map', title: '世界地图', path: '/map', kind: 'react', music: 'home' },
-  { id: 'mapplus', title: '新世界地图', path: '/mapplus', kind: 'react', music: 'home' },
+  { id: 'map', title: '世界地图', path: '/map', kind: 'react', music: 'world-map' },
+  { id: 'mapplus', title: '新世界地图', path: '/mapplus', kind: 'react', music: 'world-map' },
   { id: 'mapplus-copy', title: '海陆图志 · 文案室', path: '/mapplus/copy', kind: 'react', music: 'home' },
   { id: 'mapplus-migrate', title: MAPPLUS_WONDERS_ENABLED ? '地图迁移 · 地点 / 文字 / 奇观' : '地图迁移 · 地点 / 文字', path: '/mapplus/migrate', kind: 'react', music: 'home' },
   { id: 'mapplus-water', title: '水系编辑', path: '/mapplus/water', kind: 'react', music: 'home' },
