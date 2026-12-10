@@ -76,8 +76,8 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   const bootReady = boot.basemap && boot.territories && boot.points
   const loading = useMapLoading(!failed, bootReady, bootActual, attempt)
   useEffect(() => {
-    if (bootReady || failed) onPresentationReady?.(true)
-  }, [bootReady, failed, onPresentationReady])
+    onPresentationReady?.(true)
+  }, [onPresentationReady])
   useEffect(() => {
     if (!bootReady) return
     let active = true
@@ -86,6 +86,8 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
       ...Object.keys(COUNTRY_FLAGS).map(id => countryFlagUrl({ region_id: id })).filter(Boolean),
     ])]
     void loadMapDetail()
+    const conn = navigator.connection
+    if (conn?.saveData || ['slow-2g', '2g'].includes(conn?.effectiveType)) return
     const timer = setTimeout(() => {
       let index = 0
       const pump = () => {
@@ -179,8 +181,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
 
   useEffect(() => {
     const controller = new AbortController()
-    let map, observer
-    if (mapPlus) void loadMapDetail().catch(() => {})
+    let map, observer, overviewFallbackTimer
     const markerRequest = mapPlus ? migratedMarkers(controller.signal).catch(error => { if (!controller.signal.aborted) setMarkerError(error.message); return [] }) : fetch(`${MAP_ROOT}/markers.json`, { signal: controller.signal })
       .then(response => { if (!response.ok) throw new Error('地点数据暂时无法加载'); return response.json() })
       .then(payload => { if (!Array.isArray(payload.data)) throw new Error('地点数据格式无效'); return payload.data })
@@ -208,6 +209,12 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
         })
         map.fitBounds(bounds, { animate: false })
         map.on('mapplusloadprogress', event => setBoot(value => ({ ...value, loaded: event.loaded, total: event.total })))
+        map.on('mapplusoverviewready', () => {
+          if (overviewFallbackTimer || controller.signal.aborted) return
+          overviewFallbackTimer = setTimeout(() => {
+            if (!controller.signal.aborted) setBoot(v => v.basemap ? v : { ...v, basemap: true })
+          }, 3500)
+        })
         const reportBasemapError = () => { setFailed(true); setStatus('部分地图未能加载，请重试。') }
         const frame = attachMapFrame(L, map, metadata, controller.signal, {openCorners:mapPlus})
         map.options.worldBounds = frame.bounds
@@ -493,6 +500,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
         viewer.current.pollution?.destroy()
         viewer.current.labelDisplay?.destroy()
       }
+      clearTimeout(overviewFallbackTimer)
       controller.abort()
       observer?.disconnect()
       map?.off()

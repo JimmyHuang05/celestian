@@ -1,9 +1,9 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
-import MapPage from './pages/MapPage.jsx'
 import MapPlusWorkbench from './pages/MapPlusWorkbench.jsx'
 import { MAPPLUS_WONDERS_ENABLED } from './map-landmarks.js'
-import { lazy, Suspense } from 'react'
+const MapPage = lazy(() => import('./pages/MapPage.jsx'))
 const EncyclopediaPage = lazy(() => import('./pages/EncyclopediaPage.jsx'))
 const MapMigrationPage = lazy(() => import('./pages/MapMigrationPage.jsx'))
 const MapPainterPage = lazy(() => import('./pages/MapPainterPage.jsx'))
@@ -20,7 +20,7 @@ export default function App() {
   const map = location.state?.fromAtlasGallery
     ? <ErrorBoundary><Suspense fallback={null}><EncyclopediaPage renderMap={(close, ready) =>
       <MapPage mapPlus onClose={close} onPresentationReady={ready} />} /></Suspense></ErrorBoundary>
-    : <ErrorBoundary><MapPage key="mapplus" mapPlus /></ErrorBoundary>
+    : <ErrorBoundary><Suspense fallback={null}><MapPage key="mapplus" mapPlus /></Suspense></ErrorBoundary>
   return (
     <Routes>
       {/* 正式内容页 */}
@@ -28,7 +28,7 @@ export default function App() {
       <Route path="/encyclopedia" element={encyclopedia} />
       <Route path="/encyclopedia/gallery" element={<Navigate to="/map/" replace />} />
       <Route path="/encyclopedia/:nodeId" element={encyclopedia} />
-      <Route path="/map" element={<ErrorBoundary><MapPage /></ErrorBoundary>} />
+      <Route path="/map" element={<ErrorBoundary><Suspense fallback={null}><MapPage /></Suspense></ErrorBoundary>} />
       <Route path="/mapplus" element={map} />
 
       {/* 工具页规范路由：/studio/* （聚合门户 /studio/ 由 Nginx 直接服务 studio/index.html） */}

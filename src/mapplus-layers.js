@@ -213,7 +213,10 @@ export function attachMapPlusLayers(L, map, bounds, metadata, initial, signal, o
         const active = pyramidLayer?._tiles || {}
         for (const key of failedTiles) if (!active[key]) failedTiles.delete(key)
       }
-      pyramidLayer.on('tileloadstart', progress)
+      pyramidLayer.on('tileloadstart', ({ tile }) => {
+        if (tile) tile.fetchPriority = 'high'
+        progress()
+      })
       pyramidLayer.on('tileload', ({ coords }) => {
         if (coords) failedTiles.delete(pyramidLayer._tileCoordsToKey(coords))
         progress()
