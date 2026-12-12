@@ -1,5 +1,5 @@
 import {curvePoint} from './route-node-geometry.js'
-const englishNames={spice:'Spice and Iris Coastal Route',amber:'Amber Sea Feeder Route',victoria:'Victoria Intercontinental Route',colonial:'New World Grain and Timber Route',south:'Southern Colonies Supply Route'}
+const englishNames={spice:'Spice and Iris Coastal Route',amber:'Sereno Sea Feeder Route',victoria:'Victoria Intercontinental Route',colonial:'New World Grain and Timber Route',south:'Southern Colonies Supply Route'}
 
 // Labels use the map's 21600 x 10800 artboard. Split at seams and suppressed
 // shared segments, so lettering never jumps across the map or repeats a trunk.

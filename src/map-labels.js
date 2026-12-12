@@ -38,11 +38,14 @@ export function attachLabelDisplay(map, svg, index, metadata, options = {}) {
     refresh()
   }
   let mode = options.mode || 'auto'
+  let labelZoom
   function applyVisibility() {
     refreshFrame = 0
     if (destroyed) return
     const zoom = map.getZoom(), scale = 2 ** (zoom - metadata.maxZoom)
-    const visible = visibleLabels(rows.map(row => ({ ...row, box: row.bounds.map(n => n * scale), boxes: lineBounds.get(row.id)?.map(box => box.map(n => n * scale)) })), zoom, { mode, obstacles: options.obstacles?.() || [] })
+    const relativeZoom = options.labelZoom?.(zoom) ?? zoom
+    if (!options.labelZoom || labelZoom === undefined || Math.abs(labelZoom - relativeZoom) >= .05) labelZoom = relativeZoom
+    const visible = visibleLabels(rows.map(row => ({ ...row, box: row.bounds.map(n => n * scale), boxes: lineBounds.get(row.id)?.map(box => box.map(n => n * scale)) })), labelZoom, { mode, obstacles: options.obstacles?.() || [] })
     for (const [id, group] of elements) {
       const value = String(visible.has(id))
       if (group.dataset.visible !== value) group.dataset.visible = value

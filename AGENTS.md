@@ -54,6 +54,8 @@
 ## 4. 其它约定
 
 - 构建：`npm run build`（先跑 `fonts:check`）；MapPlus 素材生成需要 Python 3 + Pillow。
+- 本地普通 `/mapplus` 优先读取最近一次构建的烘焙瓦片和预编译政区。编辑后用 `/mapplus?liveDraft` 看实时政区草稿，重新构建可更新普通预览的快照。
 - 数据源/API 依赖线上 Supabase，仓库不含完整离线数据库。
 - 未采用的设计预览页与试稿素材只在本地保留，不入库、不进生产构建。
+- Windows 沙箱里跑 MapPro 浏览器回归时，使用 `scripts/check-mappro-cold.cjs` 的专用测试浏览器配置，每批只启动一次浏览器，每轮使用独立上下文。避免在循环中反复以全新配置启动 Chrome，曾因此触发 CodexSandboxOnline 锁定。上下文冷加载与进程冷启动需分别标注。
 - 势力映射集中在 `src/map-country-factions.js`；无映射国家在 MapDetail 显示中性星盘徽记。

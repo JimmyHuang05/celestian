@@ -12,7 +12,7 @@ export function dangerousPassage(routeId, [artX, artY]) {
     const x = artX * 2048 / 21600, y = artY * 1024 / 10800
     return x >= 75 && x <= 170 && y >= 358 && y <= 445
   }
-  // Western approach and west shore of Twincape Bay.
+  // Western approach and west shore of Waldenbucht.
   if (routeId === '5b9c51d2-11d1-450e-9659-9a487a99e3dc') {
     return artX * 2048 / 21600 < 480 && artY * 1024 / 10800 < 400
   }

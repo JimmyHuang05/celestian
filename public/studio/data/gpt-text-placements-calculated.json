@@ -91,8 +91,8 @@
   },
   {
     "id": "place-label-00196",
-    "text": "双岬湾",
-    "foreign": "Twincape",
+    "text": "瓦尔登湾",
+    "foreign": "Waldenbucht",
     "lat": 3497.6,
     "lng": 2506.5,
     "size": 12,
@@ -190,8 +190,8 @@
   },
   {
     "id": "place-label-00559",
-    "text": "琥珀海",
-    "foreign": "Mare d’Ambra",
+    "text": "塞雷诺海",
+    "foreign": "Mare Sereno",
     "lat": 3111.1,
     "lng": 2261.8,
     "size": 12,

@@ -22,8 +22,9 @@ function worldCamera(map) {
     return { x: point.x, y: point.y, scale: map.getZoomScale(targetZoom, zoom) }
   }
 
-  function sync(surface) {
-    surface.element.style.transform = surface.transform(frame)
+  function sync(surface, viewport) {
+    const transform = surface.transform(frame, viewport)
+    if (transform !== null) surface.element.style.transform = transform
   }
 
   function fly(surface) {
@@ -37,13 +38,19 @@ function worldCamera(map) {
     surface.animation.startTime = flight.time
   }
 
-  function reset() {
+  function reset(event) {
     const currentZoom = map.getZoom()
     frame = coordinates(map.project(origin, currentZoom).subtract(map.getPixelOrigin()), currentZoom)
     flight = null
+    let viewport
+    if (event?.atlasFlight) {
+      const pane = map._getMapPanePos(), size = map.getSize(), buffer = 48
+      viewport = { left: -pane.x - buffer, top: -pane.y - buffer, right: size.x - pane.x + buffer, bottom: size.y - pane.y + buffer }
+    }
     for (const surface of surfaces.values()) {
-      surface.animation?.cancel()
-      sync(surface)
+      if (event?.atlasFlight && surface.element.style.display === 'none') continue
+      if (surface.animation) { surface.animation.cancel(); surface.animation = null }
+      sync(surface, viewport)
     }
   }
 
@@ -134,7 +141,8 @@ export function anchorWorldMarker(map, marker, worldSize) {
   let binding
   let sizedElement
   const update = marker.update
-  marker.update = function () {
+  marker.update = function (event) {
+    if (event?.atlasFlight) return this
     update.call(this)
     binding?.sync()
     return this
@@ -156,9 +164,18 @@ export function anchorWorldMarker(map, marker, worldSize) {
         element.style.marginLeft='0';element.style.marginTop='0'
       })
     }
-    binding = camera.bind(element, ({ x, y, scale }) => {
-      const point = map.project(marker.getLatLng(), camera.zoom).subtract(camera.projectedOrigin)
-      return translate(x + point.x * scale, y + point.y * scale)+(worldSize?` scale(${scale})`:'')
+    let zoom, point, wasNearViewport = true
+    binding = camera.bind(element, ({ x, y, scale }, viewport) => {
+      if (zoom !== camera.zoom) {
+        zoom = camera.zoom
+        point = map.project(marker.getLatLng(), zoom).subtract(camera.projectedOrigin)
+      }
+      const left = x + point.x * scale, top = y + point.y * scale
+      const nearViewport = !viewport || worldSize ||
+        (left >= viewport.left && left <= viewport.right && top >= viewport.top && top <= viewport.bottom)
+      const skip = !nearViewport && !wasNearViewport
+      wasNearViewport = nearViewport
+      return skip ? null : translate(left, top) + (worldSize ? ` scale(${scale})` : '')
     })
   })
   marker.on('remove', () => {
@@ -181,6 +198,10 @@ export function stableImageOverlay(L, image, bounds, options) {
 // tile transitions otherwise start separately from the shared SVG camera.
 export function anchorWorldTileLayer(layer) {
   const bindings=new Map()
+  const resetView = layer._resetView
+  layer._resetView = function (event) {
+    if (!event?.atlasFlight) resetView.call(this, event)
+  }
   layer._setZoomTransform=function(level){
     if(bindings.has(level.el))return
     const map=this._map,camera=worldCamera(map)

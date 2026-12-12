@@ -136,7 +136,7 @@ def curves(p):
 
 families=[
  {'id':'spice','name':'香料与鸢尾花沿岸线','mode':'coastal','stops':['耶希尔港','阿克罗克雷姆','瓦尔蒙城','香佩安市','国王城','圣特尔莫','布鲁马港','灰岛港','奥伦河畔德拉文顿','维多利亚港']},
- {'id':'amber','name':'琥珀海分拨线','mode':'coastal','stops':['香佩安市','欧佩里亚','马里纳比安卡']},
+ {'id':'amber','name':'塞雷诺海分拨线','mode':'coastal','stops':['香佩安市','欧佩里亚','马里纳比安卡']},
  {'id':'victoria','name':'维多利亚洲际线','mode':'ocean','stops':['维多利亚港','摩尔茅斯','滨海艾恩德'],'returnLeg':['滨海艾恩德','摩尔茅斯']},
  {'id':'colonial','name':'新大陆粮材集运线','mode':'coastal','stops':['滨海艾恩德','哈伯里港','普雷斯科特']},
  {'id':'north','name':'北洋与东方接续线','mode':'coastal','stops':['莱文特里','北港','北岬要塞','伏棱','斯韦特洛加万']},

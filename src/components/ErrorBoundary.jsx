@@ -3,7 +3,7 @@ import { Component } from 'react'
 class ErrorBoundary extends Component {
   constructor(props) {
     super(props)
-    this.state = { hasError: false, error: null }
+    this.state = { hasError: import.meta.env.DEV && new URLSearchParams(window.location.search).has('previewErrorPage'), error: null }
   }
 
   static getDerivedStateFromError(error) {

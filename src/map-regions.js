@@ -176,6 +176,7 @@ export function attachRegions(L, map, svg, records, bounds, select, options = {}
   const legend = options.political ? configured.map(row => ({ name: row.group_id, color: '#8c7049' })) : countryLegend(configured)
   const colors = new Map(legend.map(item => [item.name, item.color]))
   const flags = options.political ? countryFlagHover(svg, outlineLayer, paint) : null
+  let deferSelectedFlag = false
   function paint(path) {
     const id = path.dataset.regionId, row = data.get(id)
     const specialVisible = settings.statuses && special.has(row?.status)
@@ -189,7 +190,7 @@ export function attachRegions(L, map, svg, records, bounds, select, options = {}
       const brush = svg.querySelector('[data-brush-overlay]')
       if (brush) brush.style.display = visible ? '' : 'none'
       const ink = '#8c7049'
-      const flagVisible = flags.show(path, row, visible)
+      const flagVisible = flags.show(path, row, visible && !(active && deferSelectedFlag))
       path.style.fill = flagVisible || !visible ? 'transparent' : active ? '#9c805873' : ink + '30'
       path.style.stroke = visible ? ink + 'B0' : 'transparent'
       path.style.strokeWidth = '1.05'
@@ -221,7 +222,13 @@ export function attachRegions(L, map, svg, records, bounds, select, options = {}
     const previous = hovered; hovered = null
     if (previous) paint(previous)
   }
-  function clear() { endHover(); selected.clear(); paths.forEach(paint) }
+  let detailFrame, pendingDetail
+  function cancelDetail() {
+    if (pendingDetail) map.off('moveend', pendingDetail)
+    pendingDetail = null
+    cancelAnimationFrame(detailFrame)
+  }
+  function clear() { cancelDetail(); deferSelectedFlag = false; endHover(); selected.clear(); paths.forEach(paint) }
   for (const path of paths) {
     const row = data.get(path.dataset.regionId)
     paint(path)
@@ -254,11 +261,13 @@ export function attachRegions(L, map, svg, records, bounds, select, options = {}
     }
     return result
   }
-  function focus(id, { all = false, remember = true } = {}) {
+  function focus(id, { all = false, preview = false, remember = true } = {}) {
     const row = data.get(id)
     if (!row || !byID.has(id)) return
     if (remember) options.beforeNavigate?.()
-    fitRegionBounds(map, extent(all ? groupPaths(row) : focusedPaths(row)))
+    const territory = extent(all ? groupPaths(row) : focusedPaths(row))
+    if (options.focusRegion) return options.focusRegion(territory, { all, preview })
+    else fitRegionBounds(map, territory)
   }
   function previewFor(targets) {
     const preview = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
@@ -298,26 +307,43 @@ export function attachRegions(L, map, svg, records, bounds, select, options = {}
     }
     return preview.outerHTML
   }
-  function activate(path, latlng, { navigate = true } = {}) {
+  function activate(path, latlng, { navigate = true, preview = false } = {}) {
     if (!path || !byID.has(path.dataset.regionId)) return
     const row = data.get(path.dataset.regionId)
     if (!row) return
     if (navigate) options.beforeNavigate?.()
     clear()
     const related = groupPaths(row), focused = focusedPaths(row), primary = resolveRegion(row, records)
+    deferSelectedFlag = Boolean(navigate && options.focusRegion)
     for (const sibling of related) selected.add(sibling.dataset.regionId)
     paths.forEach(paint)
     const national = primary.is_primary || (primary.is_sub_primary && primary.sub_group_id === '本土')
     // Assigned political regions already contain the country's complete current
     // geometry; legacy homeland/colony filters would discard that unified row.
     const previewPaths = options.political ? related : territoryPreviewRows(row, related.map(p => data.get(p.dataset.regionId))).map(r => byID.get(r.region_id))
-    select({ ...regionDetails(row, records), isRegion: true, sourceRegionId: row.region_id,
-      preview: previewFor(previewPaths), focusLabel: row.mergedEmpire ? '帝国版图' : national ? '主要领土' : '此区域',
-      previewStatuses: options.political ? [] : [...new Set(previewPaths.map(p => data.get(p.dataset.regionId)).filter(r => special.has(r?.status)).map(statusLabel))],
-      hasWholeTerritory: related.length > focused.length })
+    const showDetail = () => {
+      if (deferSelectedFlag) {
+        deferSelectedFlag = false
+        related.forEach(paint)
+      }
+      select({ ...regionDetails(row, records), isRegion: true, sourceRegionId: row.region_id,
+        preview: previewFor(previewPaths), focusLabel: row.mergedEmpire ? '帝国版图' : national ? '主要领土' : '此区域',
+        previewStatuses: options.political ? [] : [...new Set(previewPaths.map(p => data.get(p.dataset.regionId)).filter(r => special.has(r?.status)).map(statusLabel))],
+        hasWholeTerritory: related.length > focused.length })
+    }
+    if (navigate && options.focusRegion && focus(row.region_id, { preview, remember: false })) {
+      pendingDetail = () => {
+        pendingDetail = null
+        detailFrame = requestAnimationFrame(showDetail)
+      }
+      map.once('moveend', pendingDetail)
+      return
+    }
+    showDetail()
+    if (options.focusRegion) return
     if (navigate) {
-      if (latlng && !row.mergedEmpire) focusMap(map, latlng)
-      else focus(row.region_id, { remember: false })
+      if (latlng && !options.focusRegion && !row.mergedEmpire) focusMap(map, latlng)
+      else focus(row.region_id, { preview, remember: false })
     }
   }
   svg.addEventListener('click', event => {
@@ -340,7 +366,7 @@ export function attachRegions(L, map, svg, records, bounds, select, options = {}
     layer, legend, clear, focus,
     select: (id, value) => { const path = byID.get(id); if (path) activate(path, null, value) },
     configure(value) { settings = { ...settings, ...value }; paths.forEach(paint) },
-    destroy() { endHover(); map.off('movestart zoomstart', endHover); removeCoastDisplay(); layer.remove() },
+    destroy() { cancelDetail(); endHover(); map.off('movestart zoomstart', endHover); removeCoastDisplay(); layer.remove() },
     count: configured.length,
   }
 }

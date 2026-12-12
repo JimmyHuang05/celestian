@@ -561,12 +561,12 @@
       ]
     },
     "place-label-00196": {
-      "size": 12,
+      "size": 9.5,
       "position": [
-        -335.2513296023598,
+        -342.2513296023598,
         475.2996449207026
       ],
-      "foreignTitle": "Twincape Bay",
+      "foreignTitle": "Waldenbucht",
       "updatedAt": 1794541106045
     },
     "place-label-00455": {
@@ -662,13 +662,13 @@
       "updatedAt": 1794537474918
     },
     "place-label-00559": {
-      "size": 12,
+      "size": 9.5,
       "position": [
-        -411.34470317564757,
+        -408.34470317564757,
         428.8978141211522
       ],
       "updatedAt": 1794541106045,
-      "foreignTitle": "Amber Sea"
+      "foreignTitle": "Mare Sereno"
     },
     "place-label-00565": {
       "size": 10,

@@ -1,3 +1,5 @@
+import { atlasGrainOpacity, createAtlasGrain, createAtlasRandom } from '../../atlas-grain.js'
+
 // Canvas composition approved in the local star-atlas preview.
 // The React host owns routes and live counts; this module owns drawing and motion.
 const paintedEyes = new WeakMap()
@@ -29,10 +31,9 @@ const records=[
 ];
 let theme='day',selected='aeons',hovered=null,lunar=12,playing=!reduced.matches,time=0,w=1000,h=625,dpr=1,points={},frame=0,last=0,visible=true,lookX=0,lookY=0,targetX=0,targetY=0;
 const TAU=Math.PI*2,PI=Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t;
-const config={blue:'#213992',grain:.38};
-let seed=170031;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-const noise=document.createElement('canvas');noise.width=1000;noise.height=850;const nc=noise.getContext('2d'),nd=nc.createImageData(1000,850);
-for(let i=0;i<nd.data.length;i+=4){const b=rand()<.53?0:255;nd.data[i]=nd.data[i+1]=nd.data[i+2]=b;nd.data[i+3]=Math.pow(rand(),2)*37;}nc.putImageData(nd,0,0);
+const config={blue:'#213992'};
+const rand=createAtlasRandom();
+const noise=createAtlasGrain(rand);
 const stars=Array.from({length:360},()=>({x:rand(),y:rand(),r:.2+rand()*.65,a:.1+rand()*.7,t:rand()*TAU}));
 const specks=Array.from({length:9500},()=>({x:rand(),y:rand(),a:rand(),s:.35+rand()*.9}));
 const base=document.createElement('canvas'),bctx=base.getContext('2d');let c=ctx;
@@ -67,7 +68,7 @@ function buildBase(){
   line([w*.09,h*.71],[w*.43,h*.27],'#24438f14',.5);
   diamond(w*.09,h*.71,3,gold);diamond(w*.40,h*.24,3,gold);
  }
- c.save();c.globalAlpha=.34;c.drawImage(noise,0,0,w,h);c.restore();
+ c.save();c.globalAlpha=atlasGrainOpacity;c.drawImage(noise,0,0,w,h);c.restore();
  for(const s of stars){const upper=s.y<.16;c.globalAlpha=s.a*(upper?.65:.25);circle(s.x*w,s.y*h,s.r,upper?'#f2e5c5':blue);}
  c.globalAlpha=1;c=ctx;
 }

@@ -2,7 +2,8 @@ import { defineConfig } from 'vite'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import { execSync } from 'child_process'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import oldPreview from './scripts/old-preview.js'
 import devNavigation from './scripts/dev-navigation.js'
@@ -17,6 +18,53 @@ import parcelDraft from './scripts/parcel-draft.js'
 import sharedMapPaint from './scripts/shared-map-paint.js'
 import retiredEditor from './scripts/retired-editor.js'
 import mapPlusRelease from './scripts/mapplus-release.js'
+
+function mapProAssets() {
+  function serve(server, directory) {
+    const cache = new Map()
+    server.middlewares.use((req, res, next) => {
+      const pathname = req.url?.split('?')[0]
+      if (/^\/mappro\/(?:tiles\/[0-9a-f]+\/1024\/\d+\/\d+|politics\/flags\/[a-z0-9-]+-[a-f0-9]{16})\.webp$/.test(pathname)
+        && existsSync(resolve(directory, `.${pathname}`))) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+      }
+      if (!/^\/mappro\/(?:politics\/(?:regions|reports)|cities\/(?:index|details-[0-3]-[0-1]))\.json$/.test(pathname)
+        || !['GET', 'HEAD'].includes(req.method)) return next()
+      res.setHeader('Vary', 'Accept-Encoding')
+      const acceptsGzip = (req.headers['accept-encoding'] || '').split(',').some(encoding => {
+        const [name, ...params] = encoding.trim().split(';')
+        return name.trim().toLowerCase() === 'gzip' && !params.some(param => /^\s*q\s*=\s*0(?:\.0*)?\s*$/i.test(param))
+      })
+      if (!acceptsGzip) return next()
+
+      const snapshot = resolve(directory, `.${pathname}`)
+      const stat = statSync(snapshot, { throwIfNoEntry: false })
+      if (!stat?.isFile()) return next()
+      const etag = `W/"mappro-${stat.size}-${stat.mtimeMs}"`
+      if (cache.get(pathname)?.etag !== etag) cache.set(pathname, { etag, body: gzipSync(readFileSync(snapshot), { level: 4 }) })
+      const { body } = cache.get(pathname)
+      res.setHeader('ETag', etag)
+      res.setHeader('Cache-Control', 'no-cache')
+      if (req.headers['if-none-match']?.split(/\s*,\s*/).includes(etag)) {
+        res.statusCode = 304
+        return res.end()
+      }
+      res.setHeader('Content-Type', 'application/json')
+      res.setHeader('Content-Encoding', 'gzip')
+      res.setHeader('Content-Length', body.length)
+      res.end(req.method === 'HEAD' ? undefined : body)
+    })
+  }
+  return {
+    name: 'mappro-assets',
+    configureServer(server) {
+      serve(server, server.config.publicDir)
+    },
+    configurePreviewServer(server) {
+      serve(server, resolve(server.config.root, server.config.build.outDir))
+    },
+  }
+}
 
 function avatarCropperSave() {
   return {
@@ -238,6 +286,7 @@ export default defineConfig({
     avatarCropperSave(),
     layeredMapPreview(),
     mapPlusRelease(),
+    mapProAssets(),
     optimizeMapEntry(),
     retiredEditor(),
     devNavigation(),

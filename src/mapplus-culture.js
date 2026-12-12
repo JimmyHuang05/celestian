@@ -8,7 +8,7 @@ import {countryGovernments} from './map-country-governments.js'
 // traditions are authored additions documented in docs/mapplus-culture-update.md.
 export const countryCulture={
  '长湾殖民地':{seatLabel:'行政驻地',government:'直辖殖民地',population:null,hideRulingParty:true},
- '林德河谷帝国专员辖区':{population:'约 3,000 人',hideRulingParty:true},
+ '林德河谷帝国专员辖区':{population:'约 3,000 人',government:'保护领',hideRulingParty:true},
  "澳斯兰总督辖区":{capital:'卡门红港',population:'约 20 万人',rulerTitle:'总督',monarch:'伊内斯·德·索里亚',government:'王室总督与市镇议会',rulingParty:'总督参议会',religion:'潮汐教会'},
  '圣马德罗总督辖区':{capital:'圣马德罗堡',seatLabel:'总督驻地',government:'王室直属总督辖区',leaderLabel:'总督',monarch:'莱昂·德·萨里亚',population:'约 2,400 人',hideRulingParty:true},
  '马普利海峡城邦':{capital:'马普利港',government:'海湾议会共治（奥兰尼亚受保护国）',leaderLabel:'议会首席',monarch:'莱乌·特雷芬',population:'约 3.8 万人',hideRulingParty:true},
@@ -126,6 +126,8 @@ const foreignTitles={
  '长湾殖民地':'Crown Colony of Long Bay',
  '马普利海峡城邦':'Mapuli Protectorate',
  '马普利保护国':'Mapuli Protectorate',
+ '林德河谷帝国专员辖区':'Schutzgebiet Neu-Falkenstadt',
+ '新法尔肯施塔特保护领':'Schutzgebiet Neu-Falkenstadt',
  '普罗维登提亚联合拓殖区':'Providentia Joint Colonization Zone',
  '迦玛勒共和国':'Repubblica di Qamala',
  '迦玛勒国':'Stato di Qamala',

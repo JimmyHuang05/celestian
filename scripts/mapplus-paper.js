@@ -111,20 +111,7 @@ export function serveMapPlusPaper(server, manifestUrl) {
     }, 10)
   }
 
-  server.middlewares.use((request, response, next) => {
-    const path = request.url?.split('?')[0]
-    if (!path?.startsWith(prefix) || !['GET', 'HEAD'].includes(request.method)) return next()
-    if (!manifest || path === prefix + 'manifest.json') {
-      manifest = JSON.parse(readFileSync(manifestUrl, 'utf8'))
-      jobs = paperJobs(manifest)
-    }
-    if (path === prefix + 'manifest.json') {
-      response.setHeader('Content-Type', 'application/json')
-      response.end(JSON.stringify(paperManifest(manifest, prefix)))
-      return
-    }
-    const name = path.slice(prefix.length)
-    if (!jobs.has(name)) { response.statusCode = 404; response.end(); return }
+  function paperImage(name) {
     if (!cache.has(name)) {
       const result = new Promise((resolve, reject) => {
         pending.set(name, { job: jobs.get(name), resolve, reject })
@@ -140,7 +127,33 @@ export function serveMapPlusPaper(server, manifestUrl) {
         }
       }, () => { cache.delete(name) })
     }
-    cache.get(name).then(image => {
+    return cache.get(name)
+  }
+
+  server.middlewares.use(async (request, response, next) => {
+    const path = request.url?.split('?')[0]
+    if (!path?.startsWith(prefix) || !['GET', 'HEAD'].includes(request.method)) return next()
+    if (!manifest || path === prefix + 'manifest.json') {
+      manifest = JSON.parse(readFileSync(manifestUrl, 'utf8'))
+      jobs = paperJobs(manifest)
+    }
+    if (path === prefix + 'manifest.json') {
+      const source = manifest
+      let result = source
+      try {
+        // Publish baked URLs only after the local encoder has produced an image.
+        await paperImage(jobs.keys().next().value)
+        result = paperManifest(source, prefix)
+      } catch (error) {
+        server.config.logger.warn(`MapPlus paper preview unavailable, serving source tiles: ${error.message}`)
+      }
+      response.setHeader('Content-Type', 'application/json')
+      response.end(JSON.stringify(result))
+      return
+    }
+    const name = path.slice(prefix.length)
+    if (!jobs.has(name)) { response.statusCode = 404; response.end(); return }
+    paperImage(name).then(image => {
       response.setHeader('Content-Type', 'image/webp')
       response.end(image)
     }, error => {

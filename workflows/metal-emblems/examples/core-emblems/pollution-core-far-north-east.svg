@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="480" height="480" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="ice" x1=".1" y1=".01" x2=".26" y2=".95"><stop offset="0.000" stop-color="#f0faf3"/><stop offset="0.200" stop-color="#95c7d8"/><stop offset="0.400" stop-color="#517a9c"/><stop offset="0.600" stop-color="#2a4264"/><stop offset="0.800" stop-color="#1b243f"/><stop offset="1.000" stop-color="#111322"/></linearGradient>
+<radialGradient id="glacier" cx=".21" cy=".15" r=".89"><stop offset="0.000" stop-color="#c2faff"/><stop offset="0.250" stop-color="#5086ac"/><stop offset="0.500" stop-color="#2b4867"/><stop offset="0.750" stop-color="#111e39"/><stop offset="1.000" stop-color="#0b0f1a"/></radialGradient>
+<linearGradient id="frost" x1=".2" y1=".1" x2=".5" y2=".9"><stop offset="0.000" stop-color="#fffef6"/><stop offset="0.333" stop-color="#caedfb"/><stop offset="0.667" stop-color="#86b8ce"/><stop offset="1.000" stop-color="#416489"/></linearGradient>
+<linearGradient id="depth" x1="0" y1="0" x2="0.1" y2="1"><stop offset="0.000" stop-color="#2c3e55"/><stop offset="0.250" stop-color="#13172a"/><stop offset="0.500" stop-color="#33364e"/><stop offset="0.750" stop-color="#1a1525"/><stop offset="1.000" stop-color="#070812"/></linearGradient>
+</defs>
+<g transform="translate(60 60) scale(0.964) translate(-60 -60)">
+<path d="M7 88L11 52 18 46 17 32 31 29 47 12 78 8 100 23 102 37 111 51 109 69 115 85 96 97 77 102 53 113 25 102Z" fill="url(#glacier)" stroke="#070912" stroke-width="2.4"/>
+<path d="M14 87L22 52 49 29 80 20 101 49 103 81 83 94 38 99Z" fill="#192439" stroke="#141520" stroke-width="2"/>
+<path d="M24 89L35 58 62 32 80 36 96 61 92 90 62 103Z" fill="#05050c" stroke="#070912" stroke-width="2"/>
+<path d="M26 85L37 56 53 41 40 62 44 70ZM83 42L96 62 93 87 88 61Z" fill="url(#depth)" stroke="none" stroke-width="0"/>
+<path d="M8 79L15 44 22 44 18 33 31 29 50 12 78 8 100 23 102 37 92 30 80 53 80 29 71 41 66 27 55 68 47 38 39 43 30 74 27 49 17 76Z" fill="url(#ice)" stroke="#070912" stroke-width="2.15"/>
+<path d="M20 34L33 30 51 14 78 9 94 20 69 15 59 22 46 22 33 37ZM19 44L27 40 19 64ZM36 42L30 68 29 45ZM48 36L62 25 55 60 53 39ZM81 27L89 24 82 46Z" fill="url(#frost)" stroke="none" stroke-width="0"/>
+<path d="M41 41L40 56M66 29L64 50M74 27L73 37M91 33L92 50" fill="none" stroke="#8cc4dd" stroke-width="1.4"/>
+<path d="M8 85L13 67 21 84 31 75 47 88 63 83 76 89 90 74 98 78 104 54 113 86 100 97 63 109 51 112 27 103Z" fill="url(#glacier)" stroke="#070912" stroke-width="2"/>
+<path d="M10 84L15 72 18 85 29 78 47 89 27 88 32 94ZM87 85L93 76 97 80 104 62 110 85 101 81 89 90Z" fill="url(#frost)" stroke="none" stroke-width="0"/>
+<path d="M28 101L72 94 52 89 86 82 71 89 90 96 57 109Z" fill="url(#depth)" stroke="#070912" stroke-width="1.2"/>
+<path d="M45 102L73 96 59 90 80 85" fill="none" stroke="#9bcee6" stroke-width="1.65"/>
+<path d="M61 98L84 95 67 89" fill="none" stroke="#ff7276" stroke-width="1.65"/>
+</g>
+</svg>

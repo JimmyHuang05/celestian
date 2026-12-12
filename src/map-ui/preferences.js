@@ -9,7 +9,7 @@ export function normalizePreferences(value) {
   if (!value || value.version !== 2) return result
   if(value.politicalDisplayVersion===1)result.politicalDisplayVersion=1
   result.basemapStyle = normalizeBasemapStyle(value.basemapStyle)
-  if (value.frameVersion === 1) result.frameVersion = 1
+  if (value.frameVersion === 1 || value.frameVersion === 2) result.frameVersion = value.frameVersion
   for (const key of Object.keys(DEFAULT_LAYERS)) {
     if (typeof value.layers?.[key] === 'boolean') result.layers[key] = value.layers[key]
   }

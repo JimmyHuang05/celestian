@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="480" height="480" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="g" x1=".3" y1="0" x2=".58" y2="1">
+      <stop offset="0" stop-color="#fff4c3"/>
+      <stop offset="0.2" stop-color="#dab574"/>
+      <stop offset="0.4" stop-color="#d09942"/>
+      <stop offset="0.6" stop-color="#93622e"/>
+      <stop offset="0.8" stop-color="#b4874d"/>
+      <stop offset="1" stop-color="#775025"/>
+    </linearGradient>
+    <linearGradient id="s" x1=".3" y1="0" x2=".58" y2="1">
+      <stop offset="0" stop-color="#fcfcf9"/>
+      <stop offset="0.2" stop-color="#d8dfed"/>
+      <stop offset="0.4" stop-color="#c6c8c8"/>
+      <stop offset="0.6" stop-color="#929097"/>
+      <stop offset="0.8" stop-color="#b6b5ba"/>
+      <stop offset="1" stop-color="#747581"/>
+    </linearGradient>
+    <linearGradient id="h" x1=".3" y1="0" x2=".58" y2="1">
+      <stop offset="0" stop-color="#bbb9bb"/>
+      <stop offset="0.2" stop-color="#747682"/>
+      <stop offset="0.4" stop-color="#44454f"/>
+      <stop offset="0.6" stop-color="#25242c"/>
+      <stop offset="0.8" stop-color="#5b5961"/>
+      <stop offset="1" stop-color="#323341"/>
+    </linearGradient>
+    <radialGradient id="b" cx=".37" cy=".26" r=".74">
+      <stop offset="0" stop-color="#314b8c"/>
+      <stop offset="0.5" stop-color="#1e387a"/>
+      <stop offset="1" stop-color="#0a1b48"/>
+    </radialGradient>
+    <radialGradient id="r" cx=".37" cy=".26" r=".74">
+      <stop offset="0" stop-color="#e64a41"/>
+      <stop offset="0.5" stop-color="#b9262c"/>
+      <stop offset="1" stop-color="#711623"/>
+    </radialGradient>
+    <radialGradient id="e" cx=".37" cy=".26" r=".74">
+      <stop offset="0" stop-color="#484754"/>
+      <stop offset="0.5" stop-color="#282a31"/>
+      <stop offset="1" stop-color="#171720"/>
+    </radialGradient>
+    <radialGradient id="q" cx=".37" cy=".26" r=".74">
+      <stop offset="0" stop-color="#3f8656"/>
+      <stop offset="0.5" stop-color="#1d573b"/>
+      <stop offset="1" stop-color="#0b332a"/>
+    </radialGradient>
+    <linearGradient id="c" x1=".3" y1="0" x2=".58" y2="1">
+      <stop offset="0" stop-color="#f4d5a7"/>
+      <stop offset="0.25" stop-color="#c39d79"/>
+      <stop offset="0.5" stop-color="#a27553"/>
+      <stop offset="0.75" stop-color="#836048"/>
+      <stop offset="1" stop-color="#46352d"/>
+    </linearGradient>
+    <linearGradient id="t" x1=".3" y1="0" x2=".58" y2="1">
+      <stop offset="0" stop-color="#84212b"/>
+      <stop offset="0.25" stop-color="#e25658"/>
+      <stop offset="0.5" stop-color="#a70d1a"/>
+      <stop offset="0.75" stop-color="#63131e"/>
+      <stop offset="1" stop-color="#92212f"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2=".95" y2=".12">
+      <stop offset="0" stop-color="#03030760"/>
+      <stop offset="0.16666666666666666" stop-color="#fffcf62a"/>
+      <stop offset="0.3333333333333333" stop-color="#08061276"/>
+      <stop offset="0.5" stop-color="#ffffff38"/>
+      <stop offset="0.6666666666666666" stop-color="#00000069"/>
+      <stop offset="0.8333333333333334" stop-color="#ffffff33"/>
+      <stop offset="1" stop-color="#00020b57"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(60 60) scale(0.97) translate(-60 -60)">
+    <g transform="translate(56 64) scale(0.93) translate(-60 -60)">
+      <circle cx="60" cy="60" r="52" fill="url(#h)" stroke="#0b0c11" stroke-width="3"/>
+      <circle cx="60" cy="60" r="47.3" fill="url(#b)" stroke="#12141a" stroke-width="2.4"/>
+      <circle cx="60" cy="60" r="45.8" fill="none" stroke="#8d8c83" stroke-width="0.68"/>
+      <circle cx="60" cy="60" r="38.8" fill="none" stroke="url(#s)" stroke-width="2"/>
+      <g transform="rotate(0 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(15 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(30 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(45 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(60 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(75 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(90 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(105 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(120 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(135 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(150 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(165 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(180 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(195 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(210 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(225 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(240 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(255 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(270 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(285 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(300 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(315 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(330 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(345 60 60)">
+        <circle cx="60" cy="17" r="0.82" fill="#bac1c3" stroke="none" stroke-width="1.5"/>
+      </g>
+    </g>
+    <path d="M19 97Q18 55 53 48C76 42 93 28 110 7C110 27 103 43 80 51L100 44Q97 58 71 66L91 60Q89 73 64 78L78 76Q67 88 45 88L53 93 33 97 23 110Z" fill="url(#s)" stroke="#0b0c11" stroke-width="2.6"/>
+    <path d="M36 89Q43 58 58 56Q91 47 105 22M51 84Q60 67 71 66M68 54Q57 59 54 68M45 80L55 76M77 64L92 52M88 48L101 36" fill="none" stroke="#535565" stroke-width="1.7"/>
+    <path d="M22 94Q14 74 32 60Q25 62 22 66Q26 53 47 50L38 47Q46 39 69 41Q63 53 51 55L58 56Q51 65 43 65L47 68Q36 71 33 83Z" fill="url(#s)" stroke="#0b0c11" stroke-width="1.4"/>
+    <path d="M24 78Q26 68 36 65M37 58L51 52M29 81L39 70" fill="none" stroke="#757988" stroke-width="1.5"/>
+    <g transform="rotate(-46 60 60)">
+      <g transform="translate(60 62) scale(0.98) translate(-60 -60)">
+        <path d="M71 109Q26 99 20 74T33 27" fill="none" stroke="#12141a" stroke-width="5"/>
+        <path d="M71 109Q26 99 20 74T33 27" fill="none" stroke="url(#g)" stroke-width="2"/>
+        <g transform="rotate(-42 60 60)">
+          <path d="M19 61Q5 54 10 41Q20 48 19 61M21 62Q21 48 34 45Q32 56 21 62Z" fill="url(#g)" stroke="#442c1b" stroke-width="1.25"/>
+          <circle cx="25" cy="62" r="2" fill="#fff0a7" stroke="none" stroke-width="1.5"/>
+        </g>
+        <g transform="rotate(-20 60 60)">
+          <path d="M19 61Q5 54 10 41Q20 48 19 61M21 62Q21 48 34 45Q32 56 21 62Z" fill="url(#g)" stroke="#442c1b" stroke-width="1.25"/>
+          <circle cx="25" cy="62" r="2" fill="#fff0a7" stroke="none" stroke-width="1.5"/>
+        </g>
+        <g transform="rotate(2 60 60)">
+          <path d="M19 61Q5 54 10 41Q20 48 19 61M21 62Q21 48 34 45Q32 56 21 62Z" fill="url(#g)" stroke="#442c1b" stroke-width="1.25"/>
+          <circle cx="25" cy="62" r="2" fill="#fff0a7" stroke="none" stroke-width="1.5"/>
+        </g>
+        <g transform="rotate(24 60 60)">
+          <path d="M19 61Q5 54 10 41Q20 48 19 61M21 62Q21 48 34 45Q32 56 21 62Z" fill="url(#g)" stroke="#442c1b" stroke-width="1.25"/>
+          <circle cx="25" cy="62" r="2" fill="#fff0a7" stroke="none" stroke-width="1.5"/>
+        </g>
+        <g transform="rotate(46 60 60)">
+          <path d="M19 61Q5 54 10 41Q20 48 19 61M21 62Q21 48 34 45Q32 56 21 62Z" fill="url(#g)" stroke="#442c1b" stroke-width="1.25"/>
+          <circle cx="25" cy="62" r="2" fill="#fff0a7" stroke="none" stroke-width="1.5"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

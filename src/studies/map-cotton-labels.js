@@ -12,7 +12,7 @@ export async function migratedLabels(metadata, signal) {
     const factor = ocean ? 1.4 : sea ? 1.18 : region ? 1.12 : .9
     const group = svg.querySelector(`[id="${row.parts[0]}"]`)
     if (!group) continue
-    // Match the existing Twincape Bay lettering, including both language lines.
+    // Match the existing Waldenbucht lettering, including both language lines.
     group.setAttribute('fill', waterLabel ? '#584b38' : region ? '#705938' : '#584b38')
     group.setAttribute('opacity', '1')
     group.dataset.labelRole = ocean ? 'ocean' : sea ? 'sea' : region ? 'region' : 'local'

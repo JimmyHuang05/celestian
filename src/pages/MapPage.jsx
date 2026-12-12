@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import './map.css'
+import '../fonts/atlas.css'
 import { migratedMarkers, migratedLabels, watchMigratedResources } from '../map-migrated-resources.js'
 import '../page-actions.css'
 import BackButton from '../components/BackButton.jsx'
@@ -32,7 +33,8 @@ import { attachLabelDisplay } from '../map-labels.js'
 import { stableSvgOverlay } from '../map-stable-svg.js'
 import { watchPollution } from '../map-pollution.js'
 import { attachMapPlusPollution } from '../mapplus-pollution-layer.js'
-import { attachMapFrame, coverMap, frameZoom } from '../map-frame.js'
+import { coverMap, frameZoom } from '../map-frame.js'
+import { createMapPlusCamera } from '../mapplus-camera.js'
 import { attachMapPlusLayers } from '../mapplus-layers.js'
 import MapStudyRoutes from '../studies/MapStudyRoutes.jsx'
 import MapShips from '../studies/MapShips.jsx'
@@ -43,7 +45,7 @@ import { buildMapShare, readMapShare } from '../map-ui/share.js'
 import { useMapLoading } from '../use-map-loading.js'
 import { FACTIONS } from '../map-country-factions.js'
 import { COUNTRY_FLAGS, countryFlagUrl } from '../map-country-flags.js'
-import { MAPPLUS_PREFERENCES_KEY, mapPlusManifest, mapPlusReleasePolitics, mapPlusReleasePollution } from '../mapplus-startup.js'
+import { MAPPLUS_PREFERENCES_KEY, isLiveMapDraft, mapPlusManifest, mapPlusReleasePolitics, mapPlusRuntimeRelease } from '../mapplus-startup.js'
 import { DEFAULT_LAYERS, MAP_PREFERENCES_KEY, normalizePreferences, readPreferences, writePreferences, serializeView, restoreView } from '../map-ui/preferences.js'
 
 const loadMapDetail = () => import('../map-ui/MapDetail.jsx')
@@ -61,7 +63,13 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   const [incoming] = useState(() => readMapShare(window.location.search))
   const [initial] = useState(() => {
     const value = incoming ? incoming.error ? normalizePreferences(null) : incoming : readPreferences(preferencesKey)
-    if (mapPlus) value.layers.countries = false
+    if (mapPlus) {
+      value.layers.countries = false
+      if (!incoming) {
+        value.view = null
+        value.selection = null
+      }
+    }
     return value
   })
   const settings = useRef(initial)
@@ -76,6 +84,18 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
     (boot.points ? 0.2 : 0)
   const bootReady = boot.basemap && boot.territories && boot.points
   const loading = useMapLoading(!failed, bootReady, bootActual, attempt)
+  const [coverPhase, setCoverPhase] = useState('open')
+  const showCover = mapPlus && !incoming && coverPhase !== 'closed' && !failed
+  const coverReady = showCover && loading.phase === 'done'
+  useEffect(() => {
+    if (coverPhase !== 'leaving') return
+    const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650
+    const timer = setTimeout(() => setCoverPhase('closed'), delay)
+    return () => clearTimeout(timer)
+  }, [coverPhase])
+  useEffect(() => {
+    if (coverPhase === 'closed') container.current?.focus({ preventScroll: true })
+  }, [coverPhase])
   useEffect(() => {
     onPresentationReady?.(true)
   }, [onPresentationReady])
@@ -111,7 +131,6 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   const [notice, setNotice] = useState(incoming?.error || '')
   const [query, setQuery] = useState(initial.query)
   const [canGoBack, setCanGoBack] = useState(false)
-  const [fullViewActive, setFullViewActive] = useState(false)
   const [legend, setLegend] = useState([])
   const [activeMarker, setActiveMarker] = useState(null)
   const [closing, setClosing] = useState(false)
@@ -122,9 +141,11 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   const [regionRows, setRegionRows] = useState([])
   const [type, setType] = useState(initial.type)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [desktopSearchVisible, setDesktopSearchVisible] = useState(false)
   const rememberView = useCallback(() => {
     const map = viewer.current?.map
     if (!map) return
+    viewer.current.camera?.cancel()
     map.stop()
     const center = map.getCenter(), current = { center: [center.lat, center.lng], zoom: map.getZoom() }
     const previous = history.current.at(-1)
@@ -141,6 +162,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
     setClosing(false); setSheetSize('half'); setSearchOpen(false); setActiveMarker(row)
   }, [preferencesKey])
   const closeMarker = useCallback((restoreFocus = false) => {
+    viewer.current?.camera?.cancel()
     viewer.current?.terrainLayers?.setSelectedLandmark?.(null)
     settings.current = { ...settings.current, selection: null }
     writePreferences(settings.current, preferencesKey)
@@ -148,7 +170,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
     clearTimeout(closeTimer.current)
     setClosing(true)
     closeTimer.current = setTimeout(() => { setActiveMarker(null); setClosing(false) },
-      matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180)
+      matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : matchMedia('(max-width: 640px)').matches ? 180 : 400)
     if (restoreFocus) container.current?.focus({ preventScroll: true })
   }, [preferencesKey])
 
@@ -189,8 +211,10 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
       .catch(error => { if (!controller.signal.aborted) setMarkerError(error.message); return [] })
     async function open() {
       try {
+        const snapshot = mapPlus ? await mapPlusRuntimeRelease({ fresh: true }) : null
+        const liveDraftMode = mapPlus && isLiveMapDraft()
         let metadata = mapPlus
-          ? await mapPlusManifest({ fresh: attempt > 0 })
+          ? await mapPlusManifest({ fresh: attempt > 0, snapshot })
           : attempt === 0 ? await window.__celestianMapManifest : null
         if (controller.signal.aborted) return
         if (!metadata) {
@@ -206,10 +230,14 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
           crs: L.CRS.Simple, zoomControl: false, attributionControl: false,
           minZoom: metadata.minZoom - 1, maxZoom: metadata.maxZoom, worldBounds: bounds,
           zoomSnap: 0, zoomDelta: 0.5, maxBoundsViscosity: 1, maxBounds: bounds,
+          scrollWheelZoom: !mapPlus,
           zoomAnimation: !reduced, fadeAnimation: !reduced, inertia: !reduced,
         })
         map.fitBounds(bounds, { animate: false })
-        map.on('mapplusloadprogress', event => setBoot(value => ({ ...value, loaded: event.loaded, total: event.total })))
+        map.on('mapplusloadprogress', event => setBoot(value =>
+          value.basemap || (value.loaded === event.loaded && value.total === event.total)
+            ? value : { ...value, loaded: event.loaded, total: event.total },
+        ))
         map.on('mapplusoverviewready', () => {
           if (!controller.signal.aborted) setBoot(v => v.overview ? v : { ...v, overview: true })
           if (overviewFallbackTimer || controller.signal.aborted) return
@@ -218,21 +246,23 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
           }, 3500)
         })
         const reportBasemapError = () => { setFailed(true); setStatus('部分地图未能加载，请重试。') }
-        const frame = attachMapFrame(L, map, metadata, controller.signal, {openCorners:mapPlus})
+        const frame = { bounds }
         map.options.worldBounds = frame.bounds
         const fitZoom = () => frameZoom(map, frame.bounds, true)
         let coverZoom = frameZoom(map, frame.bounds, true)
-        coverMap(map, frame.bounds)
+        const camera = mapPlus ? createMapPlusCamera(L, map, bounds, metadata.maxZoom, controller.signal) : null
+        if (!camera) coverMap(map, frame.bounds)
         // Establish the camera before raising minZoom: otherwise Leaflet queues
         // a zoom animation that can later overwrite the restored saved view.
-        map.setMinZoom(fitZoom())
+        if (!camera) map.setMinZoom(fitZoom())
         const saved = restoreView(settings.current.view, metadata)
         // Upgrade the old tiny overview once, while retaining intentional shared
         // views, open dossiers, and the user's later full-map preference.
-        const oldOverview = saved && !incoming && settings.current.frameVersion !== 1 && !settings.current.selection && saved.zoom < coverZoom
+        const oldOverview = saved && !incoming && !settings.current.selection &&
+          (camera ? settings.current.frameVersion !== 2 && saved.zoom <= coverZoom + .001 : settings.current.frameVersion !== 1 && saved.zoom < coverZoom)
         if (saved && !oldOverview) {
-          map.setMinZoom(fitZoom())
-          moveMap(map, saved.center, saved.zoom, { animate: false })
+          if (camera) camera.move(saved.center, saved.zoom, { animate: false })
+          else moveMap(map, saved.center, saved.zoom, { animate: false })
         } else {
           if (incoming?.view && incoming.view.coordinates !== metadata.coordinateSystemSha256) setNotice('这条链接来自其他版本的地图，已打开默认视野。')
           settings.current = { ...settings.current, selection: null }
@@ -247,13 +277,14 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
           const basemap = originalResolution
             ? { ...metadata, geographicTiles: { ...metadata.geographicTiles, detail: undefined } }
             : metadata
-          terrainLayers = attachMapPlusLayers(L, map, bounds, basemap, settings.current.layers, controller.signal, () => { setStatus(''); setFailed(false); setBoot(v => ({ ...v, basemap: true })) }, reportBasemapError, settings.current.basemapStyle, row => {
+          terrainLayers = attachMapPlusLayers(L, map, bounds, basemap, settings.current.layers, controller.signal, () => { setStatus(''); setFailed(false); setBoot(v => v.basemap ? v : { ...v, basemap: true }) }, reportBasemapError, settings.current.basemapStyle, row => {
             rememberView()
             viewer.current?.points?.clear(); viewer.current?.territories?.clear()
             openDetail(row)
             const position=[-metadata.height*(1-row.lat/5200)/2**metadata.maxZoom,metadata.width*row.lng/10800/2**metadata.maxZoom]
-            focusMap(map,position)
-          })
+            if (camera) camera.focusPoint(position)
+            else focusMap(map, position)
+          }, snapshot?.water)
         } else if (mapPlus) {
           L.imageOverlay(metadata.compositeImageUrl || metadata.imageUrl, bounds, { pane: 'tilePane', className: 'mapplus-basemap' })
             .on('load', () => { setStatus(''); setBoot(v => ({ ...v, basemap: true })) })
@@ -305,10 +336,23 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
           layer.addTo(map)
         }
         const saveView = () => {
-          settings.current = { ...settings.current, frameVersion: 1, view: serializeView(map, metadata) }
+          settings.current = { ...settings.current, frameVersion: camera ? 2 : 1, view: serializeView(map, metadata) }
           writePreferences(settings.current, preferencesKey)
         }
-        viewer.current = { map, bounds, frame, metadata, saveView, terrainLayers }
+        viewer.current = { map, bounds, frame, metadata, saveView, terrainLayers, camera }
+        if (mapPlus && !metadata.bakedPaper) {
+          const canvas = map.getContainer()
+          const origin = bounds.getNorthWest()
+          const worldWidth = map.project(bounds.getNorthEast(), 0).x - map.project(origin, 0).x
+          const updatePaper = () => {
+            const topLeft = map.latLngToContainerPoint(origin)
+            const repeat = worldWidth * map.getZoomScale(map.getZoom(), 0) / 8
+            canvas.style.setProperty('--map-paper-size', `${repeat}px`)
+            canvas.style.setProperty('--map-paper-position', `${topLeft.x % repeat}px ${topLeft.y % repeat}px`)
+          }
+          map.on('move moveend resize', updatePaper)
+          updatePaper()
+        }
         setRouteViewer(viewer.current)
         saveView()
         map.on('moveend', saveView)
@@ -317,8 +361,11 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
           const wasCover = Math.abs(map.getZoom() - coverZoom) < .0001 && !settings.current.selection
           const center = map.getCenter()
           map.invalidateSize({ animate: false })
-          map.setMinZoom(fitZoom())
-          if (wasCover) moveMap(map, center, frameZoom(map, frame.bounds, true), { animate: false })
+          if (camera) camera.resize()
+          else {
+            map.setMinZoom(fitZoom())
+            if (wasCover) moveMap(map, center, frameZoom(map, frame.bounds, true), { animate: false })
+          }
           coverZoom = frameZoom(map, frame.bounds, true)
           updateZoom()
         })
@@ -342,11 +389,11 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
           }).catch(() => null),
         ]).catch(error => { if (!controller.signal.aborted) setMarkerError(error.message); return null })
         async function openPolitics(liveDraft) {
-          const snapshot = !liveDraft && await mapPlusReleasePolitics()?.catch(() => null)
+          const politics = !liveDraftMode && !liveDraft && await mapPlusReleasePolitics(undefined, snapshot).catch(() => null)
           controller.signal.throwIfAborted()
-          if (!snapshot) return loadPoliticalStudy(metadata, controller.signal, liveDraft)
-          if (snapshot.coordinateSystemSha256 !== metadata.coordinateSystemSha256) throw Error('政区资料与当前地图坐标不匹配。')
-          return [parsePoliticalSVG(snapshot.svg), snapshot.records, snapshot.pollutionBorder]
+          if (!politics) return loadPoliticalStudy(metadata, controller.signal, liveDraft)
+          if (politics.coordinateSystemSha256 !== metadata.coordinateSystemSha256) throw Error('政区资料与当前地图坐标不匹配。')
+          return [parsePoliticalSVG(politics.svg), politics.records, politics.pollutionBorder]
         }
         const initialPolitical = mapPlus ? openPolitics().then(data => ({ data }), error => ({ error })) : null
         map.createPane('mapLabelsPane').style.zIndex = '610'
@@ -363,7 +410,7 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
             : L.svgOverlay(labelsSVG, bounds, { interactive: false, pane: 'mapLabelsPane' })).addTo(map)
           labelsSVG.dataset.visible = String(settings.current.layers.labels)
           viewer.current.labelDisplay = attachLabelDisplay(map, labelsSVG, index, metadata, {
-            mode: settings.current.labelMode, obstacles: () => viewer.current?.points?.obstacles() || [],
+            mode: settings.current.labelMode, obstacles: () => viewer.current?.points?.obstacles() || [], labelZoom: camera?.labelZoom,
           })
           if (index?.data?.length && !viewer.current.labelDisplay.indexed) setNotice('地名分级暂不可用，已显示完整文字。')
         }
@@ -381,7 +428,8 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
           if (points) map.removeLayer(points.layer)
           points = attachMarkers(L, map, rows, metadata, row => {
             viewer.current?.territories?.clear(); openDetail(row)
-          }, (position, zoom) => focusMap(map, position, zoom), { beforeNavigate: rememberView, sharedCamera: mapPlus,
+          }, camera?.focusPoint || ((position, zoom) => focusMap(map, position, zoom)), { beforeNavigate: rememberView, sharedCamera: mapPlus,
+            visibilityLevel: camera?.markerVisibilityLevel,
             settings: { points: settings.current.layers.points, type: settings.current.type } })
           viewer.current.points = points
           viewer.current.labelDisplay?.refresh()
@@ -444,12 +492,12 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
             const territories = attachRegions(L, map, regionsSVG, records, bounds, row => {
               if (updatingSelection) setActiveMarker(row)
               else { points?.clear(); openDetail(row) }
-            }, { beforeNavigate: rememberView, settings: settings.current.layers, political: mapPlus })
+            }, { beforeNavigate: rememberView, settings: settings.current.layers, political: mapPlus, focusRegion: camera?.focusRegion })
             viewer.current.territories = territories
             if (mapPlus) {
               viewer.current.pollution?.destroy()
               const pollution = attachMapPlusPollution(L, map, bounds, regionsSVG, {
-                defaultBorder, previewUrl: mapPlusReleasePollution, signal: controller.signal,
+                defaultBorder, previewUrl: defaultBorder ? snapshot?.pollution : undefined, signal: controller.signal,
               })
               viewer.current.pollution = pollution
               viewer.current.refreshPollution = force => pollution.configure(settings.current.layers.statuses !== false, force)
@@ -477,6 +525,8 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
         viewer.current.loadTerritories = loadTerritories
         if (mapPlus) {
           watchPollution(() => viewer.current?.refreshPollution?.(true), controller.signal)
+        }
+        if (liveDraftMode || (mapPlus && import.meta.env.DEV && !snapshot)) {
           let timer
           const stop = watchPoliticalDraft(draft => {
             livePoliticalDraft = draft
@@ -519,11 +569,11 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
     setMarkerRows([]); setRegionRows([]); setStatus(`正在展开${title}…`); setAttempt(value => value + 1)
   }
   function fullView() {
-    if (mapPlus) setFullViewActive(true)
     rememberView()
     closeMarker(); setSearchOpen(false)
     if (viewer.current) {
-      const { map, frame } = viewer.current
+      const { map, frame, camera } = viewer.current
+      if (camera) { camera.overview(); return }
       const zoom = frameZoom(map, frame.bounds, true)
       map.setMinZoom(zoom)
       moveMap(map, frame.bounds.getCenter(), zoom)
@@ -531,19 +581,20 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   }
   function centerMap() { rememberView(); closeMarker(); if (viewer.current) moveMap(viewer.current.map, viewer.current.bounds.getCenter()) }
   function previousView() {
-    setFullViewActive(false)
     const previous = history.current.pop()
     if (!previous || !viewer.current) return
     closeMarker(); setSearchOpen(false); setCanGoBack(history.current.length > 0)
-    const { map } = viewer.current
-    moveMap(map, previous.center, previous.zoom)
+    const { map, camera } = viewer.current
+    if (camera) camera.move(previous.center, previous.zoom)
+    else moveMap(map, previous.center, previous.zoom)
   }
   function resetView() {
     closeMarker(); setSearchOpen(false); setLayers({ ...DEFAULT_LAYERS }); setLabelMode('auto'); setBasemapStyle('default'); setType(''); setQuery('')
     history.current = []; setCanGoBack(false)
     if (!viewer.current) return
-    const { map, frame } = viewer.current
-    moveMap(map, frame.bounds.getCenter(), frameZoom(map, frame.bounds, true))
+    const { map, frame, camera } = viewer.current
+    if (camera) camera.overview()
+    else moveMap(map, frame.bounds.getCenter(), frameZoom(map, frame.bounds, true))
   }
   function changeType(value) {
     setType(value)
@@ -553,7 +604,8 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   }
   function shareView(withSelection = false) {
     if (!viewer.current) return
-    const { map, metadata } = viewer.current
+    const { map, metadata, camera } = viewer.current
+    camera?.cancel()
     map.stop()
     const selection = withSelection ? settings.current.selection : null
     const url = buildMapShare(window.location.href, { ...settings.current, view: serializeView(map, metadata) }, selection, mapPlus ? '/mapplus/' : '/map/')
@@ -561,8 +613,9 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
   }
 
   return (
-    <main id="map-app" className={`tiled-map${fullViewActive ? ' is-full-view' : ''}`} data-atlas-fonts={mapPlus ? 'true' : undefined} data-basemap-style={mapPlus ? basemapStyle : 'default'} data-sheet={activeMarker ? sheetSize : 'closed'}>
-      <div ref={container} className="tiled-map__canvas" style={{ position: 'absolute', inset: 0 }} aria-label="世界地图，可拖动和缩放" />
+    <main id="map-app" className="tiled-map" data-map-cover={showCover ? '' : undefined} data-atlas-fonts={mapPlus ? 'true' : undefined} data-basemap-style={mapPlus ? basemapStyle : 'default'} data-sheet={activeMarker && !showCover ? sheetSize : 'closed'}>
+      <div ref={container} className="tiled-map__canvas" inert={showCover} aria-label="世界地图，可拖动和缩放"
+        data-map-paper={mapPlus && routeViewer && !routeViewer.metadata.bakedPaper ? '' : undefined} />
       {mapPlus && <MapStudyRoutes viewer={routeViewer} visible={layers.routes!==false} showDanger />}
       {mapPlus && <MapShips viewer={routeViewer} />}
       {mapPlus && <MapOceanRelief viewer={routeViewer} enabled={basemapStyle==='default' && !routeViewer?.metadata.bakedPaper} />}
@@ -570,26 +623,55 @@ export default function MapPage({ mapPlus = false, onClose, onPresentationReady 
         <button className="page-action" type="button" onClick={toggleMusic} aria-pressed={!enabled} aria-label={enabled ? '静音' : '开启声音'} title={enabled ? '静音' : '开启声音'} dangerouslySetInnerHTML={{ __html: soundIcon(!enabled) }} />
         <BackButton {...(onClose && { onClick: onClose })} className="page-action" aria-label="关闭并返回百科" title="关闭并返回百科"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></BackButton>
       </nav>
-      <header className="tiled-map__header">
+      <header className={`tiled-map__header${desktopSearchVisible ? ' is-open' : ''}`}>
         <MapSearch points={markerRows} regions={regionRows} pointsOnly={mapPlus} query={query} setQuery={setQuery} type={type} onType={changeType} open={searchOpen} onOpen={setSearchOpen} inputRef={searchInput} onSelect={({ kind, row }) => {
+          setDesktopSearchVisible(false)
           if (kind === 'region') viewer.current?.territories?.select(row.region_id)
           else viewer.current?.points?.select(row.id)
         }} />
         <h1 className="sr-only">{title}</h1>
       </header>
       {failed && status && <div className="tiled-map__status" role="status"><span>{status}</span><button onClick={retry}>重试</button></div>}
-      {markerError && <div className="map-marker-error" role="status">{markerError} <button onClick={retry}>重试</button></div>}
-      {notice && <div className="map-notice" role="status"><span>{notice}</span><button onClick={() => setNotice('')} aria-label="关闭地图提示">知道了</button></div>}
+      {!showCover && markerError && <div className="map-marker-error" role="status">{markerError} <button onClick={retry}>重试</button></div>}
+      {!showCover && notice && <div className="map-notice" role="status"><span>{notice}</span><button onClick={() => setNotice('')} aria-label="关闭地图提示">知道了</button></div>}
       {share && <MapShare value={share} onClose={() => setShare(null)} />}
-      {activeMarker && <Suspense fallback={null}><MapDetail row={activeMarker} localCopy={mapPlus} closing={closing} size={sheetSize} onSize={setSheetSize} onClose={closeMarker} onShare={() => shareView(true)} onTerritoryView={all => {
+      {!showCover && activeMarker && <Suspense fallback={null}><MapDetail row={activeMarker} localCopy={mapPlus} regions={regionRows} closing={closing} size={sheetSize} onSize={setSheetSize} onClose={closeMarker} onShare={() => shareView(true)} onCountryPreview={mapPlus ? id => viewer.current?.territories?.select(id, { preview: true }) : undefined} onTerritoryView={all => {
         setSheetSize('half'); viewer.current?.territories?.focus(activeMarker.sourceRegionId, { all })
       }} /></Suspense>}
-      <MapControls mapPlus={mapPlus} basemapStyle={basemapStyle} onBasemapStyle={setBasemapStyle} layers={layers} onLayer={key => setLayers(value => ({ ...value, [key]: !value[key], ...(key === 'rivers' ? { lakes: !value.rivers } : {}) }))} labelMode={labelMode} onLabelMode={setLabelMode} onShare={() => shareView()} legend={legend} pointTypes={[...new Set(markerRows.map(row => row.type))]} onFull={fullView} onCenter={centerMap} onReset={resetView} onBack={previousView} canGoBack={canGoBack} zoomLimits={zoomLimits} onZoom={direction => {
-        const map = viewer.current?.map
-        if (!map) return
+      <MapControls mapPlus={mapPlus} basemapStyle={basemapStyle} onBasemapStyle={setBasemapStyle} layers={layers} onLayer={key => setLayers(value => ({ ...value, [key]: !value[key], ...(key === 'rivers' ? { lakes: !value.rivers } : {}) }))} labelMode={labelMode} onLabelMode={setLabelMode} onShare={() => shareView()} legend={legend} pointTypes={[...new Set(markerRows.map(row => row.type))]} onFull={fullView} onCenter={centerMap} onReset={resetView} onBack={previousView} canGoBack={canGoBack} zoomLimits={zoomLimits} onClose={onClose} musicEnabled={enabled} onToggleMusic={toggleMusic} desktopSearchVisible={desktopSearchVisible} onToggleSearch={() => {
+        setDesktopSearchVisible(v => {
+          const next = !v
+          if (next) setTimeout(() => searchInput.current?.focus(), 40)
+          else setSearchOpen(false)
+          return next
+        })
+      }} onZoom={direction => {
+        if (!viewer.current) return
+        const { map, camera } = viewer.current
+        if (camera) { camera.zoomBy(direction * .25); return }
         map.stop()
         map.setZoom(map.getZoom() + direction * .5, { animate: !matchMedia('(prefers-reduced-motion: reduce)').matches })
       }} />
+      {showCover && (
+        <section className="map-cover" data-phase={coverPhase} aria-labelledby="map-cover-title"
+          inert={!coverReady || coverPhase === 'leaving'}>
+          <div className="map-cover__frame" aria-hidden="true"><i /><i /><i /><i /></div>
+          <div className="map-cover__astrolabe" aria-hidden="true">
+            <img src="/mapplus/ornaments/compass-rose-v1.webp" alt="" />
+          </div>
+          <div className="map-cover__heading">
+            <p className="map-cover__motto" lang="la">Per Aspera Ad Astra</p>
+            <p className="map-cover__world">无光的伊甸园</p>
+            <h2 id="map-cover-title">海陆图志</h2>
+            <p className="map-cover__subtitle" lang="en">Celestian Atlas · Mappamundi</p>
+            <div className="map-cover__divider" aria-hidden="true"><i /></div>
+            <p className="map-cover__epigraph">循此苦旅，以达天际 · 诸海与列国残存疆界全图</p>
+            <button type="button" className="map-cover__start" onClick={() => setCoverPhase('leaving')}>
+              展卷探索 <span aria-hidden="true">✧</span>
+            </button>
+          </div>
+        </section>
+      )}
       {!failed && loading.phase !== 'done' && (
         <div className="mapplus-loading" data-phase={loading.phase} role="status" aria-live="polite">
           <div className="mapplus-loading__content">

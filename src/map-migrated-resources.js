@@ -61,7 +61,7 @@ export async function migratedLabels(metadata, signal) {
     const radians = rotation * Math.PI / 180
     const halfWidth = Math.abs(Math.cos(radians))*width/2 + Math.abs(Math.sin(radians))*f
     const halfHeight = Math.abs(Math.sin(radians))*width/2 + Math.abs(Math.cos(radians))*f
-    // The Amber Sea label must appear at the Twincape tier even near coastal markers.
+    // Mare Sereno must appear at the same zoom as Waldenbucht even near coastal markers.
     const displayOverride = row.id === 'place-label-00124'
       // This ocean-wide arc has a large bounding box containing empty sea.
       // Coastal marker collisions must not hide both language lines.

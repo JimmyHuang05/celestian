@@ -4824,8 +4824,8 @@
     },
     {
       "id": "place-label-00196",
-      "text": "双岬湾",
-      "foreign": "Twincape Bay",
+      "text": "瓦尔登湾",
+      "foreign": "Waldenbucht",
       "kind": "geography",
       "lat": 3632.1,
       "lng": 2506.5,
@@ -4955,8 +4955,8 @@
     },
     {
       "id": "place-label-00559",
-      "text": "琥珀海",
-      "foreign": "Amber Sea",
+      "text": "塞雷诺海",
+      "foreign": "Mare Sereno",
       "kind": "geography",
       "lat": 3230.8,
       "lng": 2261.8,

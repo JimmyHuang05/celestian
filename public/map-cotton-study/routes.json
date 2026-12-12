@@ -1277,7 +1277,7 @@
     },
     {
       "id": "amber-0",
-      "name": "琥珀海分拨线：香佩安市—欧佩里亚",
+      "name": "塞雷诺海分拨线：香佩安市—欧佩里亚",
       "pairedDirection": true,
       "points": [
         [
@@ -5273,7 +5273,7 @@
       },
       {
         "id": "amber",
-        "name": "琥珀海分拨线",
+        "name": "塞雷诺海分拨线",
         "mode": "coastal",
         "stops": [
           "香佩安市",

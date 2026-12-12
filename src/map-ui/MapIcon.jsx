@@ -12,6 +12,7 @@ const paths = {
   filter: 'M4 7h16M4 17h16M8 4v6m8 4v6',
   chevron: 'm8 10 4 4 4-4',
   pin: 'M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Zm-4 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  flag: 'M5 21V4h14l-3 4 3 4H5',
   region: 'm3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15',
   check: 'm5 12 4 4L19 6',
 }

@@ -3,10 +3,8 @@ import { MAP_ROOT } from './map-assets.js'
 import release from './mapplus-release-data.js'
 
 export const MAPPLUS_PREFERENCES_KEY = 'celestian-mapplus-view-v2'
-export const mapPlusReleaseWater = release?.water
-export const mapPlusReleasePollution = release?.pollution
-
 const requests = new Map()
+const localReleaseEndpoint = '/__mapplus-release/manifest.json'
 
 async function readMapPlusJSON(url, priority) {
   const response = await fetch(url, { priority })
@@ -34,8 +32,33 @@ function mapPlusJSON(url, priority) {
   return requests.get(url)
 }
 
-export function mapPlusManifest({ fresh = false } = {}) {
-  if (release) return Promise.resolve(release.manifest)
+export function isLiveMapDraft() {
+  return import.meta.env.DEV && new URLSearchParams(location.search).has('liveDraft')
+}
+
+export async function mapPlusRuntimeRelease({ fresh = false } = {}) {
+  if (release || !import.meta.env.DEV) return release
+  if (fresh) requests.delete(localReleaseEndpoint)
+  const snapshot = await mapPlusJSON(localReleaseEndpoint).catch(() => null)
+  if (!snapshot?.manifest?.bakedPaper || !snapshot.politics) return null
+  const local = path => '/__mapplus-release' + path
+  const localGrid = grid => ({ ...grid, url: local(grid.url), previewUrl: local(grid.previewUrl) })
+  const { manifest, water, pollution, politics } = snapshot
+  return {
+    manifest: {
+      ...manifest,
+      geographicTiles: localGrid(manifest.geographicTiles),
+      ...(manifest.terrainPyramid && { terrainPyramid: localGrid(manifest.terrainPyramid) }),
+    },
+    politics: local(politics),
+    pollution: pollution && local(pollution),
+    water: water && { ...water, preview: local(water.preview), tiles: local(water.tiles) },
+  }
+}
+
+export async function mapPlusManifest({ fresh = false, snapshot } = {}) {
+  const active = snapshot === undefined ? await mapPlusRuntimeRelease({ fresh }) : snapshot
+  if (active) return active.manifest
   const baseUrl = '/mapplus/manifest.json'
   const url = import.meta.env.DEV ? '/__mapplus-paper/manifest.json' : baseUrl
   if (fresh) {
@@ -50,10 +73,12 @@ export function mapPlusManifest({ fresh = false } = {}) {
   return mapPlusJSON(url)
 }
 
-export function mapPlusReleasePolitics(priority) {
-  if (!release) return null
-  return window.__celestianMapPlusPolitics?.then(data => data || mapPlusJSON(release.politics))
-    ?? mapPlusJSON(release.politics, priority)
+export async function mapPlusReleasePolitics(priority, snapshot) {
+  const active = snapshot === undefined ? await mapPlusRuntimeRelease() : snapshot
+  if (!active) return null
+  const early = !import.meta.env.DEV && window.__celestianMapPlusPolitics
+  return early ? early.then(data => data || mapPlusJSON(active.politics))
+    : mapPlusJSON(active.politics, priority)
 }
 
 export function mapPlusSource(name, legacyRoot = MAP_ROOT) {

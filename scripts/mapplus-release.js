@@ -1,6 +1,8 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { createReadStream, existsSync, readFileSync } from 'node:fs'
+import { stat } from 'node:fs/promises'
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compilePoliticalStudy } from '../src/map-political-study.js'
 import { flattenCoast, setPoliticalCoast } from '../src/political-coast.js'
@@ -14,11 +16,40 @@ const publicFile = path => new URL(`../public/${path.replace(/^\//, '').split('?
 const readJSON = path => JSON.parse(readFileSync(publicFile(path), 'utf8'))
 const fingerprint = source => createHash('sha256').update(source).digest('hex').slice(0, 16)
 const releaseModule = new URL('../src/mapplus-release-data.js', import.meta.url)
+const releaseManifestPath = 'assets/mapplus-release.json'
+const previewPrefix = '/__mapplus-release/'
 const python = (script, args = [], input) => execFileSync(
   process.env.MAPPLUS_PYTHON || 'python',
   [fileURLToPath(new URL(script, import.meta.url)), ...args],
   { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, input },
 )
+
+function serveReleasePreview(server) {
+  const output = resolve(server.config.root, server.config.build.outDir)
+  server.middlewares.use(async (request, response, next) => {
+    const path = request.url?.split('?')[0]
+    if (!path?.startsWith(previewPrefix) || !['GET', 'HEAD'].includes(request.method)) return next()
+    const name = path.slice(previewPrefix.length)
+    const manifest = name === 'manifest.json'
+    if (!manifest && !/^assets\/mapplus-[\w-]+(?:\/[\w-]+)*\.(?:webp|json)$/.test(name)) {
+      response.statusCode = 404
+      return response.end()
+    }
+    const file = resolve(output, manifest ? releaseManifestPath : name)
+    try {
+      const info = await stat(file)
+      if (!info.isFile()) throw new Error('MapPlus release asset is missing.')
+      response.setHeader('Content-Type', file.endsWith('.json') ? 'application/json' : 'image/webp')
+      response.setHeader('Content-Length', info.size)
+      response.setHeader('Cache-Control', manifest ? 'no-store' : 'public, max-age=31536000, immutable')
+      if (request.method === 'HEAD') return response.end()
+      createReadStream(file).on('error', error => response.destroy(error)).pipe(response)
+    } catch {
+      response.statusCode = 404
+      response.end()
+    }
+  })
+}
 
 export default function mapPlusRelease() {
   let release = null
@@ -29,6 +60,7 @@ export default function mapPlusRelease() {
       building = config.command === 'build'
     },
     configureServer(server) {
+      serveReleasePreview(server)
       serveMapPlusPaper(server, publicFile('mapplus/manifest.json'))
     },
     transform(_source, id) {
@@ -111,6 +143,7 @@ export default function mapPlusRelease() {
         flags,
         water: { source: manifest.waterwaysImageUrl, preview: `/${waterDir}/overview.webp`, tiles: `/${waterDir}/{z}/{x}/{y}.webp` },
       }
+      this.emitFile({ type: 'asset', fileName: releaseManifestPath, source: JSON.stringify(release) })
     },
     transformIndexHtml: {
       order: 'post',

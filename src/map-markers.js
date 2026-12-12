@@ -40,12 +40,12 @@ export function markerIcon(type, color) {
 export function attachMarkers(L, map, rows, metadata, select, focus, options = {}) {
   const layer = L.layerGroup().addTo(map), markers = new Map()
   let settings = { type: '', points: true, ...options.settings }, selected = ''
-  function refresh() {
+  function refresh({ targetZoom = map.getZoom() } = {}) {
     const entries = rows.filter(row => markers.has(String(row.id))).map(row => {
-      const p = map.project(markers.get(String(row.id)).getLatLng(), map.getZoom())
+      const p = map.project(markers.get(String(row.id)).getLatLng(), targetZoom)
       return { id: String(row.id), type: row.type, x: p.x, y: p.y }
     })
-    const visible = visibleMarkers(entries, map.getZoom(), { ...settings, selected })
+    const visible = visibleMarkers(entries, targetZoom, { ...settings, selected, level: options.visibilityLevel?.(targetZoom) })
     for (const [id, marker] of markers) {
       const el = marker.getElement(), show = visible.has(id)
       const display = show ? '' : 'none'
@@ -88,7 +88,7 @@ export function attachMarkers(L, map, rows, metadata, select, focus, options = {
     marker.activate = activate
     markers.set(String(row.id), marker)
   }
-  map.on('zoomend', refresh)
+  map.on('zoomend atlaszoomout', refresh)
   refresh()
   return {
     layer, markers, select(id, value) { markers.get(String(id))?.activate(value) },
@@ -104,6 +104,6 @@ export function attachMarkers(L, map, rows, metadata, select, focus, options = {
       settings = { ...settings, ...value }; refresh()
     },
     clear() { selected = ''; for (const m of markers.values()) { m.getElement()?.classList.remove('geo-pin-map-active'); m.setZIndexOffset(0) }; refresh() },
-    destroy() { map.off('zoomend', refresh) },
+    destroy() { map.off('zoomend atlaszoomout', refresh) },
   }
 }

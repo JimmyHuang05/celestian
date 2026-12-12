@@ -3,9 +3,8 @@ export function markerPriority(type) {
 }
 
 // Projected world pixels make overlap decisions independent of pan position.
-export function visibleMarkers(entries, zoom, { type = '', points = true, selected = '' } = {}) {
+export function visibleMarkers(entries, zoom, { type = '', points = true, selected = '', level = zoom < 2.75 ? 1 : zoom < 3.5 ? 2 : 3 } = {}) {
   const types = Array.isArray(type) ? type : type ? [type] : []
-  const level = zoom < 2.75 ? 1 : zoom < 3.5 ? 2 : 3
   const shown = new Set(), occupied = []
   const sorted = [...entries].sort((a, b) => Number(b.id === selected) - Number(a.id === selected) || markerPriority(a.type) - markerPriority(b.type) || a.id.localeCompare(b.id))
   for (const entry of sorted) {

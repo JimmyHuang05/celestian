@@ -10,7 +10,7 @@ from PIL import Image, ImageChops
 
 root = Path(sys.argv[1])
 jobs = json.load(sys.stdin)
-paper = Image.open(root / "map-cotton-study/handmade-cotton-paper-2k-q88-v1.webp").convert("RGB")
+paper = Image.open(root / "mapplus/natural-ridge-v2/meshy-parchment-4k.jpg").convert("RGB")
 ocean = Image.open(root / "mapplus/natural-ridge-v2/ocean-depth-parchment-v8-q98-v1.webp").convert("RGBA")
 
 
@@ -38,7 +38,7 @@ for name, x, y, world_width, world_height, has_ocean in jobs:
     for top in range(-(y % tile.height), height, tile.height):
         for left in range(-(x % tile.width), width, tile.width):
             texture.paste(tile, (left, top))
-    result = Image.blend(base, ImageChops.multiply(base, texture), .30)
+    base = Image.blend(base, ImageChops.multiply(base, texture), .30)
     buffer = io.BytesIO()
-    result.save(buffer, format="WEBP", quality=89, method=2)
+    base.save(buffer, format="WEBP", quality=89, method=2)
     print(json.dumps([name, base64.b64encode(buffer.getvalue()).decode("ascii")]))

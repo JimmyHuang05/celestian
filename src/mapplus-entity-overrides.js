@@ -17,6 +17,8 @@ export const countryTitleOverrides = {
   '长湾殖民地': { title: '长湾殖民地', foreign_title: 'Crown Colony of Long Bay' },
   '马普利海峡城邦': { title: '马普利保护国', foreign_title: 'Mapuli Protectorate' },
   '马普利保护国': { title: '马普利保护国', foreign_title: 'Mapuli Protectorate' },
+  '林德河谷帝国专员辖区': { title: '新法尔肯施塔特保护领', foreign_title: 'Schutzgebiet Neu-Falkenstadt' },
+  '新法尔肯施塔特保护领': { title: '新法尔肯施塔特保护领', foreign_title: 'Schutzgebiet Neu-Falkenstadt' },
 }
 
 export const markerOverrides = {}

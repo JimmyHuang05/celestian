@@ -3,11 +3,11 @@ import { MAPPLUS_WONDERS_ENABLED, resolveWonders } from './map-landmarks.js'
 import { createMapPlusCoastalLayer } from './mapplus-coastal-layer.js'
 import { createMapPlusWaterLayer } from './mapplus-water-layer.js'
 import { stableImageOverlay, anchorWorldTileLayer } from './map-stable-svg.js'
-import { mapPlusOverviewSource, mapPlusOverviewUrl, mapPlusReleaseWater } from './mapplus-startup.js'
+import { mapPlusOverviewSource, mapPlusOverviewUrl } from './mapplus-startup.js'
 
 // Keep decoded 30-degree tiles for the current style (72 tiles, ~33 MiB RGBA).
 // A small overview covers newly exposed areas while detail tiles decode.
-export function attachMapPlusLayers(L, map, bounds, metadata, initial, signal, onReady, onError, initialStyle = 'default', onLandmarkSelect = () => {}) {
+export function attachMapPlusLayers(L, map, bounds, metadata, initial, signal, onReady, onError, initialStyle = 'default', onLandmarkSelect = () => {}, releaseWater) {
   const grid = metadata.geographicTiles
   const extent = L.latLngBounds(bounds), cache = new Map()
   const failures = new Map(), retryTimers = new Set()
@@ -21,7 +21,7 @@ export function attachMapPlusLayers(L, map, bounds, metadata, initial, signal, o
   overviewPane.style.zIndex = '199'
   overviewPane.style.willChange = 'transform'
   const coastalLayer = createMapPlusCoastalLayer(L, map, extent, metadata.coastalGeometryUrl, signal)
-  const waterPyramid = mapPlusReleaseWater?.source === metadata.waterwaysImageUrl ? mapPlusReleaseWater : null
+  const waterPyramid = releaseWater?.source === metadata.waterwaysImageUrl ? releaseWater : null
   const waterLayer = createMapPlusWaterLayer(L, map, extent, metadata, waterPyramid, signal)
   let variant, disposed = false, pending = 0, queue = [], frame = 0, generation = 0
   let preview = null, readyVariant = null, awaitingPreview = false
@@ -117,7 +117,8 @@ export function attachMapPlusLayers(L, map, bounds, metadata, initial, signal, o
     queue = [...hd, ...base]
     pump(); ready()
   }
-  function scheduleUpdate() {
+  function scheduleUpdate(event) {
+    if (event?.atlasFlight) return
     if (!disposed && !frame) frame = requestAnimationFrame(() => { frame = 0; update() })
   }
   async function configure(layers, value = 'default') {

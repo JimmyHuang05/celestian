@@ -4,6 +4,7 @@ import ErrorBoundary from './components/ErrorBoundary.jsx'
 import MapPlusWorkbench from './pages/MapPlusWorkbench.jsx'
 import { MAPPLUS_WONDERS_ENABLED } from './map-landmarks.js'
 const MapPage = lazy(() => import('./pages/MapPage.jsx'))
+const MapProPage = lazy(() => import('./mappro/MapProPage.jsx'))
 const EncyclopediaPage = lazy(() => import('./pages/EncyclopediaPage.jsx'))
 const MapMigrationPage = lazy(() => import('./pages/MapMigrationPage.jsx'))
 const MapPainterPage = lazy(() => import('./pages/MapPainterPage.jsx'))
@@ -17,19 +18,16 @@ export default function App() {
   const location = useLocation()
   const search = location.search
   const encyclopedia = <ErrorBoundary><Suspense fallback={null}><EncyclopediaPage /></Suspense></ErrorBoundary>
-  const map = location.state?.fromAtlasGallery
-    ? <ErrorBoundary><Suspense fallback={null}><EncyclopediaPage renderMap={(close, ready) =>
-      <MapPage mapPlus onClose={close} onPresentationReady={ready} />} /></Suspense></ErrorBoundary>
-    : <ErrorBoundary><Suspense fallback={null}><MapPage key="mapplus" mapPlus /></Suspense></ErrorBoundary>
   return (
     <Routes>
       {/* 正式内容页 */}
       <Route path="/" element={<Navigate to="/encyclopedia/" replace />} />
       <Route path="/encyclopedia" element={encyclopedia} />
-      <Route path="/encyclopedia/gallery" element={<Navigate to="/map/" replace />} />
+      <Route path="/encyclopedia/gallery" element={<Navigate to="/mappro" replace />} />
       <Route path="/encyclopedia/:nodeId" element={encyclopedia} />
       <Route path="/map" element={<ErrorBoundary><Suspense fallback={null}><MapPage /></Suspense></ErrorBoundary>} />
-      <Route path="/mapplus" element={map} />
+      <Route path="/mapplus" element={<ErrorBoundary><Suspense fallback={null}><MapPage key="mapplus" mapPlus /></Suspense></ErrorBoundary>} />
+      <Route path="/mappro" element={<ErrorBoundary><Suspense fallback={null}><MapProPage /></Suspense></ErrorBoundary>} />
 
       {/* 工具页规范路由：/studio/* （聚合门户 /studio/ 由 Nginx 直接服务 studio/index.html） */}
       <Route element={<MapPlusWorkbench />}>

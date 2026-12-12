@@ -4,7 +4,8 @@ export function newWorldLabel(row) {
   if (row.id === 'place-label-01317') return { ...row, title: '外珊瑚海' }
   if (row.id === 'place-label-tanghai') return { ...row, title: '鲸海', foreignTitle: 'Whale Sea' }
   if (row.id === 'place-label-00638') return { ...row, title: '宝石海', foreignTitle: 'Jewel Sea' }
-  if (row.id === 'place-label-00559') return { ...row, title: '琥珀海', foreignTitle: 'Mare d’Ambra' }
+  if (row.id === 'place-label-00196') return { ...row, title: '瓦尔登湾', foreignTitle: 'Waldenbucht' }
+  if (row.id === 'place-label-00559') return { ...row, title: '塞雷诺海', foreignTitle: 'Mare Sereno' }
   if (row.id === 'place-label-monteran') return { ...row, title: '蒙特兰海', foreignTitle: 'Monteran Sea' }
   if (row.id === 'place-label-hengshan') return { ...row, title: '波托文托海峡', foreignTitle: 'Portovento Strait' }
   if (row.id === 'place-label-00385') return { ...row, title: '东方海', foreignTitle: 'Eastern Sea' }

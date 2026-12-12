@@ -10,24 +10,15 @@ import { countryCultureProfile } from '../mapplus-culture.js'
 import { countryHistories, countryHistoryTimelines } from '../map-country-histories.js'
 import { countrySituation1818 } from '../map-country-1818.js'
 import { countryFlagUrl } from '../map-country-flags.js'
-import { countryFaction, DEFAULT_FACTION_LABEL } from '../map-country-factions.js'
+import { CountryFactionCrest, FlagFrame } from './MapInsignia.jsx'
+import { countryFaction } from '../map-country-factions.js'
 import { countryCharacters } from '../map-country-characters.js'
-import { openCharacterProfile } from '../profile-navigation.js'
+import { CityCountryFlag, DetailCharacters, HistoryTimeline, OverviewFields } from './DetailSections.jsx'
 import { pollutionArtwork, watchPollution } from '../map-pollution.js'
 import { markerIcon } from '../map-markers.js'
 
 const sizes = ['summary', 'half', 'full']
 const names = ['摘要', '半屏', '展开']
-
-const countryOverviewFields = [
-  ['capital', '首都'],
-  ['temporarySeat', '临时政府'],
-  ['government', '政治体制'],
-  ['monarch', '国家领袖'],
-  ['rulingParty', '执政党派'],
-  ['population', '人口数量'],
-  ['territory', '国土面积'],
-]
 
 function SceneImage({ scene }) {
   const [loaded, setLoaded] = useState(false)
@@ -44,33 +35,51 @@ function SceneImage({ scene }) {
   </div>
 }
 
-function CountryFactionCrest({ faction }) {
-  const label = faction?.name || DEFAULT_FACTION_LABEL
-  return <div
-    className={`map-country-faction${faction ? '' : ' map-country-faction--neutral'}${faction?.emblem ? ' map-country-faction--emblem' : ''}`}
-    style={faction?.color ? { '--faction-accent': faction.color } : undefined}
-    aria-label={`阵营归属：${label}`}
-  >
-    <div className="map-country-faction__row">
-      <span className="map-country-faction__rule" aria-hidden="true" />
-      <div className="map-country-faction__crest">
-        <span className="map-country-faction__orbit" aria-hidden="true" />
-        {faction?.emblem ? (
-          <img className="map-country-faction__img" src={faction.emblem} alt={faction.name} decoding="async" />
-        ) : (
-          <svg className="map-country-faction__svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <circle cx="18" cy="18" r="15" stroke="#c9ac7b" strokeOpacity="0.4" strokeWidth="1" />
-            <circle cx="18" cy="18" r="8.5" stroke="#c9ac7b" strokeOpacity="0.55" strokeWidth="1" />
-            <path d="M18 3V9M18 27V33M3 18H9M27 18H33" stroke="#c9ac7b" strokeOpacity="0.45" strokeWidth="1" strokeLinecap="round" />
-            <path d="M18 8L20.4 15.6L28 18L20.4 20.4L18 28L15.6 20.4L8 18L15.6 15.6Z" stroke="#d1bb8d" strokeWidth="1.2" strokeLinejoin="round" />
-            <circle cx="18" cy="18" r="1.6" fill="#d1bb8d" />
-          </svg>
-        )}
-      </div>
-      <span className="map-country-faction__rule" aria-hidden="true" />
+function LocationPlate({ row, title, country, flag, onCountry }) {
+  return <header className="map-city-plate">
+    {row.pollutionCore
+      ? <div className="map-city-plate__seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: markerIcon('污染原点') }} />
+      : <div className="map-country-faction">
+        <div className="map-city-plate__flag-slot">
+          <CityCountryFlag src={flag} country={country} />
+        </div>
+        {onCountry
+          ? <button type="button" className="map-country-faction__label map-city-plate__country-link" aria-label={`返回所属国家 ${country}`} onClick={onCountry}>{country}</button>
+          : <span className="map-country-faction__label">{country}</span>}
+      </div>}
+    <h2>{title}</h2>
+    {row.foreign_title && <p className="map-marker-detail__foreign" lang={row.pollutionCore ? 'en' : undefined}>{row.foreign_title}</p>}
+    {!country && <div className="map-city-plate__affiliation">
+      <span className="map-city-plate__country">{row.categoryLabel}</span>
+    </div>}
+  </header>
+}
+
+function CityDossier({ row, title, country, flag, description, scenes, onCountry }) {
+  const characters = Object.values(countryCharacters).flat().filter(character => character.cityId === row.id)
+  const paragraphs = description.trim().split(/\n\s*\n/).filter(Boolean)
+
+  return <>
+    <LocationPlate row={row} title={title} country={country} flag={flag} onCountry={onCountry} />
+    <div className="map-marker-detail__body map-city-dossier">
+      <section aria-label="简介">
+        <h3 className="map-description-heading">简介</h3>
+        <div className="map-marker-detail__description">
+          {paragraphs.length ? paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>) : <p>这里的故事，尚待补录。</p>}
+        </div>
+      </section>
+      <DetailCharacters characters={characters} heading="人物" />
+      {scenes?.length > 0 && <section className="map-city-dossier__scenes" aria-label="风物">
+        <h3 className="map-description-heading">风物</h3>
+        {scenes.map((scene, index) => <article className="map-city-dossier__entry" key={`${scene.title}-${index}`}>
+          {scene.image && <SceneImage key={scene.image} scene={scene} />}
+          <h4>{scene.title}</h4>
+          {scene.foreign_title && <p className="map-city-dossier__translation">{scene.foreign_title}</p>}
+          {scene.description && <p className="map-city-dossier__copy">{scene.description}</p>}
+        </article>)}
+      </section>}
     </div>
-    <span className="map-country-faction__label">{label}</span>
-  </div>
+  </>
 }
 
 function CountryFlag({ src, preview, alt, framed = false }) {
@@ -90,15 +99,7 @@ function CountryFlag({ src, preview, alt, framed = false }) {
       <img src={resolved} decoding="async" alt={alt} />
     </figure>
   }
-  return <figure className="map-detail-country-flag map-detail-country-flag--framed">
-    <span className="map-flag-corner map-flag-corner--tl" aria-hidden="true" />
-    <span className="map-flag-corner map-flag-corner--tr" aria-hidden="true" />
-    <span className="map-flag-corner map-flag-corner--bl" aria-hidden="true" />
-    <span className="map-flag-corner map-flag-corner--br" aria-hidden="true" />
-    <div className="map-detail-country-flag__frame">
-      <img src={resolved} decoding="async" alt={alt} />
-    </div>
-  </figure>
+  return <FlagFrame><img src={resolved} decoding="async" alt={alt} /></FlagFrame>
 }
 
 function TerritoryOutline({ preview }) {
@@ -165,17 +166,7 @@ function PollutionCoreReport({ core, description }) {
   </section>
 }
 
-function HistoryTimeline({ events }) {
-  return <ol className="map-history-timeline">{events.map(event => <li key={event.date + ' ' + event.title}>
-    <div className="map-history-timeline__heading">
-      <span className="map-history-timeline__date">{event.date}</span>
-      {event.title && <h3 className="map-history-timeline__title">{event.title}</h3>}
-    </div>
-    <p>{event.text}</p>
-  </li>)}</ol>
-}
-
-export default function MapDetail({ row: sourceRow, localCopy = false, closing, size, onSize, onClose, onTerritoryView, onShare }) {
+export default function MapDetail({ row: sourceRow, localCopy = false, regions = [], closing, size, onSize, onClose, onTerritoryView, onCountryPreview, onShare }) {
   const copy = useMapCopy(localCopy)
   const row = copy.row(localCopy && sourceRow.isRegion ? countryCultureProfile(sourceRow) : sourceRow)
   const country = row.group_id || row.title
@@ -188,6 +179,13 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
   const flag = row.isRegion && countryFlagUrl(row)
   const displayTitle = row.title || row.sub_group_id || row.group_id || '未命名地点'
   const isCountryPlate = Boolean(row.isRegion && !row.pollutionCore && (flag || overview || row.is_primary))
+  const isCity = localCopy && !row.isRegion && !row.isLandmark &&
+    ['首都', '主要城市', '城市', '城市/城镇', '港口'].includes(row.type)
+  const cityCountry = isCity && (row.countryId
+    ? regions.find(region => region.region_id === row.countryId)
+    : regions.find(region => region.is_primary && region.group_id === (row.country || row.group_id)))
+  const cityCountryName = cityCountry?.title || row.country || row.group_id || '归属待确认'
+  const cityCountryFlag = isCity && countryFlagUrl({ region_id: row.countryId || cityCountry?.region_id })
   const faction = isCountryPlate ? countryFaction(row, localCopy ? 'mapplus' : 'map') : null
   const panel = useRef(null)
   const drag = useRef(null)
@@ -233,6 +231,14 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
     onSize(sizes[nearest])
   }
   return <aside ref={panel} className={`map-marker-detail${row.pollutionCore ? ' map-marker-detail--pollution-core' : ''}${isCountryPlate ? ' map-marker-detail--country-plate' : ''}${closing ? ' is-closing' : ''}`} aria-label={row.pollutionCore ? '恶土源资料' : row.isRegion ? '区域资料' : '地点资料'}>
+    <button type="button" className="map-drawer-collapse" onClick={() => onClose(true)} aria-label="收起资料栏" title="收起 · Esc">
+      <MapIcon name="chevron" />
+    </button>
+    <svg className="map-drawer-edge" width={localCopy ? 38 : 30} height="100%" aria-hidden="true">
+      {localCopy && <path d="M0.5 28 L36.5 64 L0.5 100" fill="none" stroke="#18252d" strokeWidth="5" />}
+      <path d={localCopy ? 'M0.5 0 V28 L36.5 64 L0.5 100' : 'M0.5 0 V22 L28.5 50 L0.5 78'} fill="none" stroke="rgba(201,172,123,0.4)" strokeWidth="1" />
+      <line x1="0.5" y1={localCopy ? 100 : 78} x2="0.5" y2="100%" stroke="rgba(201,172,123,0.4)" strokeWidth="1" />
+    </svg>
     <button className="map-sheet-handle" aria-label="拖动调整资料卡高度" onPointerDown={start} onPointerMove={move} onPointerUp={finish} onPointerCancel={event => finish(event, true)} onLostPointerCapture={event => finish(event, true)} onKeyDown={event => {
       if (!['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return
       event.preventDefault()
@@ -240,13 +246,14 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
       onSize(sizes[next])
     }}><span /></button>
     <div className="map-marker-detail__top">
-      <span className="map-marker-detail__type">{row.isLandmark ? '海陆图志 · 奇观' : row.isRegion ? '海陆图志 · 地域' : `海陆图志 · ${row.categoryLabel || row.type || '地点'}`}</span>
       <div className="map-sheet-sizes" aria-label="资料卡大小">{sizes.map((value, i) => <button key={value} aria-pressed={size === value} onClick={() => onSize(value)}>{names[i]}</button>)}</div>
       <button className="map-icon-button map-detail-share" onClick={onShare} aria-label={row.isRegion ? '分享此区域' : '分享此地点'} title="分享"><MapIcon name="share" /></button>
       <button className="map-icon-button map-marker-detail__close" onClick={() => onClose(true)} aria-label="关闭资料卡" title="关闭 · Esc"><MapIcon name="close" /></button>
     </div>
     <div ref={scroll} className="map-marker-detail__scroll">
       <div key={identity} className="map-marker-detail__content">
+        {isCity ? <CityDossier row={row} title={displayTitle} country={cityCountryName} flag={cityCountryFlag} description={description} scenes={scenes}
+          onCountry={cityCountry && onCountryPreview ? () => onCountryPreview(cityCountry.region_id) : undefined} /> : <>
         {isCountryPlate ? (
           <header className="map-country-plate">
             <CountryFactionCrest faction={faction} />
@@ -258,6 +265,8 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
             </div>}
             {flag && <CountryFlag src={flag} preview={row.flagPreview} alt={`${row.group_id || row.title}国旗`} framed />}
           </header>
+        ) : row.pollutionCore ? (
+          <LocationPlate row={row} title={displayTitle} />
         ) : (
           <>
             <h2 className={row.isRegion && (row.is_primary || row.countryOverview) ? 'map-country-title' : undefined}>{displayTitle}</h2>
@@ -274,18 +283,7 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
           {row.pollutionCore ? <PollutionCoreReport core={row.pollutionCore} description={description} /> : <div className={`map-marker-detail__description${isCountryPlate && description ? ' map-marker-detail__description--dropcap' : ''}`}>{(description || '这里的故事，尚待补录。').split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
           {(row.countryOverview || (row.isRegion && row.is_primary)) && <section className={`map-country-overview${isCountryPlate ? ' map-country-overview--headed' : ''}`} aria-label="国家概况">
             {isCountryPlate && <div className="map-description-heading">国家概况</div>}
-            <dl>
-              {countryOverviewFields.filter(([key]) =>
-                (key !== 'temporarySeat' || overview?.temporarySeat) &&
-                (key !== 'rulingParty' || !overview?.hideRulingParty)
-              ).map(([key, label]) => {
-                const isCouncilSeat = key === 'capital' && overview?.councilSeat
-                return <div key={key}>
-                  <dt>{isCouncilSeat ? '议事地点' : (key === 'capital' ? overview?.seatLabel : key === 'monarch' ? overview?.leaderLabel : null) ?? label}</dt>
-                  <dd>{(isCouncilSeat ? overview.councilSeat : overview?.[key]) || <span>待定</span>}</dd>
-                </div>
-              })}
-            </dl>
+            <OverviewFields overview={overview} />
           </section>}
           {row.preview && <figure className="map-region-preview"><figcaption>领土略图</figcaption><TerritoryOutline preview={row.preview} />
             {row.previewStatuses?.length > 0 && <div className="map-region-preview__legend" aria-label="略图状态图例">{row.previewStatuses.map(status => <span key={status} data-status={status}><i aria-hidden="true" style={Object.values(POLLUTION_STYLES).find(item => item.label === status) ? { background: Object.values(POLLUTION_STYLES).find(item => item.label === status).ink + '70', borderColor: Object.values(POLLUTION_STYLES).find(item => item.label === status).ink } : undefined} />{status}</span>)}</div>}
@@ -294,29 +292,7 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
             <div className="map-description-heading">历史沿革</div>
             {historyTimeline ? <HistoryTimeline events={historyTimeline} /> : <div className="map-marker-detail__description">{history.split(/\n\s*\n/).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>}
           </section>}
-          {relatedCharacters?.length > 0 && <section className="map-country-characters" aria-label="相关人物">
-            <div className="map-description-heading">相关人物</div>
-            <ul className="map-country-characters__list">
-              {relatedCharacters.map(character => <li key={character.id} className="map-country-character">
-                <span className="map-country-character__avatar-wrap">
-                  <img className="map-country-character__avatar" src={character.avatar} alt={character.name} loading="lazy" decoding="async" />
-                </span>
-                <div className="map-country-character__info">
-                  <span className="map-country-character__name">{character.name}</span>
-                  <span className="map-country-character__title">{character.title}</span>
-                </div>
-                <button
-                  type="button"
-                  className="map-country-character__action"
-                  onClick={() => openCharacterProfile(`/character-profile.html?id=${encodeURIComponent(character.id)}`)}
-                  aria-label={`查看${character.name}的角色档案`}
-                >
-                  档案
-                  <MapIcon name="chevron" />
-                </button>
-              </li>)}
-            </ul>
-          </section>}
+          <DetailCharacters characters={relatedCharacters} />
           {row.isRegion && scenes?.length > 0 && <div className="map-region-scenes-heading">地域留影</div>}
           {!row.isRegion && scenes?.length > 0 && <div className="map-city-scenes-heading">风物</div>}
           {scenes?.map((scene, index) => <figure className={`map-city-scene${(row.isRegion || !row.isRegion) && index === 0 ? ' map-city-scene--first' : ''}`} key={`${identity}-${scene.title}-${index}`}>
@@ -327,8 +303,8 @@ export default function MapDetail({ row: sourceRow, localCopy = false, closing, 
             <button aria-label={`查看${row.focusLabel || '此区域'}`} onClick={() => onTerritoryView(false)}><MapIcon name="center" />定位此地</button>
             {row.hasWholeTerritory && <button onClick={() => onTerritoryView(true)}><MapIcon name="globe" />全部领土</button>}
           </div>}
-          {!row.isRegion && <details className="map-region-coordinate"><summary>制图坐标<MapIcon name="chevron" /></summary><p>X {Number(row.lng).toFixed(2)} · Y {Number(row.lat).toFixed(2)}</p></details>}
         </div>
+        </>}
       </div>
     </div>
   </aside>
